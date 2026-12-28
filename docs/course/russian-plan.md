@@ -616,7 +616,7 @@ Modul (hafta) sluglari tavsiyasi har hafta sarlavhasida berilgan.
 | 3 | `bosh-vaqt` | Bo'sh vaqt | спорт, футбол, музыка, фильм, заниматься, плавать, танцевать, петь, рисовать, путешествовать | 10 | C. Tinglash: kim nima bilan shug'ullanadi | 14-hafta: "bilan" kelishigi; нравиться |
 | 4 | `agar-va-qachon` | «Если…», «когда…» | если, что (bog'lovchi), хотя, чтобы ("... uchun"), перед, во время, сразу, тогда, также, например | 10 | D. Gapirish: "agar yomg'ir yog'sa…" — reja variantlari, ovoz yozib | буду; ob-havo; потому что / поэтому |
 | 5 | `keldi-ketdi` | Keldi, ketdi, qaytdi | приходить, приезжать, уйти, уехать, встретить, проводить, чемодан, прощаться, скучать, До встречи | 10 | E. O'qish: mehmonlar ro'yxati va kelish vaqtlari; taklifnoma yozish | 10-hafta harakat fe'llari; soat va sana |
-| 6 | `dam-15-kino-kechasi` | Dam: kino va qo'shiq kechasi | — | 0 | Yengil. [V55], [V98]; «Ikkinchi to'lqin» (8-hafta) | 1–15-haftalar |
+| 6 | `dam-15-kino-kechasi` | Dam: kino va qo'shiq kechasi | — | 0 | Yengil. bzqeKcPPrjA (ob-havo, 3:44) va 4aFMlSaiXkg (dam olish rejasi, 2:34), Learn Russian with Anya and Ivan, subtitrlari o'qilgan; [V55] (kun tartibi, 15 daqiqa) va [V98] (qo'shiq, A2) qo'shilmadi; «Ikkinchi to'lqin» (8-hafta) | 1–15-haftalar |
 | 7 | `nazorat-15` | 15-nazorat va missiya: taklif | — | 0 | Nazorat. Test; missiya ⇄ | 1–15-haftalar |
 
 ---

@@ -20,7 +20,7 @@
 - **Interfeys** avval telefonga moslanadi.
 
 ## Birinchi kurs
-Rus tili 0 dan, A1, 16 hafta, kuniga 45 daqiqa. Reja va holati: `docs/course/russian-plan.md`. 1–14-haftalar yuklangan (`content/russian/week-*.ts`). «Grammatika» sahifasi darslardagi `grammar` bloklarini yig'adi, alohida yozilmaydi.
+Rus tili 0 dan, A1, 16 hafta, kuniga 45 daqiqa. Reja va holati: `docs/course/russian-plan.md`. 1–15-haftalar yuklangan (`content/russian/week-*.ts`). «Grammatika» sahifasi darslardagi `grammar` bloklarini yig'adi, alohida yozilmaydi.
 
 ## Bosqichlar
 1. Starterni tozalash va DB qatlami
