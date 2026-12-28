@@ -1,0 +1,49 @@
+import { notFound } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
+
+import { CONFIG } from 'src/config-global';
+import { requireUser } from 'src/server/current-user';
+import { getRoadmap, getDayItems } from 'src/server/queries/courses';
+
+import { DayView } from 'src/sections/course/view';
+
+// ----------------------------------------------------------------------
+
+type Props = { params: { slug: string; day: string } };
+
+async function getDay(params: Props['params']) {
+  const roadmap = await getRoadmap(params.slug);
+  const index = roadmap?.days.findIndex((day) => day.slug === params.day) ?? -1;
+
+  return roadmap && index >= 0
+    ? { roadmap, day: roadmap.days[index], nextDay: roadmap.days[index + 1] ?? null }
+    : null;
+}
+
+export async function generateMetadata({ params }: Props) {
+  const t = await getTranslations('error');
+  const data = await getDay(params);
+
+  return { title: `${data?.day.title ?? t('notFoundTitle')} - ${CONFIG.site.name}` };
+}
+
+export default async function Page({ params }: Props) {
+  const data = await getDay(params);
+
+  if (!data) notFound();
+
+  const { roadmap, day, nextDay } = data;
+  const { goal } = await requireUser();
+
+  return (
+    <DayView
+      key={day.id}
+      day={day}
+      goal={goal}
+      nextDay={nextDay}
+      courseSlug={roadmap.slug}
+      courseTitle={roadmap.title}
+      items={await getDayItems(day.id)}
+    />
+  );
+}

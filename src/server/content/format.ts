@@ -1,0 +1,147 @@
+import { z } from 'zod';
+
+// ----------------------------------------------------------------------
+
+const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'slug: kichik harf, raqam va chiziqcha');
+const text = z.string().trim().min(1);
+const url = z.string().url().startsWith('https://');
+
+/** `public/` ichidagi fayl yoki https manzil */
+const audio = z.union([z.string().regex(/^\/audio\/[a-z0-9/_-]+\.mp3$/), url]);
+
+const base = {
+  title: text,
+  /** Ixtiyoriy elementda yozilmaydi: kun davomiyligiga qo'shilmasin */
+  minutes: z.number().int().positive().optional(),
+  body: z.string().default(''),
+  /** "Qisqa kun"ga kiradi (★) */
+  core: z.boolean().default(false),
+  /** Faqat shu maqsaddagi o'quvchiga: kundalik hayot yoki ish */
+  goal: z.enum(['life', 'work']).optional(),
+};
+
+const questionBase = {
+  question: text,
+  /** Savolda tinglanadigan ovoz */
+  audio: audio.optional(),
+  explanation: text,
+};
+
+const choiceSchema = z
+  .object({
+    ...questionBase,
+    options: z.array(text).min(2),
+    /** To'g'ri javob tartib raqami, 0 dan */
+    answer: z.number().int().min(0),
+  })
+  .strict()
+  .refine((q) => q.answer < q.options.length, 'answer variantlar sonidan katta')
+  .refine((q) => new Set(q.options).size === q.options.length, 'Bir xil variantlar bor');
+
+/** O'quvchi javobni o'zi yozadi. Birinchi javob namuna sifatida ko'rsatiladi. */
+const typedSchema = z.object({ ...questionBase, accept: z.array(text).min(1) }).strict();
+
+const questionSchema = z.union([choiceSchema, typedSchema]);
+
+export const quizSchema = z.object({ questions: z.array(questionSchema).min(1) }).strict();
+
+export const wordsSchema = z
+  .object({
+    /** Boshida yashiriladigan tomon: "avval o'zingiz ayting" mashqida `ru` */
+    hide: z.enum(['none', 'ru', 'uz']).default('none'),
+    words: z
+      .array(
+        z
+          .object({
+            ru: text,
+            uz: text,
+            /** Taxminiy o'qilishi, faqat dastlabki haftalarda */
+            hint: text.optional(),
+            example: text.optional(),
+            audio: audio.optional(),
+          })
+          .strict()
+      )
+      .min(1),
+  })
+  .strict();
+
+export const dialogSchema = z
+  .object({
+    scenes: z
+      .array(
+        z
+          .object({
+            title: text.optional(),
+            lines: z
+              .array(
+                z.object({ speaker: text, ru: text, uz: text, audio: audio.optional() }).strict()
+              )
+              .min(1),
+          })
+          .strict()
+      )
+      .min(1),
+    /** "Jasur nima deydi?" */
+    choice: questionSchema.optional(),
+    /** Dialogdan keyingi hikoya va izoh (markdown) */
+    after: z.string().default(''),
+  })
+  .strict();
+
+export type Question = z.infer<typeof questionSchema>;
+export type Quiz = z.infer<typeof quizSchema>;
+export type Words = z.infer<typeof wordsSchema>;
+export type Dialog = z.infer<typeof dialogSchema>;
+
+const itemSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('video'), url, sourceName: text, ...base }).strict(),
+  z.object({ type: z.literal('article'), url, sourceName: text, ...base }).strict(),
+  z.object({ type: z.literal('exercise'), ...base, body: text }).strict(),
+  z.object({ type: z.literal('quiz'), data: quizSchema, ...base }).strict(),
+  z.object({ type: z.literal('words'), data: wordsSchema, ...base }).strict(),
+  z.object({ type: z.literal('dialog'), data: dialogSchema, ...base }).strict(),
+  /** Qoida: darsda ham, kursning «Grammatika» sahifasida ham chiqadi */
+  z
+    .object({ type: z.literal('grammar'), data: wordsSchema.optional(), ...base, body: text })
+    .strict(),
+]);
+
+const daySchema = z
+  .object({ slug, title: text, summary: text, items: z.array(itemSchema).min(1) })
+  .strict()
+  .refine(({ items }) => {
+    const [life, work] = (['life', 'work'] as const).map((goal) =>
+      items.filter((item) => item.goal === goal).reduce((sum, item) => sum + (item.minutes ?? 0), 0)
+    );
+    return life === work;
+  }, "Ikkala maqsad uchun vaqt teng bo'lishi kerak");
+
+const moduleSchema = z
+  .object({
+    slug,
+    title: text,
+    description: z.string().default(''),
+    days: z.array(daySchema).min(1),
+  })
+  .strict();
+
+const unique = (values: string[]) => new Set(values).size === values.length;
+
+export const courseSchema = z
+  .object({
+    slug,
+    title: text,
+    description: text,
+    status: z.enum(['draft', 'published']),
+    modules: z.array(moduleSchema).min(1),
+  })
+  .strict()
+  .refine((c) => unique(c.modules.map((m) => m.slug)), "Modul slug'lari takrorlangan")
+  .refine(
+    (c) => unique(c.modules.flatMap((m) => m.days.map((d) => d.slug))),
+    "Kun slug'lari butun kurs bo'yicha takrorlanmasligi kerak"
+  );
+
+/** content/ papkasidagi fayllar shu turda yoziladi. */
+export type CourseContent = z.input<typeof courseSchema>;

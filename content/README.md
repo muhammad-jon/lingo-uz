@@ -1,0 +1,30 @@
+# Kurs kontenti
+
+Har bir kurs bitta `.ts` fayl va `course` ni eksport qiladi (`CourseContent`, qarang: `src/server/content/format.ts`).
+
+- Yuklash: `npm run content:load`. Qayta yuklash xavfsiz, progress saqlanadi.
+- Kun `slug` ini o'zgartirmang: progress unga bog'langan.
+- Faylda yo'q kun DB'da bo'lsa, yuklash to'xtaydi. Uni progressi bilan o'chirish: `npm run content:load -- --prune`.
+- Begona matnni ko'chirmang: havola va manba nomini bering, izohni o'zimiz yozamiz.
+
+## Ovoz
+
+- Kontentda `say('Приве́т!', 'dima')` yoziladi (`content/russian/voice.ts`), fayl manzili o'zi chiqadi. Urg'u belgisi shart.
+- `npm run content:audio` yetishmagan fayllarni `public/audio/` da yaratadi ([uv](https://docs.astral.sh/uv/) kerak), keyin `npm run content:load`.
+- Bor fayl qayta yozilmaydi. Jonli ovoz yozilsa, shu nom bilan ustiga qo'ying. Qayta yaratish uchun faylni o'chiring.
+- Sintezator xato o'qiydigan so'zlar: `scripts/audio/generate.py` dagi `FIXES`.
+
+## Yozma javobli savol
+
+Testda `options`/`answer` o'rniga `accept: ['де́вять', '9']` yozilsa, o'quvchi javobni o'zi yozadi. Birinchisi namuna sifatida ko'rsatiladi. Katta harf, urg'u, ё/е va tinish belgisi farq qilmaydi. Tayyor yordamchilar: `content/russian/helpers.ts`.
+
+## Grammatika
+
+Qoida `type: 'grammar'` bilan yoziladi: darsda ham, kursning «Grammatika» sahifasida ham chiqadi. Sarlavha sahifada ro'yxat bo'lib turadi, shuning uchun qoida nomini yozing («O'ylab ko'ring» emas). `data` (misollar) ixtiyoriy, shakli `words` bilan bir xil.
+
+## Maqsadga qarab almashadigan qism
+
+Elementga `goal: 'life'` (kundalik hayot) yoki `goal: 'work'` (ish) qo'yilsa, uni faqat shu maqsadni tanlagan o'quvchi ko'radi. `goal` yo'q element hammaga ko'rinadi.
+
+- Bir kunda ikkala maqsad uchun ham yozing va umumiy vaqtini teng qiling, aks holda yuklash xato beradi.
+- Tanlov tugmasi birinchi `goal` li element oldida o'zi chiqadi. Standart qiymat: `life`.

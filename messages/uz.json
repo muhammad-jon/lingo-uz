@@ -1,0 +1,118 @@
+{
+  "nav": { "learning": "O'qish", "courses": "Kurslar", "menu": "Menyu" },
+  "language": "Til",
+  "account": { "profile": "Profil", "close": "Yopish", "signOut": "Chiqish" },
+  "search": {
+    "placeholder": "Qidirish...",
+    "enterKeywords": "Qidiruv so'zini kiriting",
+    "notFound": "Topilmadi",
+    "noResults": "\"{query}\" bo'yicha hech narsa topilmadi."
+  },
+  "signIn": {
+    "metaTitle": "Kirish",
+    "title": "Platformaga kirish",
+    "button": "Telegram orqali kirish",
+    "loading": "Kutilmoqda...",
+    "instruction": "Botda <b>Start</b> ni bosing, kod bir xil bo'lsa tasdiqlang:",
+    "waiting": "Tasdiq kutilmoqda...",
+    "openTelegram": "Telegram ochilmadimi? Shu yerni bosing",
+    "errorWebApp": "Avtomatik kirib bo'lmadi. Ilovani yopib, botdan qayta oching.",
+    "errorExpired": "So'rov bekor qilindi yoki vaqti tugadi. Qayta urinib ko'ring.",
+    "errorNetwork": "Telegram bilan bog'lanib bo'lmadi. Birozdan keyin qayta urinib ko'ring."
+  },
+  "course": {
+    "grammar": "Grammatika",
+    "grammarHint": "Kursning barcha qoidalari va jadvallari bir joyda. Kerakli qoidani bosing.",
+    "openLesson": "{number}-kun darsini ochish",
+    "notDone": "hali o'tilmagan",
+    "title": "Kurslar",
+    "empty": "Hozircha kurs yo'q.",
+    "progressLabel": "Kurs progressi",
+    "progress": "{done} / {total} kun · {percent}%",
+    "streak": "🔥 {count} kun ketma-ket",
+    "start": "Boshlash: {number}-kun",
+    "continue": "Davom etish: {number}-kun",
+    "finished": "🎉 Kurs tugatildi!",
+    "dayTitle": "{number}-kun. {title}",
+    "dayNumber": "{number}-kun",
+    "minutes": "{count} daqiqa",
+    "done": "tugatilgan",
+    "next": "Navbatdagi"
+  },
+  "day": {
+    "grammar": "Grammatika",
+    "finish": "Kunni tugatdim",
+    "undo": "Tugatilmagan deb belgilash",
+    "nextDay": "Keyingi kun",
+    "saveError": "Saqlab bo'lmadi. Qayta urinib ko'ring.",
+    "video": "Video",
+    "article": "Maqola",
+    "exercise": "Mashq",
+    "quiz": "Mini test",
+    "source": "Manba: {name}",
+    "openSource": "{name} saytida ochish",
+    "words": "So'zlar",
+    "dialog": "Dialog",
+    "core": "★ Qisqa kun",
+    "coreHint": "Vaqtingiz kammi? Faqat ★ belgili qismlarni qiling: jami {count} daqiqa. Kun baribir hisobga o'tadi."
+  },
+  "goal": {
+    "title": "Rus tili sizga nima uchun kerak?",
+    "hint": "Quyidagi missiya shunga qarab o'zgaradi. Istalgan payt almashtirsangiz bo'ladi, natijalaringiz saqlanadi.",
+    "life": "Kundalik hayot",
+    "work": "Ish"
+  },
+  "audio": {
+    "play": "Tinglash: {text}",
+    "playAll": "Hammasini tinglash",
+    "stop": "To'xtatish",
+    "error": "Ovoz ochilmadi. Internetni tekshirib, qayta bosing."
+  },
+  "words": {
+    "showAll": "Hammasi",
+    "hideRu": "Ruschasi yashirin",
+    "hideUz": "Tarjimasi yashirin",
+    "reveal": "Ko'rsatish"
+  },
+  "dialog": {
+    "listen": "1. Tinglash",
+    "text": "2. Matn",
+    "translation": "3. Tarjima",
+    "choice": "Jasur nima deydi?"
+  },
+  "quiz": {
+    "typeAnswer": "Ruscha yozing",
+    "listen": "Ovozni tinglash",
+    "check": "Tekshirish",
+    "result": "Natija: {correct} / {total}",
+    "retry": "Qayta ishlash",
+    "correctAnswer": "To'g'ri javob: {answer}."
+  },
+  "error": {
+    "title": "Xatolik yuz berdi",
+    "description": "Birozdan keyin qayta urinib ko'ring.",
+    "reload": "Qayta yuklash",
+    "notFoundTitle": "Sahifa topilmadi",
+    "notFoundDescription": "Bunday sahifa yo'q yoki u ko'chirilgan. Manzilni tekshirib ko'ring.",
+    "home": "Bosh sahifa"
+  },
+  "settings": {
+    "title": "Sozlamalar",
+    "reset": "Asliga qaytarish",
+    "close": "Yopish",
+    "fullscreen": "To'liq ekran",
+    "exitFullscreen": "To'liq ekrandan chiqish",
+    "darkMode": "Tungi rejim",
+    "contrast": "Kontrast",
+    "rtl": "O'ngdan chapga",
+    "compact": "Ixcham",
+    "compactHint": "Faqat 1600px dan keng ekranlarda",
+    "presets": "Ranglar",
+    "font": "Shrift",
+    "nav": "Menyu",
+    "layout": "Joylashuv",
+    "color": "Rang",
+    "integrate": "Yorug'",
+    "apparent": "To'q"
+  }
+}

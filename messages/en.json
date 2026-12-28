@@ -1,0 +1,118 @@
+{
+  "nav": { "learning": "Learning", "courses": "Courses", "menu": "Menu" },
+  "language": "Language",
+  "account": { "profile": "Profile", "close": "Close", "signOut": "Sign out" },
+  "search": {
+    "placeholder": "Search...",
+    "enterKeywords": "Enter a search term",
+    "notFound": "Not found",
+    "noResults": "No results for \"{query}\"."
+  },
+  "signIn": {
+    "metaTitle": "Sign in",
+    "title": "Sign in",
+    "button": "Sign in with Telegram",
+    "loading": "Please wait...",
+    "instruction": "Press <b>Start</b> in the bot and confirm if the code matches:",
+    "waiting": "Waiting for confirmation...",
+    "openTelegram": "Telegram didn't open? Click here",
+    "errorWebApp": "Automatic sign-in failed. Close the app and open it from the bot again.",
+    "errorExpired": "The request was cancelled or has expired. Please try again.",
+    "errorNetwork": "Couldn't reach Telegram. Please try again shortly."
+  },
+  "course": {
+    "grammar": "Grammar",
+    "grammarHint": "All rules and tables of the course in one place. Tap a rule to open it.",
+    "openLesson": "Open the lesson: day {number}",
+    "notDone": "not studied yet",
+    "title": "Courses",
+    "empty": "No courses yet.",
+    "progressLabel": "Course progress",
+    "progress": "{done} / {total} days · {percent}%",
+    "streak": "🔥 {count}-day streak",
+    "start": "Start: day {number}",
+    "continue": "Continue: day {number}",
+    "finished": "🎉 Course completed!",
+    "dayTitle": "Day {number}. {title}",
+    "dayNumber": "Day {number}",
+    "minutes": "{count} min",
+    "done": "completed",
+    "next": "Up next"
+  },
+  "day": {
+    "grammar": "Grammar",
+    "finish": "Mark day complete",
+    "undo": "Mark as not completed",
+    "nextDay": "Next day",
+    "saveError": "Couldn't save. Please try again.",
+    "video": "Video",
+    "article": "Article",
+    "exercise": "Exercise",
+    "quiz": "Quick quiz",
+    "source": "Source: {name}",
+    "openSource": "Open on {name}",
+    "words": "Words",
+    "dialog": "Dialogue",
+    "core": "★ Short day",
+    "coreHint": "Short on time? Do only the parts marked ★: {count} minutes in total. The day still counts."
+  },
+  "goal": {
+    "title": "Why do you need Russian?",
+    "hint": "The mission below changes to match. You can switch at any time and keep your results.",
+    "life": "Everyday life",
+    "work": "Work"
+  },
+  "audio": {
+    "play": "Listen: {text}",
+    "playAll": "Play all",
+    "stop": "Stop",
+    "error": "Couldn't play the audio. Check your connection and tap again."
+  },
+  "words": {
+    "showAll": "Show all",
+    "hideRu": "Hide Russian",
+    "hideUz": "Hide translation",
+    "reveal": "Show"
+  },
+  "dialog": {
+    "listen": "1. Listen",
+    "text": "2. Text",
+    "translation": "3. Translation",
+    "choice": "What does Jasur say?"
+  },
+  "quiz": {
+    "typeAnswer": "Type in Russian",
+    "listen": "Listen",
+    "check": "Check answers",
+    "result": "Score: {correct} / {total}",
+    "retry": "Try again",
+    "correctAnswer": "Correct answer: {answer}."
+  },
+  "error": {
+    "title": "Something went wrong",
+    "description": "Please try again shortly.",
+    "reload": "Reload",
+    "notFoundTitle": "Page not found",
+    "notFoundDescription": "This page doesn't exist or has moved. Check the address.",
+    "home": "Go home"
+  },
+  "settings": {
+    "title": "Settings",
+    "reset": "Reset",
+    "close": "Close",
+    "fullscreen": "Full screen",
+    "exitFullscreen": "Exit full screen",
+    "darkMode": "Dark mode",
+    "contrast": "Contrast",
+    "rtl": "Right to left",
+    "compact": "Compact",
+    "compactHint": "Only on screens wider than 1600px",
+    "presets": "Colors",
+    "font": "Font",
+    "nav": "Menu",
+    "layout": "Layout",
+    "color": "Color",
+    "integrate": "Light",
+    "apparent": "Dark"
+  }
+}
