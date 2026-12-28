@@ -15,6 +15,7 @@ import { week12 } from './russian/week-12';
 import { week13 } from './russian/week-13';
 import { week14 } from './russian/week-14';
 import { week15 } from './russian/week-15';
+import { week16 } from './russian/week-16';
 
 // ----------------------------------------------------------------------
 
@@ -41,5 +42,6 @@ export const course: CourseContent = {
     week13,
     week14,
     week15,
+    week16,
   ],
 };

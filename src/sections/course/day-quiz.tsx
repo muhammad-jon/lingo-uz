@@ -20,7 +20,9 @@ import { isCorrect, isAnswered, correctAnswer } from './check-answer';
 
 // ----------------------------------------------------------------------
 
-export function DayQuiz({ quiz: { questions } }: { quiz: Quiz }) {
+type Props = { quiz: Quiz; onCheck?: () => void };
+
+export function DayQuiz({ quiz: { questions }, onCheck }: Props) {
   const t = useTranslations('quiz');
 
   const id = useId();
@@ -30,6 +32,11 @@ export function DayQuiz({ quiz: { questions } }: { quiz: Quiz }) {
   const [checked, setChecked] = useState(false);
 
   const correct = questions.filter((q, index) => isCorrect(q, answers[index])).length;
+
+  const handleCheck = () => {
+    setChecked(true);
+    onCheck?.();
+  };
 
   const handleReset = () => {
     setAnswers({});
@@ -105,7 +112,7 @@ export function DayQuiz({ quiz: { questions } }: { quiz: Quiz }) {
         <Button
           variant="outlined"
           disabled={!questions.every((_, index) => isAnswered(answers[index]))}
-          onClick={() => setChecked(true)}
+          onClick={handleCheck}
         >
           {t('check')}
         </Button>

@@ -27,6 +27,9 @@ export function DayDialog({ data }: { data: Dialog }) {
 
   const [stage, setStage] = useState<Stage>('listen');
 
+  // Hikoya davomi javobni aytib qo'ymasin: tanlov tekshirilgandan keyin ochiladi
+  const [afterOpen, setAfterOpen] = useState(!data.choice);
+
   return (
     <Box sx={{ mt: 2 }}>
       <ToggleButtonGroup
@@ -102,11 +105,11 @@ export function DayDialog({ data }: { data: Dialog }) {
       {data.choice && (
         <Box sx={{ mt: 3 }}>
           <Typography variant="subtitle1">{t('choice')}</Typography>
-          <DayQuiz quiz={{ questions: [data.choice] }} />
+          <DayQuiz quiz={{ questions: [data.choice] }} onCheck={() => setAfterOpen(true)} />
         </Box>
       )}
 
-      {data.after && <ItemMarkdown>{data.after}</ItemMarkdown>}
+      {afterOpen && data.after && <ItemMarkdown>{data.after}</ItemMarkdown>}
     </Box>
   );
 }
