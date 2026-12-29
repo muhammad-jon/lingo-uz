@@ -196,7 +196,6 @@
   },
   "wordReview": {
     "title": "Word review",
-    "hint": "Say it in Russian out loud, then reveal the answer. If it came instantly, press Easy: the word will return much later.",
     "empty": "No words to review today. Words from a finished lesson appear here the next day.",
     "left": "Left: {count}",
     "show": "Show answer",
@@ -228,11 +227,22 @@
     "chooseDay": "Which day's words do you want to review?",
     "dayCount": "{total} words, {strong} solid",
     "noWords": "No words yet. Finish the first lesson and its words will appear here.",
-    "practiceHint": "Say it in Russian out loud, then reveal the answer.",
     "practiceEmpty": "No words here.",
     "practiceAll": "Great, you knew them all!",
     "practiceResult": "The ones you missed were added to tomorrow's review.",
-    "backToWords": "Back to words"
+    "backToWords": "Back to words",
+    "listenTask": "Listen and choose the meaning",
+    "listen": "Listen",
+    "showText": "Show the text",
+    "recallTask": "Say it in Russian out loud, then reveal the answer",
+    "typeTask": "Write it in Russian",
+    "typePlaceholder": "Type in Russian",
+    "check": "Check",
+    "right": "Correct!",
+    "wrong": "Correct answer:",
+    "typo": "I knew it, just a typo",
+    "speakInstead": "Say it instead of typing",
+    "next": "Continue"
   },
   "notebook": {
     "letters": "Write each letter 3 times",
@@ -310,7 +320,6 @@
   "dayReview": {
     "label": "Review",
     "title": "First, earlier words: {count}",
-    "hint": "Say it in Russian out loud, then reveal the answer. If it was effortless, press Easy.",
     "later": "Later, start the lesson",
     "next": "Start the lesson",
     "done": "done"

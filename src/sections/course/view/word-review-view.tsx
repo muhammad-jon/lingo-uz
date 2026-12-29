@@ -74,15 +74,9 @@ export function WordReviewView({
       )}
 
       {word && (
-        <>
-          <Typography sx={{ mt: 1, mb: 3, color: 'text.secondary' }}>
-            {t(practice ? 'practiceHint' : 'hint')}
-          </Typography>
-
-          <Card sx={{ p: 3 }}>
-            <WordQuestion session={session} practice={practice} />
-          </Card>
-        </>
+        <Card sx={{ p: 3, mt: 3 }}>
+          <WordQuestion session={session} practice={practice} />
+        </Card>
       )}
 
       {!!words.length && !word && (

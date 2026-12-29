@@ -3,7 +3,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { CONFIG } from 'src/config-global';
 import { requireUser } from 'src/server/current-user';
-import { toDueWord, getWordPlan } from 'src/server/words/queries';
+import { getWordPlan } from 'src/server/words/queries';
 import { getRoadmap, getDayItems, getDoneItems } from 'src/server/queries/courses';
 
 import { DayView } from 'src/sections/course/view';
@@ -36,7 +36,7 @@ export default async function Page({ params }: Props) {
 
   const { roadmap, day, nextDay } = data;
   const { goal } = await requireUser();
-  const [items, doneItems, { due, lessonCount }] = await Promise.all([
+  const [items, doneItems, { due, lessonCount, toQuestions }] = await Promise.all([
     getDayItems(day.id),
     getDoneItems(day.id),
     getWordPlan(roadmap.slug),
@@ -56,7 +56,7 @@ export default async function Page({ params }: Props) {
       week={week}
       doneItems={doneItems}
       // Tugatilgan darsni qayta ochganda kerak emas
-      reviewWords={(day.done ? [] : due.slice(0, lessonCount)).map(toDueWord)}
+      reviewWords={toQuestions(day.done ? [] : due.slice(0, lessonCount))}
     />
   );
 }

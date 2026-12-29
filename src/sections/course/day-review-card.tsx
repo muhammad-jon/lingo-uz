@@ -73,10 +73,9 @@ export function DayReviewCard({ courseSlug, words, open, onToggle, onNext }: Pro
 
       <div id={CONTENT_ID} hidden={!open}>
         {active ? (
-          <>
-            <Typography sx={{ mt: 1, mb: 2, color: 'text.secondary' }}>{t('hint')}</Typography>
+          <Box sx={{ mt: 2 }}>
             <WordQuestion session={session} />
-          </>
+          </Box>
         ) : (
           <Typography sx={{ mt: 2 }}>
             {tWords('result', { known: knownCount, total })}.{' '}

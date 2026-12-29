@@ -6,7 +6,6 @@ import { useTranslations } from 'next-intl';
 
 import Box from '@mui/material/Box';
 import Alert from '@mui/material/Alert';
-import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import LinearProgress from '@mui/material/LinearProgress';
@@ -14,12 +13,18 @@ import LinearProgress from '@mui/material/LinearProgress';
 import { SESSION_SIZE } from 'src/server/words/schedule';
 import { saveWordReview } from 'src/server/words/actions';
 
-import { play } from './audio/player';
-import { AudioButton } from './audio/audio-button';
+import { playWord, WordExercise } from './word-exercise';
 
 // ----------------------------------------------------------------------
 
 type Answer = { word: string; grade: Grade };
+
+/** So'z qayta so'ralganda javob boshqa joyda tursin */
+function moveOptions(word: DueWord): DueWord {
+  if (word.exercise.type !== 'listen') return word;
+  const [first, ...others] = word.exercise.options;
+  return { ...word, exercise: { type: 'listen', options: [...others, first] } };
+}
 
 type Options = {
   courseSlug: string;
@@ -43,7 +48,8 @@ export function useWordSession({ courseSlug, words: initial, firstCount, onFinis
   /** Birinchi javoblar: natija va keyingi takror shunga qarab belgilanadi */
   const [answers, setAnswers] = useState<Record<string, boolean>>({});
 
-  const [open, setOpen] = useState(false);
+  /** Nechanchi savol: bitta so'z ketma-ket so'ralsa ham mashq boshidan boshlansin */
+  const [turn, setTurn] = useState(0);
 
   const [unsaved, setUnsaved] = useState<Answer[]>([]);
 
@@ -69,11 +75,6 @@ export function useWordSession({ courseSlug, words: initial, firstCount, onFinis
     unsaved.forEach(save);
   };
 
-  const handleOpen = () => {
-    setOpen(true);
-    if (word.audio) play(`word-${word.key}`, [word.audio]);
-  };
-
   const handleAnswer = (grade: Grade) => {
     const known = grade !== 'unknown';
     if (!(word.key in answers)) {
@@ -81,8 +82,10 @@ export function useWordSession({ courseSlug, words: initial, firstCount, onFinis
       save({ word: word.key, grade });
     }
     // Bilmagan so'z shu o'tirishning o'zida oxirida yana chiqadi
-    setQueue(known ? queue.slice(1) : [...queue.slice(1), word]);
-    setOpen(false);
+    const next = known ? queue.slice(1) : [...queue.slice(1), moveOptions(word)];
+    setQueue(next);
+    setTurn(turn + 1);
+    if (next[0]?.exercise.type === 'listen') playWord(next[0]);
 
     if (known && queue.length === 1) saving.current.then(onFinish);
   };
@@ -95,14 +98,13 @@ export function useWordSession({ courseSlug, words: initial, firstCount, onFinis
 
   return {
     word,
-    open,
+    turn,
     knownCount,
     left: queue.length,
     total: session.length,
     /** Shu o'tirishdan keyin qoladigani */
     rest: words.length - range.end,
     unsavedCount: unsaved.length,
-    handleOpen,
     handleAnswer,
     handleMore,
     handleRetry,
@@ -117,11 +119,11 @@ type Props = {
   practice?: boolean;
 };
 
-/** Navbatdagi so'z: tarjimasi, javobi va baholash tugmalari */
+/** Navbatdagi so'z. Mashq turi so'z qanchalik mustahkamligiga bog'liq (words/exercise.ts). */
 export function WordQuestion({ session, practice }: Props) {
   const t = useTranslations('wordReview');
 
-  const { word, open, left, total, handleOpen, handleAnswer } = session;
+  const { word, turn, left, total, handleAnswer } = session;
 
   if (!word) return null;
 
@@ -137,69 +139,13 @@ export function WordQuestion({ session, practice }: Props) {
       />
 
       <Box sx={{ mt: 3, textAlign: 'center' }}>
-        <Stack
-          spacing={1}
-          alignItems="center"
-          justifyContent="center"
-          aria-live="polite"
-          sx={{ minHeight: 200 }}
-        >
-          <Typography variant="h5" component="p">
-            {word.uz}
-          </Typography>
-
-          {open && (
-            <>
-              <Typography variant="h4" component="p" lang="ru" sx={{ color: 'primary.main' }}>
-                {word.ru}
-              </Typography>
-              {word.example && (
-                <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                  {word.example}
-                </Typography>
-              )}
-              {word.audio && <AudioButton src={word.audio} label={word.ru} />}
-            </>
-          )}
-        </Stack>
-
-        {open ? (
-          <Stack direction="row" spacing={1}>
-            <Button
-              fullWidth
-              size="large"
-              color="error"
-              variant="soft"
-              onClick={() => handleAnswer('unknown')}
-            >
-              {t('unknown')}
-            </Button>
-            <Button
-              fullWidth
-              size="large"
-              color="success"
-              variant="contained"
-              onClick={() => handleAnswer('known')}
-            >
-              {t('known')}
-            </Button>
-            {!practice && (
-              <Button
-                fullWidth
-                size="large"
-                color="inherit"
-                variant="soft"
-                onClick={() => handleAnswer('easy')}
-              >
-                {t('easy')}
-              </Button>
-            )}
-          </Stack>
-        ) : (
-          <Button fullWidth size="large" variant="contained" onClick={handleOpen}>
-            {t('show')}
-          </Button>
-        )}
+        <WordExercise
+          key={turn}
+          word={word}
+          canEase={!practice}
+          autoFocus={turn > 0}
+          onAnswer={handleAnswer}
+        />
       </Box>
     </>
   );

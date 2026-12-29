@@ -2,9 +2,9 @@ import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
 import { CONFIG } from 'src/config-global';
+import { getWordPlan } from 'src/server/words/queries';
 import { getRoadmap } from 'src/server/queries/courses';
 import { SESSION_SIZE } from 'src/server/words/schedule';
-import { toDueWord, getWordPlan } from 'src/server/words/queries';
 
 import { WordsView, WordDaysView, WordReviewView } from 'src/sections/course/view';
 
@@ -35,7 +35,9 @@ export default async function Page({ params, searchParams }: Props) {
 
   if (!roadmap) notFound();
 
-  const { all, due, hard, todayCount, total, strong, learned } = await getWordPlan(roadmap.slug);
+  const { all, due, hard, todayCount, total, strong, learned, toQuestions } = await getWordPlan(
+    roadmap.slug
+  );
 
   const course = { courseSlug: roadmap.slug, courseTitle: roadmap.title };
   const progress = { total, strong, learned };
@@ -48,7 +50,7 @@ export default async function Page({ params, searchParams }: Props) {
       practice={practice}
       progress={progress}
       firstCount={firstCount}
-      words={words.map(toDueWord)}
+      words={toQuestions(words)}
     />
   );
 

@@ -196,7 +196,6 @@
   },
   "wordReview": {
     "title": "So'zlarni takrorlash",
-    "hint": "Ruschasini ovoz chiqarib ayting, keyin javobni oching. O'ylamasdan ayta olsangiz, «Oson» ni bosing: so'z ancha kech qaytadi.",
     "empty": "Bugun takrorlaydigan so'z yo'q. Dars tugatilgach, uning so'zlari ertasiga shu yerda chiqadi.",
     "left": "Qoldi: {count}",
     "show": "Javobni ochish",
@@ -228,11 +227,22 @@
     "chooseDay": "Qaysi kunning so'zlarini takrorlaysiz?",
     "dayCount": "{total} ta so'z, {strong} tasi mustahkam",
     "noWords": "Hali so'z yo'q. Birinchi darsni tugating, uning so'zlari shu yerga qo'shiladi.",
-    "practiceHint": "Ruschasini ovoz chiqarib ayting, keyin javobni oching.",
     "practiceEmpty": "Bu yerda so'z yo'q.",
     "practiceAll": "Zo'r, hammasini bildingiz!",
     "practiceResult": "Bilmaganlaringiz ertangi takrorlashga qo'shildi.",
-    "backToWords": "So'zlarga qaytish"
+    "backToWords": "So'zlarga qaytish",
+    "listenTask": "Eshiting va tarjimasini toping",
+    "listen": "Tinglash",
+    "showText": "Yozuvini ko'rsatish",
+    "recallTask": "Ruschasini ovoz chiqarib ayting, keyin javobni oching",
+    "typeTask": "Ruschasini yozing",
+    "typePlaceholder": "Ruscha yozing",
+    "check": "Tekshirish",
+    "right": "To'g'ri!",
+    "wrong": "To'g'risi:",
+    "typo": "Bilardim, harfda adashdim",
+    "speakInstead": "Yozmasdan aytaman",
+    "next": "Davom etish"
   },
   "notebook": {
     "letters": "Har harfni 3 martadan yozing",
@@ -310,7 +320,6 @@
   "dayReview": {
     "label": "Takrorlash",
     "title": "Avval eski so'zlar: {count} ta",
-    "hint": "Ruschasini ovoz chiqarib ayting, keyin javobni oching. Qiynalmasdan aytsangiz, «Oson» ni bosing.",
     "later": "Keyinroq, darsni boshlash",
     "next": "Darsni boshlash",
     "done": "bajarildi"
