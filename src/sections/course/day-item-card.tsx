@@ -20,6 +20,7 @@ import { DayBuild } from './day-build';
 import { DayDialog } from './day-dialog';
 import { DayNotebook } from './day-notebook';
 import { ItemMarkdown } from './item-markdown';
+import { ItemFeedback } from './item-feedback';
 import { getYoutubeEmbedUrl } from './youtube';
 
 // ----------------------------------------------------------------------
@@ -40,6 +41,8 @@ const ICONS = {
 type Props = {
   item: DayItem;
   week?: { title: string; href: string }[];
+  /** Bo'lim tagida "Xato yoki taklif" */
+  feedback: boolean;
   done: boolean;
   open: boolean;
   /** Oldingi bo'lim tugab, shu bo'lim ochildi */
@@ -55,6 +58,7 @@ type Props = {
 export function DayItemCard({
   item,
   week,
+  feedback,
   done,
   open,
   focused,
@@ -184,6 +188,7 @@ export function DayItemCard({
               {t('unmarkItem')}
             </Button>
           )}
+          {feedback && <ItemFeedback />}
         </Stack>
       </div>
     </Card>

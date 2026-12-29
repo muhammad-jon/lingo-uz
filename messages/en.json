@@ -258,5 +258,19 @@
     "next": "Continue",
     "finished": "That's the end. Try another role too.",
     "again": "Once more"
+  },
+  "feedback": {
+    "open": "Report or suggest",
+    "title": "What happened?",
+    "text": "Mistake in the text",
+    "audio": "Bad audio",
+    "unclear": "Unclear",
+    "hard": "Too hard",
+    "broken": "Not working",
+    "idea": "Suggestion",
+    "note": "Comment (optional)",
+    "send": "Send",
+    "cancel": "Cancel",
+    "preview": "This is a preview: your comment was not saved."
   }
 }

@@ -205,6 +205,8 @@ export function DayView({
             <DayItemCard
               item={item}
               week={weekLinks}
+              // Namuna: yoqsa hamma kunga qo'yiladi
+              feedback={day.number === 1}
               done={doneItems.includes(item.key)}
               open={openItems.includes(item.key)}
               focused={focusedItem === item.key}

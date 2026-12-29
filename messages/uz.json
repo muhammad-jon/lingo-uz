@@ -258,5 +258,19 @@
     "next": "Davom etish",
     "finished": "Dialog tugadi. Endi boshqa rolda ham urinib ko'ring.",
     "again": "Yana bir marta"
+  },
+  "feedback": {
+    "open": "Xato yoki taklif",
+    "title": "Nima bo'ldi?",
+    "text": "Matnda xato",
+    "audio": "Ovoz yomon",
+    "unclear": "Tushunarsiz",
+    "hard": "Juda qiyin",
+    "broken": "Ishlamayapti",
+    "idea": "Taklif",
+    "note": "Izoh (ixtiyoriy)",
+    "send": "Yuborish",
+    "cancel": "Bekor qilish",
+    "preview": "Bu hozircha namuna: izoh saqlanmadi."
   }
 }
