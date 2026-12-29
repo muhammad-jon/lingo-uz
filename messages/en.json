@@ -306,5 +306,13 @@
     "hidden": "hidden",
     "hide": "Hide",
     "unhide": "Show"
+  },
+  "dayReview": {
+    "label": "Review",
+    "title": "First, earlier words: {count}",
+    "hint": "Say it in Russian out loud, then reveal the answer. If it was effortless, press Easy.",
+    "later": "Later, start the lesson",
+    "next": "Start the lesson",
+    "done": "done"
   }
 }

@@ -11,7 +11,7 @@ export const LEARNED_LEVEL = INTERVALS.length;
 /** Kamida ikki hafta eslab qoladigan so'z */
 export const STRONG_LEVEL = 3;
 
-/** Me'yordan keyin davom etsa, bir o'tirishda */
+/** Bir o'tirishda: taxminan 5 daqiqa */
 export const SESSION_SIZE = 20;
 
 export const GRADES = ['unknown', 'known', 'easy'] as const;
@@ -110,6 +110,11 @@ export function getReviewPlan<T>(words: Learned<T>[], states: WordState[], today
 
   const doneToday = states.filter(({ reviewedOn }) => reviewedOn === today).length;
 
+  const todayCount = Math.max(
+    0,
+    Math.min(due.length, getDailyGoal(due.length + doneToday) - doneToday)
+  );
+
   // Qiynalgan so'z mustahkam bo'lguncha shu ro'yxatda turadi
   const hard = all
     .filter(({ level, misses, failed }) => failed || (misses > 0 && level < STRONG_LEVEL))
@@ -120,7 +125,9 @@ export function getReviewPlan<T>(words: Learned<T>[], states: WordState[], today
     due,
     hard,
     /** Bugungi me'yordan qolgani */
-    todayCount: Math.max(0, Math.min(due.length, getDailyGoal(due.length + doneToday) - doneToday)),
+    todayCount,
+    /** Dars boshida: kuniga bir o'tirishdan oshmasin, dars cho'zilib ketadi */
+    lessonCount: Math.max(0, Math.min(todayCount, SESSION_SIZE - doneToday)),
     total: all.length,
     strong: all.filter(({ strong }) => strong).length,
     learned: all.filter(({ level }) => level >= LEARNED_LEVEL).length,

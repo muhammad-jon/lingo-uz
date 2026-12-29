@@ -2,6 +2,7 @@
 
 import type { Goal } from 'src/server/current-user';
 import type { Words } from 'src/server/content/format';
+import type { DueWord } from 'src/server/words/queries';
 import type { DayItem, RoadmapDay } from 'src/server/queries/courses';
 
 import { useTranslations } from 'next-intl';
@@ -30,6 +31,7 @@ import { Iconify } from 'src/components/iconify';
 import { stop } from '../audio/player';
 import { GoalSwitch } from '../goal-switch';
 import { DayItemCard } from '../day-item-card';
+import { DayReviewCard } from '../day-review-card';
 
 // ----------------------------------------------------------------------
 
@@ -40,6 +42,8 @@ type Props = {
   nextDay: RoadmapDay | null;
   items: DayItem[];
   doneItems: string[];
+  /** Dars boshida takrorlanadigan eski so'zlar */
+  reviewWords: DueWord[];
   /** Faqat haftaning oxirgi (nazorat) kunida */
   week?: RoadmapDay[];
   goal: Goal;
@@ -52,6 +56,7 @@ export function DayView({
   nextDay,
   items: allItems,
   doneItems: savedDoneItems,
+  reviewWords: savedReviewWords,
   week,
   goal: savedGoal,
 }: Props) {
@@ -76,11 +81,19 @@ export function DayView({
   const required = items.filter((item) => item.minutes !== null);
   const doneCount = required.filter((item) => doneItems.includes(item.key)).length;
 
+  // Belgi qo'yilganda sahifa yangilanadi: boshlangan takrorlash yo'qolmasin
+  const [reviewWords] = useState(savedReviewWords);
+
+  // Dars o'rtasidan davom etsa, takrorlash yo'lni to'smasin
+  const [reviewOpen, setReviewOpen] = useState(
+    reviewWords.length > 0 && !required.some((item) => doneItems.includes(item.key))
+  );
+
   // Birdaniga bitta bo'lim ochiq: uzun dars ko'zni qo'rqitmasin
   const [openItems, setOpenItems] = useState(() =>
     required
       .filter((item) => !doneItems.includes(item.key))
-      .slice(0, 1)
+      .slice(0, reviewOpen ? 0 : 1)
       .map((item) => item.key)
   );
 
@@ -125,6 +138,16 @@ export function DayView({
       ...(next ? [next.key] : []),
     ]);
     setFocusedItem(next?.key);
+  };
+
+  const handleReviewNext = () => {
+    setReviewOpen(false);
+    stop();
+
+    const next = required.find((item) => !doneItems.includes(item.key));
+    if (!next) return;
+    setOpenItems((current) => (current.includes(next.key) ? current : [...current, next.key]));
+    setFocusedItem(next.key);
   };
 
   const weekLinks = week?.map(({ slug, title }) => ({
@@ -204,6 +227,15 @@ export function DayView({
       </Box>
 
       <Stack spacing={3}>
+        {reviewWords.length > 0 && (
+          <DayReviewCard
+            courseSlug={courseSlug}
+            words={reviewWords}
+            open={reviewOpen}
+            onToggle={() => setReviewOpen(!reviewOpen)}
+            onNext={handleReviewNext}
+          />
+        )}
         {items.map((item) => (
           <Fragment key={item.id}>
             {item === firstGoalItem && (

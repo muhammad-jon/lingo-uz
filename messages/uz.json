@@ -306,5 +306,13 @@
     "hidden": "yashirilgan",
     "hide": "Yashirish",
     "unhide": "Ko'rsatish"
+  },
+  "dayReview": {
+    "label": "Takrorlash",
+    "title": "Avval eski so'zlar: {count} ta",
+    "hint": "Ruschasini ovoz chiqarib ayting, keyin javobni oching. Qiynalmasdan aytsangiz, «Oson» ni bosing.",
+    "later": "Keyinroq, darsni boshlash",
+    "next": "Darsni boshlash",
+    "done": "bajarildi"
   }
 }

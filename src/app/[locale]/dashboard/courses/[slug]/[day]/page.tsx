@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { CONFIG } from 'src/config-global';
 import { requireUser } from 'src/server/current-user';
+import { toDueWord, getWordPlan } from 'src/server/words/queries';
 import { getRoadmap, getDayItems, getDoneItems } from 'src/server/queries/courses';
 
 import { DayView } from 'src/sections/course/view';
@@ -35,7 +36,11 @@ export default async function Page({ params }: Props) {
 
   const { roadmap, day, nextDay } = data;
   const { goal } = await requireUser();
-  const [items, doneItems] = await Promise.all([getDayItems(day.id), getDoneItems(day.id)]);
+  const [items, doneItems, { due, lessonCount }] = await Promise.all([
+    getDayItems(day.id),
+    getDoneItems(day.id),
+    getWordPlan(roadmap.slug),
+  ]);
 
   const week = roadmap.modules.find((module) => module.days.at(-1)?.id === day.id)?.days;
 
@@ -50,6 +55,8 @@ export default async function Page({ params }: Props) {
       items={items}
       week={week}
       doneItems={doneItems}
+      // Tugatilgan darsni qayta ochganda kerak emas
+      reviewWords={(day.done ? [] : due.slice(0, lessonCount)).map(toDueWord)}
     />
   );
 }

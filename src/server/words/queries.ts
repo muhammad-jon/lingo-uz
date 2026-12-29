@@ -16,6 +16,15 @@ type Word = Words['words'][number];
 
 export type DueWord = Pick<Word, 'ru' | 'uz' | 'example' | 'audio'> & { key: string };
 
+/** Brauzerga faqat keraklisi yuboriladi */
+export const toDueWord = ({ key, ru, uz, example, audio }: DueWord): DueWord => ({
+  key,
+  ru,
+  uz,
+  example,
+  audio,
+});
+
 /** O'quvchi tugatgan kunlardagi lug'at: hammasi, bugungi va qiyin so'zlar, me'yor va natija. */
 export async function getWordPlan(courseSlug: string) {
   const { id: userId, goal } = await requireUser();

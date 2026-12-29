@@ -102,10 +102,18 @@ test("kunlik me'yor: 20, ko'p yig'ilsa 30 yoki 40; bugun qilingani ayriladi", ()
         reviewedOn: TODAY,
       })),
       TODAY
-    ).todayCount;
+    );
 
-  assert.deepEqual([plan(5, 0), plan(40, 0), plan(100, 0), plan(500, 0)], [5, 20, 30, 40]);
-  assert.deepEqual([plan(20, 20), plan(80, 20), plan(70, 30)], [0, 10, 0]);
+  const today = (due: number, done: number) => plan(due, done).todayCount;
+  const lesson = (due: number, done: number) => plan(due, done).lessonCount;
+
+  assert.deepEqual([today(5, 0), today(40, 0), today(100, 0), today(500, 0)], [5, 20, 30, 40]);
+  assert.deepEqual([today(20, 20), today(80, 20), today(70, 30)], [0, 10, 0]);
+  // Dars boshida ko'pi bilan 20 ta, shu kuni ikkinchi marta chiqmaydi
+  assert.deepEqual(
+    [lesson(5, 0), lesson(500, 0), lesson(490, 10), lesson(480, 20)],
+    [5, 20, 10, 0]
+  );
 });
 
 test("qiyin so'zlar: ko'p xato qilingani birinchi, mustahkam bo'lgach chiqib ketadi", () => {
