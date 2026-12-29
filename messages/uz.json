@@ -67,7 +67,7 @@
     "dialog": "Dialog",
     "core": "★ Qisqa kun",
     "coreHint": "Vaqtingiz kammi? Faqat ★ belgili qismlarni qiling: jami {count} daqiqa. Kun baribir hisobga o'tadi.",
-    "drill": "Harf mashqi",
+    "drill": "O'qish va eshitish",
     "optional": "ixtiyoriy",
     "itemDone": "bajarildi",
     "markItem": "Bajardim",
@@ -220,7 +220,7 @@
   "drill": {
     "read": "O'qing, keyin bosib tekshiring",
     "readHint": "Avval ovoz chiqarib o'zingiz ayting.",
-    "listen": "Eshiting va harfni toping",
+    "listen": "Eshiting va toping",
     "left": "Qoldi: {count}",
     "play": "Tinglash",
     "right": "To'g'ri:",

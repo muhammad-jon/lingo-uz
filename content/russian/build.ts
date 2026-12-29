@@ -5,7 +5,10 @@ import { say } from './voice';
 // ----------------------------------------------------------------------
 
 /** Gap o'rtasida ham katta harf bilan yoziladi. Qolgan so'zlar kichik: katta harf javobni aytib qo'ymasin. */
-const NAMES = ['Жасу́р', 'Ди́ма', 'Ле́на', 'О́льга', 'А́нна', 'Серге́евна', 'Нилуфа́р', 'Руста́м'];
+const NAMES = [
+  ...['Жасу́р', 'Ди́ма', 'Ле́на', 'О́льга', 'А́нна', 'Серге́евна', 'Нилуфа́р', 'Руста́м'],
+  ...['Узбекиста́на', 'Росси́и', 'Москвы́', 'Каза́ни', 'Сама́ры'],
+];
 
 const getTiles = (sentence: string) =>
   sentence

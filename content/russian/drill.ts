@@ -16,13 +16,19 @@ function sayPart(part: string) {
 /**
  * `syllables`: "ма мо та". `rounds`: ["ща", "Ш Щ"] — eshitiladi, harf tanlanadi.
  * To'g'ri javob matndan topiladi: variantlardan faqat bittasi so'zda bo'lishi kerak.
+ * Topib bo'lmasa, uchinchi bo'lib yoziladi: ["семь", "7 8", "7"].
  */
-export function drill(syllables: string, rounds: [said: string, letters: string][]): Drill {
+export function drill(
+  syllables: string,
+  rounds: [said: string, options: string, answer?: string][]
+): Drill {
   return {
     syllables: syllables.split(' ').map((ru) => ({ ru, audio: sayPart(ru) })),
-    rounds: rounds.map(([text, letters]) => {
-      const options = letters.split(' ');
-      const matches = options.filter((letter) => text.toLowerCase().includes(letter.toLowerCase()));
+    rounds: rounds.map(([text, choices, right]) => {
+      const options = choices.split(' ');
+      const matches = options.filter((option) =>
+        right ? option === right : text.toLowerCase().includes(option.toLowerCase())
+      );
       if (matches.length !== 1) throw new Error(`Harf mashqi: «${text}» uchun javob bitta emas`);
       return { text, audio: sayPart(text), options, answer: options.indexOf(matches[0]) };
     }),

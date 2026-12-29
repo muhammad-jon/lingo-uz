@@ -67,7 +67,7 @@
     "dialog": "Dialogue",
     "core": "★ Short day",
     "coreHint": "Short on time? Do only the parts marked ★: {count} minutes in total. The day still counts.",
-    "drill": "Letter practice",
+    "drill": "Reading and listening",
     "optional": "optional",
     "itemDone": "done",
     "markItem": "Done",
@@ -220,7 +220,7 @@
   "drill": {
     "read": "Read, then tap to check",
     "readHint": "Say it out loud yourself first.",
-    "listen": "Listen and find the letter",
+    "listen": "Listen and choose",
     "left": "Left: {count}",
     "play": "Listen",
     "right": "Correct:",

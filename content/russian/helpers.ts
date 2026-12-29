@@ -31,6 +31,9 @@ export const word = (ru: string, uz: string, options: WordOptions = {}) => ({
   audio: say(options.audio ?? ru, options.voice),
 });
 
+/** Ovozli gap: daftardagi ko'chirish va eshitib yozish uchun */
+export const phrase = (ru: string, uz: string) => ({ ru, uz, audio: say(ru) });
+
 const SPEAKERS = {
   jasur: 'Jasur',
   dima: 'Dima',

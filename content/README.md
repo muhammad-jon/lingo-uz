@@ -24,7 +24,7 @@ Testda `options`/`answer` o'rniga `accept: ['де́вять', '9']` yozilsa, o'q
 
 ## Harf mashqi
 
-`type: 'drill', data: drill('ша ща', [['ща', 'Ш Щ']])` (`content/russian/drill.ts`): bo'g'inlarni o'qib tekshirish, keyin eshitib harfni topish. To'g'ri javob aytilgan bo'g'indan topiladi, shuning uchun variantlardan faqat bittasi unda bo'lsin.
+`type: 'drill', data: drill('ша ща', [['ща', 'Ш Щ']])` (`content/russian/drill.ts`): bo'g'inlarni o'qib tekshirish, keyin eshitib harfni topish. To'g'ri javob aytilgan bo'g'indan topiladi, shuning uchun variantlardan faqat bittasi unda bo'lsin. So'z va sonda javobni o'zingiz yozing: `['семь', '7 8', '7']`.
 
 ## Gap tuzish, ko'cha yozuvi, ovoz yozish
 

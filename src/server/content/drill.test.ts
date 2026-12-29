@@ -19,6 +19,19 @@ test("harf mashqi: to'g'ri javob aytilgan bo'g'indan topiladi", () => {
   assert.ok(drillSchema.safeParse(data).success);
 });
 
+test("so'z va son mashqi: to'g'ri javob alohida yoziladi", () => {
+  const { rounds } = drill('семь', [
+    ['семь', '7 8', '7'],
+    ['Она́ студе́нтка.', 'он она́ они́', 'она́'],
+  ]);
+
+  assert.deepEqual(
+    rounds.map(({ options, answer }) => options[answer]),
+    ['7', 'она́']
+  );
+  assert.throws(() => drill('семь', [['семь', '7 8', '9']]));
+});
+
 test("harf mashqi: javobi noaniq savol yozib bo'lmaydi", () => {
   assert.throws(() => drill('ма', [['ма', 'М А']]));
   assert.throws(() => drill('ма', [['ма', 'Н Т']]));

@@ -1,6 +1,8 @@
 import type { CourseContent } from '../../src/server/content/format';
 
-import { line, pick, word, typed } from './helpers';
+import { drill } from './drill';
+import { build } from './build';
+import { line, pick, word, typed, phrase } from './helpers';
 
 // ----------------------------------------------------------------------
 
@@ -57,7 +59,7 @@ export const week2: CourseContent['modules'][number] = {
         {
           type: 'dialog',
           title: '6-epizod: «Кто он?»',
-          minutes: 9,
+          minutes: 8,
           core: true,
           body: `Kech bo'ldi. Taksidan uzun paltoli odam tushadi. Qo'lida kichkina chamadon, yuzida sirli tabassum.
 
@@ -140,6 +142,7 @@ export const week2: CourseContent['modules'][number] = {
           title: "Yangi so'zlar",
           minutes: 7,
           core: true,
+          body: 'So\'z oxiridagi jarangli undosh jarangsiz aytiladi: **друг** — "druk". Keyin unli kelsa, qaytib jarangli bo\'ladi: **подру́га**. Hozir faqat eshiting, qoidasi 5-haftada.',
           data: {
             vocab: true,
             words: [
@@ -165,9 +168,25 @@ export const week2: CourseContent['modules'][number] = {
           },
         },
         {
+          type: 'drill',
+          title: 'Quloq mashqi: он, она́, они́',
+          minutes: 3,
+          body: 'Uchala so\'z juda o\'xshash, farqi oxirida: **он** — hech narsa yo\'q, **она́** — "a", **они́** — "i".',
+          data: drill('он она́ они́ друг подру́га студе́нт студе́нтка', [
+            ['Он гость.', 'он она́ они́', 'он'],
+            ['Она́ студе́нтка.', 'он она́ они́', 'она́'],
+            ['Кто они́?', 'он она́ они́', 'они́'],
+            ['студе́нт', 'студе́нт студе́нтка', 'студе́нт'],
+            ['Э́то подру́га.', 'друг подру́га', 'подру́га'],
+            ['Кто она́?', 'он она́ они́', 'она́'],
+            ['Э́то не чай.', 'не нет', 'не'],
+            ['Нет, э́то чай.', 'не нет', 'нет'],
+          ]),
+        },
+        {
           type: 'grammar',
           title: 'Он, она́, они́ va «не» (emas)',
-          minutes: 6,
+          minutes: 5,
           body: `O'zbekchada "u" bitta. Ruschada uchta so'z bor. Dialogga qarab, o'zingiz toping: qaysi biri kim haqida?
 
 | Kim haqida | Ruscha |
@@ -183,12 +202,8 @@ Endi gaplarni o'zingiz tuzing, keyin javobni oching.`,
             hide: 'ru',
             words: [
               word('Он студе́нт.', 'U talaba. (Dima)'),
-              word('Она́ студе́нтка.', 'U talaba. (Nilufar)'),
-              word('Он не студе́нт.', 'U talaba emas. (mehmon)'),
               word('Я не тури́ст.', 'Men turist emasman. (yigit)'),
-              word('Э́то не ключ.', 'Bu kalit emas.'),
               word('Она́ не администра́тор.', 'U administrator emas. (Madina)'),
-              word('Кто они́?', 'Ular kim?'),
             ],
           },
         },
@@ -210,35 +225,17 @@ Ovoz chiqarib to'ldiring: 1) — Э́то чай? — …, э́то … чай. 
 Javob: 1) Нет, не. 2) Нет, не.`,
         },
         {
-          type: 'words',
-          title: "Avval o'zingiz ayting",
-          minutes: 5,
-          body: SELF_TEST,
-          data: {
-            hide: 'ru',
-            words: [
-              word('Кто э́то?', 'Bu kim?'),
-              word('Он гость.', 'U mehmon. (erkak)'),
-              word('Нет, он не друг.', "Yo'q, u do'stim emas."),
-              word('Э́то подру́га.', 'Bu — dugonam.'),
-              word('Я студе́нт.', 'Men talabaman. (yigit)'),
-              word('Я студе́нтка.', 'Men talabaman. (qiz)'),
-            ],
-          },
-        },
-        {
-          type: 'words',
-          title: 'Talaffuz: «друг» — oxirida «k»',
-          minutes: 4,
-          body: 'So\'z oxiridagi jarangli undosh jarangsiz aytiladi: **друг** — "druk". Keyin unli kelsa, qaytib jarangli bo\'ladi: **подру́га**. Hozir faqat eshiting va takrorlang, qoida 5-haftada.',
-          data: {
-            words: [
-              word('друг', '"druk"'),
-              word('подру́га', '"padruga": bu yerda aniq «г»'),
-              word('она́', '"ana": urg\'usiz «о» — "a"'),
-              word('они́', '"ani"'),
-            ],
-          },
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: "So'zlarni to'g'ri tartibda bosing. Diqqat: ortiqcha so'z ham bor.",
+          data: build([
+            ['U turist emas. (erkak)', 'Он не тури́ст.', { extra: 'нет' }],
+            ['U talaba. (Nilufar)', 'Она́ студе́нтка.', { extra: 'он' }],
+            ["Yo'q, u do'stim emas.", 'Нет, он не друг.', { extra: 'она́' }],
+            ['Bu kalit emas.', 'Э́то не ключ.', { extra: 'нет' }],
+            ['Ular kim?', 'Кто они́?', { extra: 'он', also: ['Они́ кто?'] }],
+          ]),
         },
         {
           type: 'quiz',
@@ -273,6 +270,29 @@ Javob: 1) Нет, не. 2) Нет, не.`,
                 'друг'
               ),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 5,
+          data: {
+            copy: [
+              phrase('он', 'u (erkak)'),
+              phrase('она́', 'u (ayol)'),
+              phrase('они́', 'ular'),
+              phrase('друг', "do'st"),
+              phrase('студе́нт', 'talaba'),
+            ],
+            dictation: [
+              phrase('Он гость.', 'U mehmon.'),
+              phrase('Она́ студе́нтка.', 'U talaba.'),
+              phrase('Он не тури́ст.', 'U turist emas.'),
+            ],
+            own: {
+              task: 'Ikki tanishingiz haqida yozing: ismi va u kim.',
+              sample: 'Э́то Али́шер. Он студе́нт. Э́то Ма́ша. Она́ не студе́нтка.',
+            },
           },
         },
         {
@@ -422,7 +442,7 @@ Javob: 1) Нет, не. 2) Нет, не.`,
         {
           type: 'grammar',
           title: '«Я из…»: qayerdanligini aytish',
-          minutes: 5,
+          minutes: 4,
           body: `O'zbekchada "-dan" so'z **oxiriga** qo'shiladi: Qo'qon**dan**. Ruschada **из** so'zdan **oldin** turadi: **из** Кока́нда.
 
 So'zning oxiri ham ozgina o'zgaradi: Кока́нд → из Кока́нд**а**, Москва́ → из Москв**ы́**. Qoidasi 11-haftada. Hozir **o'z shahringizni tayyor ibora sifatida** yodlab oling.
@@ -446,7 +466,7 @@ Ro'yxatda shahringiz bo'lmasa, «Я из Узбекиста́на» deng.`,
         {
           type: 'quiz',
           title: 'Quloq mashqi: kim qayerdan?',
-          minutes: 6,
+          minutes: 5,
           body: "Har ovozni ikki martadan ortiq tinglasangiz ham bo'ladi. Baho qo'yilmaydi.",
           data: {
             questions: [
@@ -498,7 +518,7 @@ Ro'yxatda shahringiz bo'lmasa, «Я из Узбекиста́на» deng.`,
         {
           type: 'words',
           title: "Talaffuz: urg'usiz «о»",
-          minutes: 4,
+          minutes: 3,
           body: 'Qoida endi to\'liq: **urg\'u tushgan «о» — "o", urg\'usiz «о» — "a"ga yaqin.** Avval o\'zingiz ayting, keyin tinglang.',
           data: {
             words: [
@@ -512,21 +532,36 @@ Ro'yxatda shahringiz bo'lmasa, «Я из Узбекиста́на» deng.`,
           },
         },
         {
-          type: 'words',
-          title: "Avval o'zingiz ayting",
-          minutes: 5,
-          body: SELF_TEST,
-          data: {
-            hide: 'ru',
-            words: [
-              word('Отку́да вы?', 'Qayerdansiz?'),
-              word('Я из Узбекиста́на.', "Men O'zbekistondanman."),
-              word('Я то́же из Узбекиста́на.', "Men ham O'zbekistondanman."),
-              word('Вы из Москвы́ и́ли из Каза́ни?', 'Moskvadanmisiz yoki Qozondanmi?'),
-              word('Она́ не из Росси́и.', 'U Rossiyadan emas. (ayol)'),
-              word('Чай и вода́, пожа́луйста.', 'Choy va suv, iltimos.'),
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: "So'zlarni to'g'ri tartibda bosing. Diqqat: ortiqcha so'z ham bor.",
+          data: build([
+            ['Qayerdansiz?', 'Отку́да вы?', { extra: 'кто', also: ['Вы отку́да?'] }],
+            [
+              "Men ham O'zbekistondanman.",
+              'Я то́же из Узбекиста́на.',
+              { extra: 'и', also: ['Я из Узбекиста́на то́же.'] },
             ],
-          },
+            ['U Rossiyadan emas. (ayol)', 'Она́ не из Росси́и.', { extra: 'нет' }],
+            [
+              'Moskvadanmisiz yoki Qozondanmi?',
+              'Вы из Москвы́ и́ли из Каза́ни?',
+              { extra: 'и', also: ['Вы из Каза́ни и́ли из Москвы́?'] },
+            ],
+            [
+              'Choy va kofe, iltimos.',
+              'Чай и ко́фе, пожа́луйста.',
+              {
+                extra: 'и́ли',
+                also: [
+                  'Ко́фе и чай, пожа́луйста.',
+                  'Пожа́луйста, чай и ко́фе.',
+                  'Пожа́луйста, ко́фе и чай.',
+                ],
+              },
+            ],
+          ]),
         },
         {
           type: 'quiz',
@@ -566,6 +601,30 @@ Ro'yxatda shahringiz bo'lmasa, «Я из Узбекиста́на» deng.`,
                 'из + Узбекиста́на.'
               ),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 5,
+          body: 'Davlat va shahar nomi ruschada ham **katta harf** bilan yoziladi.',
+          data: {
+            copy: [
+              phrase('отку́да', 'qayerdan'),
+              phrase('го́род', 'shahar'),
+              phrase('Росси́я', 'Rossiya'),
+              phrase('Узбекиста́н', "O'zbekiston"),
+              phrase('и́ли', 'yoki'),
+            ],
+            dictation: [
+              phrase('Отку́да вы?', 'Qayerdansiz?'),
+              phrase('Я из Ташке́нта.', 'Men Toshkentdanman.'),
+              phrase('Я то́же из Росси́и.', 'Men ham Rossiyadanman.'),
+            ],
+            own: {
+              task: 'Qayerdansiz? Ikki gap yozing: davlatingiz va shahringiz.',
+              sample: 'Я из Узбекиста́на. Я из Кока́нда.',
+            },
           },
         },
         {
@@ -655,7 +714,7 @@ Ro'yxatda shahringiz bo'lmasa, «Я из Узбекиста́на» deng.`,
         {
           type: 'exercise',
           title: "O'ylab ko'ring: sonlardagi naqsh",
-          minutes: 3,
+          minutes: 2,
           body: `Sonlarga qarang va o'zingiz toping:
 
 1. Qaysilari **ь** bilan tugaydi?
@@ -666,6 +725,22 @@ Ro'yxatda shahringiz bo'lmasa, «Я из Узбекиста́на» deng.`,
 **Eslab qolish hiylasi:** во́семь uzunroq — 8 ham 7 dan katta. Де́**с**ять dagi «с» — "sanoq tugadi": 10.
 
 Telefonda ruslar ham adashmaslik uchun qayta so'raydi: «Семь и́ли во́семь?»`,
+        },
+        {
+          type: 'drill',
+          title: 'Quloq mashqi: qaysi son?',
+          minutes: 3,
+          body: "Sonlar ataylab aralash. Avval har birini o'qib tekshiring, keyin tez eshitib toping.",
+          data: drill('семь во́семь де́вять де́сять два пять шесть три четы́ре оди́н ноль', [
+            ['семь', '7 8', '7'],
+            ['во́семь', '7 8', '8'],
+            ['де́вять', '9 10', '9'],
+            ['де́сять', '9 10', '10'],
+            ['два', '2 9', '2'],
+            ['пять', '5 9 6', '5'],
+            ['шесть', '5 6 7', '6'],
+            ['четы́ре', '3 4', '4'],
+          ]),
         },
         {
           type: 'dialog',
@@ -717,7 +792,7 @@ Telefonda ruslar ham adashmaslik uchun qayta so'raydi: «Семь и́ли во�
         {
           type: 'quiz',
           title: 'Eshiting va raqam bilan yozing',
-          minutes: 6,
+          minutes: 5,
           body: 'Javobni **raqam bilan** yozing, masalan: 507.',
           data: {
             questions: [
@@ -736,30 +811,18 @@ Telefonda ruslar ham adashmaslik uchun qayta so'raydi: «Семь и́ли во�
           },
         },
         {
-          type: 'exercise',
-          title: 'Telefon raqamingizni ayting',
-          minutes: 5,
-          body: `1. Telefon raqamingizni yozing va har bir raqam tagiga ruschasini qo'ying.
-2. Uch marta ovoz chiqarib ayting: sekin, o'rtacha, tez.
-3. Ovozingizni yozib oling: «Мой но́мер: …». («мой» — mening)
-4. O'zingiz tinglang va faqat eshitganingizni yozing. Raqam to'g'ri chiqdimi?
-
-Bilib qo'ying: hozircha har raqamni **bittadan** aytasiz. Ruslar odatda juftlab aytadi (90, 12…), buni 6-haftadan keyin uddalaysiz. Bittadan aytish ham to'liq to'g'ri va tushunarli.`,
-        },
-        {
           type: 'words',
-          title: "Avval o'zingiz ayting",
-          minutes: 5,
-          body: SELF_TEST,
+          title: 'Telefon raqamingizni ayting',
+          minutes: 4,
+          body: "1. Telefon raqamingizni yozing va har bir raqam tagiga ruschasini qo'ying.\n2. Uch marta ovoz chiqarib ayting: sekin, o'rtacha, tez.\n3. «Ovozimni yozish» ni bosing va namunadagidek, **o'z raqamingizni** ayting: «Мой но́мер: …». («мой» — mening)\n4. O'zingizni tinglang va faqat eshitganingizni yozing. Raqam to'g'ri chiqdimi?\n\nBilib qo'ying: hozircha har raqamni **bittadan** aytasiz. Ruslar odatda juftlab aytadi (90, 12…), buni 6-haftadan keyin uddalaysiz. Bittadan aytish ham to'liq to'g'ri va tushunarli.",
           data: {
-            hide: 'ru',
+            record: true,
             words: [
-              word('оди́н, два, три', '1, 2, 3'),
-              word('четы́ре, пять, шесть', '4, 5, 6'),
-              word('семь, во́семь', '7, 8'),
-              word('де́вять, де́сять', '9, 10'),
-              word('Вот ключ. Но́мер три.', 'Mana kalit. Uchinchi xona.'),
-              word('Извини́те, два и́ли де́вять?', "Kechirasiz, ikkimi yoki to'qqiz?"),
+              word(
+                'Мой но́мер: шесть, ноль, три, пять, де́вять, во́семь, оди́н.',
+                'Mening raqamim: 603-59-81.',
+                { voice: 'viktor' }
+              ),
             ],
           },
         },
@@ -792,6 +855,30 @@ Bilib qo'ying: hozircha har raqamni **bittadan** aytasiz. Ruslar odatda juftlab 
               ),
               pick('де́сять − оди́н = ?', ['во́семь', 'де́вять', 'ноль'], 1, '10 − 1 = 9.'),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 5,
+          body: "Bugun sonlarni raqam bilan emas, **so'z bilan** yozing.",
+          data: {
+            copy: [
+              phrase('четы́ре', '4'),
+              phrase('пять', '5'),
+              phrase('шесть', '6'),
+              phrase('во́семь', '8'),
+              phrase('де́вять', '9'),
+            ],
+            dictation: [
+              phrase('семь, два, ноль', '7, 2, 0'),
+              phrase('три, шесть, оди́н', '3, 6, 1'),
+              phrase('Но́мер де́сять.', '10-xona.'),
+            ],
+            own: {
+              task: "Telefon raqamingizning oxirgi to'rtta raqamini so'z bilan yozing.",
+              sample: 'пять, де́вять, во́семь, оди́н',
+            },
           },
         },
         {
@@ -957,28 +1044,14 @@ Javob: 1) вы 2) ты 3) вы 4) ты`,
         },
         {
           type: 'exercise',
-          title: "Anketa: o'qing va to'ldiring",
-          minutes: 6,
-          body: `Jasur to'ldirgan anketa:
-
-| АНКЕТА | |
-|---|---|
-| **ИМЯ** | Виктор |
-| **ФАМИЛИЯ** | Орлов |
-| **ГОРОД** | Самара |
-| **ТЕЛЕФОН** | 603-59-81 |
-| **ПРОФЕССИЯ** | ? |
-
-O'zbekcha javob bering: mehmonning familiyasi nima? Qaysi qator bo'sh?
-
-**Endi o'zingizniki.** Daftarga beshta qatorni ruscha ko'chiring va o'zingiz haqingizda **kirill harflari bilan** to'ldiring. ПРОФЕССИЯ (kasb) qatorini ertaga to'ldirasiz.
-
-Eslatma: rasmiy hujjatda ism va familiyangiz pasportdagidek yoziladi.`,
+          title: "Anketa: o'qing",
+          minutes: 3,
+          body: "Jasur to'ldirgan anketa:\n\n| АНКЕТА | |\n|---|---|\n| **ИМЯ** | Виктор |\n| **ФАМИЛИЯ** | Орлов |\n| **ГОРОД** | Самара |\n| **ТЕЛЕФОН** | 603-59-81 |\n| **ПРОФЕССИЯ** | ? |\n\nO'zbekcha javob bering: mehmonning familiyasi nima? Qaysi qator bo'sh?\n\nO'zingizning anketangizni bugun «Bugungi yozuv» bo'limida to'ldirasiz.",
         },
         {
           type: 'words',
           title: 'Hol-ahvol: 5 ta javob',
-          minutes: 4,
+          minutes: 3,
           body: 'Eng yaxshisidan yomonigacha. Har birini tinglang, ohangiga taqlid qiling. Bugungi holatingiz qaysi biri?',
           data: {
             vocab: true,
@@ -992,21 +1065,25 @@ Eslatma: rasmiy hujjatda ism va familiyangiz pasportdagidek yoziladi.`,
           },
         },
         {
-          type: 'words',
-          title: "Avval o'zingiz ayting",
-          minutes: 5,
-          body: SELF_TEST,
-          data: {
-            hide: 'ru',
-            words: [
-              word('Как тебя́ зову́т?', 'Isming nima? (tengdoshga)'),
-              word('Как вас зову́т?', 'Ismingiz nima? (mehmonga)'),
-              word('О́чень прия́тно!', 'Tanishganimdan xursandman!'),
-              word('Хорошо́, спаси́бо. А у вас?', 'Yaxshi, rahmat. Sizda-chi?'),
-              word('Отли́чно! А у тебя́?', "A'lo! Senda-chi?"),
-              word('Э́то пло́хо.', 'Bu yomon.'),
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: "So'zlarni to'g'ri tartibda bosing. Diqqat: ortiqcha so'z ham bor.",
+          data: build([
+            ["Isming nima? (do'stingizga)", 'Как тебя́ зову́т?', { extra: 'вас' }],
+            ['Ismingiz nima? (mehmonga)', 'Как вас зову́т?', { extra: 'тебя́' }],
+            [
+              'Yaxshi, rahmat. Sizda-chi?',
+              'Хорошо́, спаси́бо. А у вас?',
+              { extra: 'тебя́', also: ['Спаси́бо, хорошо́. А у вас?'] },
             ],
-          },
+            ["A'lo! Senda-chi?", 'Отли́чно! А у тебя́?', { extra: 'вас' }],
+            [
+              'Mening ismim Dima. Tanishganimdan xursandman!',
+              'Меня́ зову́т Ди́ма. О́чень прия́тно!',
+              { extra: 'вас', also: ['О́чень прия́тно! Меня́ зову́т Ди́ма.'] },
+            ],
+          ]),
         },
         {
           type: 'quiz',
@@ -1052,6 +1129,30 @@ Eslatma: rasmiy hujjatda ism va familiyangiz pasportdagidek yoziladi.`,
                 'Так себе́.'
               ),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 6,
+          body: "3-topshiriqda anketa to'ldirasiz. Kasb qatorini ertaga yozasiz. Rasmiy hujjatda ism va familiya pasportdagidek yoziladi.",
+          data: {
+            copy: [
+              phrase('и́мя', 'ism'),
+              phrase('фами́лия', 'familiya'),
+              phrase('отли́чно', "a'lo"),
+              phrase('пло́хо', 'yomon'),
+              phrase('о́чень прия́тно', 'tanishganimdan xursandman'),
+            ],
+            dictation: [
+              phrase('Как тебя́ зову́т?', 'Isming nima?'),
+              phrase('Хорошо́. А у вас?', 'Yaxshi. Sizda-chi?'),
+              phrase('О́чень прия́тно!', 'Tanishganimdan xursandman!'),
+            ],
+            own: {
+              task: "O'zingiz haqingizda to'rt qator yozing: ИМЯ, ФАМИЛИЯ, ГОРОД, ТЕЛЕФОН.",
+              sample: 'И́мя: Мади́на. Фами́лия: Кари́мова. Го́род: Ташке́нт. Телефо́н: 415-20-73.',
+            },
           },
         },
         {
@@ -1211,9 +1312,23 @@ Eslatma: rasmiy hujjatda ism va familiyangiz pasportdagidek yoziladi.`,
           },
         },
         {
+          type: 'drill',
+          title: 'Quloq mashqi: qaysi kasb?',
+          minutes: 2,
+          body: "Urg'u har kasbda boshqa joyda: stolni urib ayting. Uchtasi yumshoq «ль» bilan tugaydi, til uchi tanglayda qoladi.",
+          data: drill('учи́тель води́тель строи́тель по́вар врач продаве́ц официа́нт', [
+            ['Он води́тель.', 'учи́тель води́тель', 'води́тель'],
+            ['Она́ учи́тель.', 'учи́тель води́тель', 'учи́тель'],
+            ['Я строи́тель.', 'строи́тель учи́тель', 'строи́тель'],
+            ['Э́то по́вар.', 'по́вар врач', 'по́вар'],
+            ['Он врач.', 'по́вар врач', 'врач'],
+            ['Она́ продаве́ц.', 'продаве́ц официа́нт', 'продаве́ц'],
+          ]),
+        },
+        {
           type: 'grammar',
           title: '«Я врач»: kasbni aytish',
-          minutes: 5,
+          minutes: 4,
           body: `Kasbni aytish uchun yangi qoida kerak emas. 1-haftada «Я тури́ст» degan edingiz — xuddi shunday: **Я + kasb**.
 
 > "Men shifokor**man**" → «Я врач». Hech narsa qo'shilmaydi. «Я **есть** врач» deyish — ko'p uchraydigan xato.
@@ -1227,18 +1342,60 @@ Gaplarni tuzing:`,
             hide: 'ru',
             words: [
               word('Я води́тель.', 'Men haydovchiman.'),
-              word('Она́ врач.', 'U shifokor. (ayol)'),
-              word('Он не по́вар. Он официа́нт.', 'U oshpaz emas. U ofitsiant.'),
               word('Вы продаве́ц?', 'Siz sotuvchimisiz?'),
-              word('Я то́же строи́тель.', 'Men ham quruvchiman.'),
               word('Э́то инжене́р.', 'Bu — muhandis.'),
             ],
           },
         },
         {
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: "So'zlarni to'g'ri tartibda bosing. Diqqat: ortiqcha so'z ham bor.",
+          data: build([
+            ['Kasbingiz nima?', 'Кто вы по профе́ссии?', { extra: 'как' }],
+            ['U shifokor. (ayol)', 'Она́ врач.', { extra: 'он есть' }],
+            [
+              'U oshpaz emas. U ofitsiant.',
+              'Он не по́вар. Он официа́нт.',
+              { extra: 'она́', also: ['Он официа́нт. Он не по́вар.'] },
+            ],
+            ['Men ham quruvchiman.', 'Я то́же строи́тель.', { extra: 'есть' }],
+            [
+              'Men Samaradanman. Men shifokorman.',
+              'Я из Сама́ры. Я врач.',
+              { extra: 'есть', also: ['Я врач. Я из Сама́ры.'] },
+            ],
+          ]),
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 5,
+          body: "3-topshiriqdagi gaplaringiz keyingi bo'limda kerak bo'ladi: ularni qaramasdan aytasiz.",
+          data: {
+            copy: [
+              phrase('врач', 'shifokor'),
+              phrase('учи́тель', "o'qituvchi"),
+              phrase('води́тель', 'haydovchi'),
+              phrase('по́вар', 'oshpaz'),
+              phrase('продаве́ц', 'sotuvchi'),
+            ],
+            dictation: [
+              phrase('Я врач.', 'Men shifokorman.'),
+              phrase('Он води́тель.', 'U haydovchi.'),
+              phrase('Кто вы по профе́ссии?', 'Kasbingiz nima?'),
+            ],
+            own: {
+              task: "O'zingiz haqingizda 5 ta gap yozing: salom, ism, qayerdansiz, kasbingiz va «О́чень прия́тно!».",
+              sample: 'Здра́вствуйте! Меня́ зову́т Ви́ктор. Я из Сама́ры. Я врач. О́чень прия́тно!',
+            },
+          },
+        },
+        {
           type: 'words',
           title: "O'zim haqimda 5 ta gap",
-          minutes: 10,
+          minutes: 6,
           body: `Bugun — gapirish kuni. Namunani tinglang, keyin har gapni **o'zingizniki bilan** almashtiring:
 
 1. Salom
@@ -1247,10 +1404,11 @@ Gaplarni tuzing:`,
 4. Kasbingiz (yoki студе́нт / студе́нтка)
 5. «О́чень прия́тно!»
 
-Avval qog'ozga yozing, keyin qaramasdan ayting va ovozingizni yozib oling. Ikkinchi urinish birinchisidan albatta yaxshi chiqadi — ikkalasini solishtiring.
+Daftaringizga qaramasdan ayting va ovozingizni yozing. Ikkinchi urinish birinchisidan albatta yaxshi chiqadi — ikkalasini solishtiring.
 
 Tekshiring: «Я из…» da shahar shakli to'g'rimi? «Я» dan keyin ortiqcha so'z qo'shmadingizmi? To'xtab qolgan joyingiz qaysi?`,
           data: {
+            record: true,
             words: [
               word('Здра́вствуйте!', 'Assalomu alaykum!', { voice: 'viktor' }),
               word('Меня́ зову́т Ви́ктор.', 'Mening ismim Viktor.', { voice: 'viktor' }),
@@ -1261,25 +1419,9 @@ Tekshiring: «Я из…» da shahar shakli to'g'rimi? «Я» dan keyin ortiqcha
           },
         },
         {
-          type: 'words',
-          title: "Talaffuz: kasblarda urg'u",
-          minutes: 4,
-          body: "Urg'u har kasbda boshqa joyda. Stolni urib ayting. Uchtasi yumshoq «ль» bilan tugaydi: til uchi tanglayda qoladi.",
-          data: {
-            words: [
-              word('учи́тель', 'u-CHI-til'),
-              word('води́тель', 'va-DI-til'),
-              word('строи́тель', 'stra-I-til'),
-              word('по́вар', 'PO-var'),
-              word('продаве́ц', 'pra-da-VYETS'),
-              word('официа́нт', 'a-fi-tsi-ANT'),
-            ],
-          },
-        },
-        {
           type: 'quiz',
           title: 'Yakuniy test',
-          minutes: 6,
+          minutes: 5,
           core: true,
           data: {
             questions: [
@@ -1411,17 +1553,17 @@ Javob: Qozog'istondan — «Я из Казахста́на».`,
         {
           type: 'exercise',
           title: 'Soyadek ergashing',
-          minutes: 6,
+          minutes: 5,
           core: true,
           body: `1. 2-kundagi «Откуда вы?» dialogini ochib, matnga qarab tinglang.
 2. Yana qo'ying va ovoz bilan **bir vaqtda**, yarim qadam orqada ayting. Ohang va tezlikka taqlid qiling.
-3. Xuddi shunday 5-kun dialogining 2-sahnasi: Viktor va Anna Sergeyevnaning uchrashuvi. Hayratni ham takrorlang!
+3. 5-kun dialogida «Rolda gapirish» ni bosing: Viktor o'rnida gapiring. Hayratni ham takrorlang!
 4. Qiynalgan joyingizni 3 marta alohida ayting.`,
         },
         {
           type: 'words',
           title: 'Hafta hikoyasi',
-          minutes: 5,
+          minutes: 4,
           body: `Bu matnda yangi so'z yo'q. O'qing, tinglang — tarjimasini faqat tekshirish uchun oching.
 
 Keyin o'zbekcha javob bering: Viktorning kasbi nima? U qayerdan? Anna Sergeyevna kim?`,
@@ -1441,7 +1583,7 @@ Keyin o'zbekcha javob bering: Viktorning kasbi nima? U qayerdan? Anna Sergeyevna
         {
           type: 'words',
           title: '1-haftadan salom: eslaysizmi?',
-          minutes: 5,
+          minutes: 3,
           body: 'Bir hafta oldingi iboralar. Hammasi hali esingizdami? Ovoz chiqarib ayting, keyin oching.',
           data: {
             hide: 'ru',
@@ -1453,6 +1595,22 @@ Keyin o'zbekcha javob bering: Viktorning kasbi nima? U qayerdan? Anna Sergeyevna
               word('Вот, пожа́луйста.', 'Mana, marhamat.'),
               word('До свида́ния!', 'Xayr! (rasmiy)'),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 4,
+          data: {
+            dictation: [
+              phrase('Он не тури́ст. Он врач.', 'U turist emas. U shifokor.'),
+              phrase('Она́ учи́тель.', "U o'qituvchi."),
+              phrase('Я то́же из Росси́и.', 'Men ham Rossiyadanman.'),
+            ],
+            own: {
+              task: 'Viktor haqida hikoyadagidek uchta gap yozing.',
+              sample: 'Э́то Ви́ктор. Он врач. Он из Сама́ры.',
+            },
           },
         },
       ],
@@ -1469,7 +1627,7 @@ Keyin o'zbekcha javob bering: Viktorning kasbi nima? U qayerdan? Anna Sergeyevna
           title: '2-nazorat: 15 savol',
           minutes: 12,
           core: true,
-          body: `15 tadan 11 ta va undan ko'p to'g'ri javob — hafta o'zlashtirildi. Izoh oxirida qaysi kunni takrorlash kerakligi yozilgan.
+          body: `15 tadan 11 ta va undan ko'p to'g'ri javob — hafta o'zlashtirildi. Xato qilsangiz, natija tagida qaysi kunni takrorlash kerakligi chiqadi.
 
 Bu rasmiy sertifikat emas.`,
           data: {
@@ -1547,7 +1705,7 @@ Bu rasmiy sertifikat emas.`,
           type: 'words',
           title: 'Gapirish: 5 gaplik tanishuv',
           minutes: 8,
-          body: `Yangi ishga keldingiz, hamkasblaringiz bilan tanishyapsiz. O'zbekcha rejaga qarab **ruscha ayting** va ovozingizni yozib oling. Keyin namunani oching.
+          body: `Yangi ishga keldingiz, hamkasblaringiz bilan tanishyapsiz. O'zbekcha rejaga qarab **ruscha ayting** va ovozingizni yozing. Keyin namunani ochib, solishtiring:
 
 - Urg'usiz «о» ni "a" deb aytdim: atkuda, ochin priyatna.
 - «Я» dan keyin «есть» qo'shmadim.
@@ -1556,6 +1714,7 @@ Bu rasmiy sertifikat emas.`,
 1-haftadagi yozuvingizni ham tinglang. Farqni sezyapsizmi?`,
           data: {
             hide: 'ru',
+            record: true,
             words: [
               word('До́брый день! Меня́ зову́т Мади́на.', '1. Salom va ismingiz', { voice: 'madina' }),
               word('Я из Ташке́нта.', '2. Qayerdansiz', { voice: 'madina' }),
@@ -1568,22 +1727,22 @@ Bu rasmiy sertifikat emas.`,
           },
         },
         {
-          type: 'exercise',
+          type: 'notebook',
           title: "Yozish: to'liq anketa",
           minutes: 6,
-          body: `Telefoningizda yoki daftarda ruscha to'ldiring:
-
-| АНКЕТА | |
-|---|---|
-| **ИМЯ** | |
-| **ФАМИЛИЯ** | |
-| **ГОРОД** | |
-| **ТЕЛЕФОН** | |
-| **ПРОФЕССИЯ** | |
-
-Tagiga ikki gap qo'shing: «Меня зовут …», «Я из …».
-
-Namuna: Мадина · Каримова · Ташкент · 415-20-73 · учитель. Меня зовут Мадина. Я из Ташкента.`,
+          body: "Eshitib yozganingizdan keyin to'liq anketani daftarga chizib, ruscha to'ldiring:\n\n| АНКЕТА | |\n|---|---|\n| **ИМЯ** | |\n| **ФАМИЛИЯ** | |\n| **ГОРОД** | |\n| **ТЕЛЕФОН** | |\n| **ПРОФЕССИЯ** | |",
+          data: {
+            dictation: [
+              phrase('Меня́ зову́т Мади́на.', 'Mening ismim Madina.'),
+              phrase('три, семь, ноль', '3, 7, 0'),
+              phrase('Я не студе́нтка. Я учи́тель.', "Men talaba emasman. Men o'qituvchiman."),
+            ],
+            own: {
+              task: "Anketani to'ldiring va tagiga ikki gap qo'shing: «Меня́ зову́т …», «Я из …».",
+              sample:
+                'И́мя: Мади́на. Фами́лия: Кари́мова. Го́род: Ташке́нт. Телефо́н: 415-20-73. Профе́ссия: учи́тель. Меня́ зову́т Мади́на. Я из Ташке́нта.',
+            },
+          },
         },
         {
           type: 'exercise',
