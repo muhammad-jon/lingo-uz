@@ -124,7 +124,7 @@ export function DayItemCard({
 
       {open && (
         <Box sx={{ position: 'absolute', top: { xs: 44, md: 48 }, right: { xs: 12, md: 16 } }}>
-          <ItemFeedback dayId={item.dayId} item={item.key} title={item.title} />
+          <ItemFeedback dayId={item.dayId} item={item.key} />
         </Box>
       )}
 

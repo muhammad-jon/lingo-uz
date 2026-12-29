@@ -272,7 +272,6 @@
     "seen": "Seen by admin",
     "fixed": "Fixed",
     "declined": "Not fixed",
-    "public": "Others will see your comment without your name.",
     "error": "That did not work. Check your internet and try again.",
     "limit": "You have written too many comments today. Continue tomorrow.",
     "adminTitle": "Learner comments",

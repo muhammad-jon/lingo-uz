@@ -16,8 +16,8 @@ import DialogTitle from '@mui/material/DialogTitle';
 import DialogContent from '@mui/material/DialogContent';
 import CircularProgress from '@mui/material/CircularProgress';
 
+import { MAX_NOTE_LENGTH } from 'src/server/feedback/status';
 import { sendFeedback, getItemFeedback } from 'src/server/feedback/actions';
-import { MAX_NOTE_LENGTH, FEEDBACK_STATUSES } from 'src/server/feedback/status';
 
 import { Iconify } from 'src/components/iconify';
 
@@ -25,10 +25,10 @@ import { STATUS_ICONS } from '../feedback/feedback-status';
 
 // ----------------------------------------------------------------------
 
-type Props = { dayId: string; item: string; title: string };
+type Props = { dayId: string; item: string };
 
 /** Bo'lim burchagidagi belgi: oynada qoldirilgan izohlar va yangi izoh formasi */
-export function ItemFeedback({ dayId, item: itemKey, title }: Props) {
+export function ItemFeedback({ dayId, item: itemKey }: Props) {
   const t = useTranslations('feedback');
 
   const id = useId();
@@ -87,24 +87,6 @@ export function ItemFeedback({ dayId, item: itemKey, title }: Props) {
       <Dialog fullWidth maxWidth="xs" open={open} onClose={handleClose} aria-labelledby={id}>
         <DialogTitle id={id} sx={{ pb: 1.5, pr: 7 }}>
           {t('open')}
-          <Typography variant="body2" sx={{ mt: 0.5, color: 'text.secondary' }}>
-            {title}
-          </Typography>
-          {/* Belgilar ma'nosi: telefonda ustiga borib bo'lmaydi, shuning uchun doim ko'rinadi */}
-          <Box sx={{ mt: 1.5, columnGap: 1.5, rowGap: 0.5, display: 'flex', flexWrap: 'wrap' }}>
-            {FEEDBACK_STATUSES.map((status) => (
-              <Box key={status} sx={{ gap: 0.5, display: 'flex', alignItems: 'center' }}>
-                <Iconify
-                  width={14}
-                  icon={STATUS_ICONS[status].icon}
-                  sx={{ color: STATUS_ICONS[status].color }}
-                />
-                <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                  {t(status)}
-                </Typography>
-              </Box>
-            ))}
-          </Box>
         </DialogTitle>
         <IconButton
           aria-label={t('close')}
@@ -184,9 +166,6 @@ export function ItemFeedback({ dayId, item: itemKey, title }: Props) {
           >
             {t('send')}
           </Button>
-          <Typography variant="caption" sx={{ color: 'text.secondary', textAlign: 'center' }}>
-            {t('public')}
-          </Typography>
         </Stack>
       </Dialog>
     </>
