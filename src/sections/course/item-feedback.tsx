@@ -2,7 +2,6 @@ import { useId, useState } from 'react';
 import { useTranslations } from 'next-intl';
 
 import Box from '@mui/material/Box';
-import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
@@ -17,8 +16,6 @@ import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
-const KINDS = ['text', 'audio', 'unclear', 'hard', 'broken', 'idea'] as const;
-
 const STATUSES = {
   new: { icon: 'solar:clock-circle-bold', color: 'text.disabled' },
   seen: { icon: 'solar:eye-bold', color: 'info.main' },
@@ -30,7 +27,6 @@ const STATUS_LIST = ['new', 'seen', 'fixed', 'declined'] as const;
 
 type Feedback = {
   id: number;
-  kind: (typeof KINDS)[number];
   note: string;
   status: keyof typeof STATUSES;
   mine?: boolean;
@@ -38,10 +34,10 @@ type Feedback = {
 
 // NAMUNA: ko'rinishi kelishilmoqda. Saqlash qo'shilganda bazadan keladi
 const SAMPLES: Feedback[] = [
-  { id: 1, kind: 'audio', note: "«ра» bo'g'ini past eshitilyapti.", status: 'fixed' },
-  { id: 2, kind: 'unclear', note: "Urg'u belgisi nimaligini tushunmadim.", status: 'seen' },
-  { id: 3, kind: 'hard', note: '', status: 'declined' },
-  { id: 4, kind: 'idea', note: "Ko'proq so'z bo'lsa yaxshi bo'lardi.", status: 'new' },
+  { id: 1, note: "«ра» bo'g'ini past eshitilyapti.", status: 'fixed' },
+  { id: 2, note: "Urg'u belgisi nimaligini tushunmadim.", status: 'seen' },
+  { id: 3, note: 'Bu mashq menga juda qiyin.', status: 'declined' },
+  { id: 4, note: "Ko'proq so'z bo'lsa yaxshi bo'lardi.", status: 'new' },
 ];
 
 /** Bo'lim burchagidagi belgi: oynada qoldirilgan izohlar va yangi izoh formasi */
@@ -54,19 +50,12 @@ export function ItemFeedback({ title }: { title: string }) {
 
   const [items, setItems] = useState(SAMPLES);
 
-  const [kind, setKind] = useState<Feedback['kind']>();
-
   const [note, setNote] = useState('');
 
   const handleClose = () => setOpen(false);
 
   const handleSend = () => {
-    if (!kind) return;
-    setItems([
-      { id: items.length + 1, kind, note: note.trim(), status: 'new', mine: true },
-      ...items,
-    ]);
-    setKind(undefined);
+    setItems([{ id: items.length + 1, note: note.trim(), status: 'new', mine: true }, ...items]);
     setNote('');
   };
 
@@ -133,20 +122,15 @@ export function ItemFeedback({ title }: { title: string }) {
                 }}
               >
                 <Box sx={{ minWidth: 0, flexGrow: 1 }}>
-                  <Typography variant="subtitle2">
-                    {t(item.kind)}
-                    {item.mine && (
-                      <Typography component="span" variant="caption" color="text.secondary">
-                        {` · ${t('mine')}`}
-                      </Typography>
-                    )}
+                  <Typography
+                    variant="body2"
+                    sx={{ whiteSpace: 'pre-line', overflowWrap: 'anywhere' }}
+                  >
+                    {item.note}
                   </Typography>
-                  {item.note && (
-                    <Typography
-                      variant="body2"
-                      sx={{ mt: 0.25, color: 'text.secondary', overflowWrap: 'anywhere' }}
-                    >
-                      {item.note}
+                  {item.mine && (
+                    <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                      {t('mine')}
                     </Typography>
                   )}
                 </Box>
@@ -163,32 +147,17 @@ export function ItemFeedback({ title }: { title: string }) {
         </DialogContent>
 
         <Stack spacing={2} sx={{ p: 3, pt: 2, flexShrink: 0 }}>
-          <Box
-            role="group"
-            aria-label={t('title')}
-            sx={{ gap: 1, display: 'flex', flexWrap: 'wrap' }}
-          >
-            {KINDS.map((value) => (
-              <Chip
-                key={value}
-                label={t(value)}
-                aria-pressed={value === kind}
-                color={value === kind ? 'primary' : 'default'}
-                variant={value === kind ? 'filled' : 'outlined'}
-                onClick={() => setKind(value)}
-              />
-            ))}
-          </Box>
           <TextField
             fullWidth
             multiline
+            minRows={2}
             maxRows={4}
             value={note}
             label={t('note')}
             onChange={(event) => setNote(event.target.value)}
             inputProps={{ maxLength: 1000 }}
           />
-          <Button fullWidth variant="contained" disabled={!kind} onClick={handleSend}>
+          <Button fullWidth variant="contained" disabled={!note.trim()} onClick={handleSend}>
             {t('send')}
           </Button>
           <Typography variant="caption" sx={{ color: 'text.secondary', textAlign: 'center' }}>
