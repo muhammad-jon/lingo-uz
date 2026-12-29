@@ -260,7 +260,7 @@
     "again": "Yana bir marta"
   },
   "feedback": {
-    "open": "Xato yoki taklif",
+    "open": "Izoh, xato yoki taklif",
     "title": "Nima bo'ldi?",
     "text": "Matnda xato",
     "audio": "Ovoz yomon",
@@ -270,8 +270,14 @@
     "idea": "Taklif",
     "note": "Izoh (ixtiyoriy)",
     "send": "Yuborish",
-    "cancel": "Bekor qilish",
-    "preview": "Bu hozircha namuna: izoh saqlanmadi.",
-    "close": "Yopish"
+    "preview": "Namuna: izohlar o'ylab topilgan, siz yozgani saqlanmaydi.",
+    "close": "Yopish",
+    "list": "Qoldirilgan izohlar",
+    "empty": "Hali izoh yo'q. Birinchi bo'lib yozing.",
+    "mine": "siz",
+    "new": "Yangi",
+    "seen": "Admin ko'rdi",
+    "fixed": "Tuzatildi",
+    "declined": "Tuzatilmadi"
   }
 }

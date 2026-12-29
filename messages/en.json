@@ -260,7 +260,7 @@
     "again": "Once more"
   },
   "feedback": {
-    "open": "Report or suggest",
+    "open": "Comment, mistake or idea",
     "title": "What happened?",
     "text": "Mistake in the text",
     "audio": "Bad audio",
@@ -270,8 +270,14 @@
     "idea": "Suggestion",
     "note": "Comment (optional)",
     "send": "Send",
-    "cancel": "Cancel",
-    "preview": "This is a preview: your comment was not saved.",
-    "close": "Close"
+    "preview": "Preview: these comments are made up, yours will not be saved.",
+    "close": "Close",
+    "list": "Comments left",
+    "empty": "No comments yet. Be the first.",
+    "mine": "you",
+    "new": "New",
+    "seen": "Seen by admin",
+    "fixed": "Fixed",
+    "declined": "Not fixed"
   }
 }
