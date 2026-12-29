@@ -70,27 +70,17 @@ type Props = {
   result: DayResult | null;
   dayNumber: number;
   wordCount: number;
-  /** Haftaning oxirgi kuni */
-  weekDone: boolean;
   courseHref: string;
   next: { title: string; href: string } | null;
   onClose: () => void;
 };
 
-export function DayCelebration({
-  result,
-  dayNumber,
-  wordCount,
-  weekDone,
-  courseHref,
-  next,
-  onClose,
-}: Props) {
+export function DayCelebration({ result, dayNumber, wordCount, courseHref, next, onClose }: Props) {
   const t = useTranslations('celebration');
 
   if (!result) return null;
 
-  const { streak, score } = result;
+  const { streak, score, badge } = result;
 
   // Bo'sh natija ("0 ta so'z") ko'rsatilmaydi
   const stats = [
@@ -115,14 +105,14 @@ export function DayCelebration({
           '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
         }}
       >
-        <Picture src="/images/course/barsik-bayram.webp" size={144} />
+        <Picture src={badge?.image ?? '/images/course/barsik-bayram.webp'} size={144} />
       </Box>
 
       <Typography id="celebration-title" variant="h4" component="h2" sx={{ mt: 2 }}>
-        {weekDone ? t('weekTitle') : t('title')}
+        {badge ? t('weekTitle') : t('title')}
       </Typography>
       <Typography sx={{ mt: 0.5, color: 'text.secondary' }}>
-        {t('subtitle', { number: dayNumber })}
+        {badge ? t('badge', { number: badge.number }) : t('subtitle', { number: dayNumber })}
       </Typography>
 
       {stats.length > 0 && (

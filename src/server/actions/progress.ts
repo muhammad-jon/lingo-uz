@@ -4,9 +4,10 @@ import { eq, and } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 
 import { getDb } from '../db';
+import { getBadges } from '../achievements';
 import { requireUser } from '../current-user';
-import { getStreak } from '../queries/courses';
 import { getDayScore } from '../answers/queries';
+import { getStreak, getRoadmap } from '../queries/courses';
 import { days, courses, modules, dayCompletions } from '../db/schema';
 
 // ----------------------------------------------------------------------
@@ -17,7 +18,7 @@ export async function setDayDone(courseSlug: string, daySlug: string, done: bool
   const db = getDb();
 
   const [day] = await db
-    .select({ id: days.id })
+    .select({ id: days.id, moduleId: days.moduleId })
     .from(days)
     .innerJoin(modules, eq(modules.id, days.moduleId))
     .innerJoin(courses, eq(courses.id, modules.courseId))
@@ -43,8 +44,17 @@ export async function setDayDone(courseSlug: string, daySlug: string, done: bool
 
   if (!done) return null;
 
-  const [streak, score] = await Promise.all([getStreak(), getDayScore(day.id)]);
-  return { streak, score };
+  const [streak, score, roadmap] = await Promise.all([
+    getStreak(),
+    getDayScore(day.id),
+    getRoadmap(courseSlug),
+  ]);
+
+  // Haftaning qaysi kuni oxirgi tugatilsa, nishon o'shanda beriladi
+  const week = roadmap?.modules.findIndex(({ id }) => id === day.moduleId) ?? -1;
+  const badge = roadmap && getBadges(roadmap)[week];
+
+  return { streak, score, badge: badge?.earned ? badge : null };
 }
 
 export type DayResult = NonNullable<Awaited<ReturnType<typeof setDayDone>>>;

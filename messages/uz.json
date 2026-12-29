@@ -354,6 +354,20 @@
     "words": "yangi so'z",
     "answers": "to'g'ri javob ({total} tadan)",
     "close": "Davom etish",
-    "next": "Yana bitta dars: {title}"
+    "next": "Yana bitta dars: {title}",
+    "badge": "{number}-hafta nishoni sizniki"
+  },
+  "achievements": {
+    "title": "Yutuqlarim",
+    "badges": "Nishonlar",
+    "badgesHint": "Haftaning hamma kunini tugatsangiz, nishoni sizniki.",
+    "week": "{number}-hafta",
+    "days": "{done} / {total} kun",
+    "earned": "Olindi",
+    "pictures": "Rasmli so'zlar",
+    "picturesHint": "So'zni takrorlab mustahkamlasangiz, rasmi rangga kiradi. Bosib eshiting.",
+    "locked": "Hali o'tilmagan so'z",
+    "left": "{number}-hafta nishonigacha {count} kun qoldi",
+    "all": "Hamma nishon sizda!"
   }
 }

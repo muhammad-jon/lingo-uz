@@ -270,7 +270,6 @@ export function DayView({
         result={result}
         dayNumber={day.number}
         wordCount={wordCount}
-        weekDone={!!week}
         courseHref={paths.dashboard.course(courseSlug)}
         next={
           nextDay && {

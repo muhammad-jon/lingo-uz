@@ -13,3 +13,5 @@ export * from './word-days-view';
 export * from './course-list-view';
 
 export * from './word-review-view';
+
+export * from './achievements-view';

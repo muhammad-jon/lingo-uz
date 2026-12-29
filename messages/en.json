@@ -354,6 +354,20 @@
     "words": "new words",
     "answers": "correct answers (of {total})",
     "close": "Continue",
-    "next": "One more lesson: {title}"
+    "next": "One more lesson: {title}",
+    "badge": "The week {number} badge is yours"
+  },
+  "achievements": {
+    "title": "My achievements",
+    "badges": "Badges",
+    "badgesHint": "Finish every day of a week to earn its badge.",
+    "week": "Week {number}",
+    "days": "{done} / {total} days",
+    "earned": "Earned",
+    "pictures": "Picture words",
+    "picturesHint": "Review a word until you know it well and its picture gains colour. Tap to listen.",
+    "locked": "Word not studied yet",
+    "left": "Week {number} badge: days left: {count}",
+    "all": "You have every badge!"
   }
 }

@@ -1575,3 +1575,215 @@ export const S = {
     },
   }),
 };
+
+// ---------------------------------------------------------------------- Haftalik nishonlar
+
+const heart = (s) => {
+  s.moveTo(0, -0.8);
+  s.bezierCurveTo(-1.5, 0.1, -0.9, 1.15, 0, 0.45);
+  s.bezierCurveTo(0.9, 1.15, 1.5, 0.1, 0, -0.8);
+};
+
+const letters = (g) => {
+  [
+    ['А', '#ef4f5f', -0.62, 0.12],
+    ['Я', '#3f8cff', 0.62, -0.12],
+  ].forEach(([text, color, x, turnZ]) => {
+    const b = group(g, [x, x > 0 ? -0.12 : 0.12, 0], [0, 0, turnZ]);
+    add(b, box(1.12, 1.12, 0.5, 0.16), color);
+    label(b, text, 0.9, 0.9, { size: 0.95 }, [0, 0, 0.26]);
+  });
+};
+const speech = (g) => {
+  const bubble = (p, color, side) => {
+    const b = group(g, p);
+    add(b, box(1.5, 0.95, 0.3, 0.3), color);
+    add(
+      b,
+      poly(
+        [
+          [side * 0.2, -0.3],
+          [side * 0.6, -0.3],
+          [side * 0.62, -0.75],
+        ],
+        0.16,
+        0.05
+      ),
+      color
+    );
+    return b;
+  };
+  const a = bubble([-0.3, 0.45, 0], '#ffffff', -1);
+  [-0.36, 0, 0.36].forEach((x) => add(a, sph(0.11), '#3f8cff', [x, 0, 0.17]));
+  const b = bubble([0.35, -0.4, 0.3], '#22b573', 1);
+  [-0.36, 0, 0.36].forEach((x) => add(b, sph(0.11), '#fff', [x, 0, 0.17]));
+};
+const family = (g) => {
+  add(g, ext(heart, 0.3, 0.16), mat('#ff4d67', { rough: 0.25, clear: 0.9 }));
+  add(
+    g,
+    ext(heart, 0.2, 0.12),
+    mat('#ffc2cc', { rough: 0.25, clear: 0.9 }),
+    [0, 0.03, 0.28],
+    [0, 0, 0],
+    0.45
+  );
+};
+const clock = (g) => {
+  add(g, cyl(1, 1, 0.3, 0.1), '#ef4f5f', [0, 0, 0], [PI / 2, 0, 0]);
+  add(g, cyl(0.8, 0.8, 0.1, 0.04), '#fffaf0', [0, 0, 0.14], [PI / 2, 0, 0]);
+  for (let i = 0; i < 12; i++) {
+    const a = (i * PI) / 6;
+    add(g, sph(i % 3 ? 0.035 : 0.065), INK, [Math.sin(a) * 0.65, Math.cos(a) * 0.65, 0.2]);
+  }
+  add(g, cap(0.055, 0.3), INK, [-0.13, 0.13, 0.24], [0, 0, PI / 4]);
+  add(g, cap(0.045, 0.45), INK, [0.17, 0.17, 0.27], [0, 0, -PI / 4]);
+  add(g, sph(0.09), gold(), [0, 0, 0.27]);
+  [-1, 1].forEach((s) => add(g, sph(0.3), gold(), [s * 0.72, 0.88, 0], [0, 0, 0], [1, 0.8, 0.7]));
+};
+const pot = (g) => {
+  add(
+    g,
+    turn([
+      [0.001, -0.7],
+      [0.55, -0.68],
+      [0.85, -0.4],
+      [0.9, 0],
+      [0.86, 0.35],
+      [0.8, 0.4],
+    ]),
+    '#3f8cff'
+  );
+  add(g, tor(0.84, 0.08), '#2f6fd6', [0, 0.38, 0], [PI / 2, 0, 0]);
+  add(g, sph(0.82, 0, PI * 2, 0, PI / 2), '#7db4ff', [0, 0.42, 0], [0, 0, 0], [1, 0.4, 1]);
+  add(g, sph(0.13), gold(), [0, 0.84, 0]);
+  [-1, 1].forEach((s) => add(g, tor(0.2, 0.07), '#2f6fd6', [s * 0.98, 0.1, 0]));
+};
+const bell = (g) => {
+  add(g, cyl(1, 1.05, 0.22, 0.08), '#7a4a2b', [0, -0.55, 0]);
+  add(g, sph(0.88, 0, PI * 2, 0, PI / 2), gold(), [0, -0.42, 0], [0, 0, 0], [1, 1.05, 1]);
+  add(g, tor(0.88, 0.07), gold(), [0, -0.4, 0], [PI / 2, 0, 0]);
+  add(g, cyl(0.12, 0.12, 0.24, 0.04), '#c3cad6', [0, 0.58, 0]);
+  add(g, sph(0.17), '#ef4f5f', [0, 0.74, 0], [0, 0, 0], [1, 0.7, 1]);
+};
+const weather = (g) => {
+  add(g, sph(0.62), mat('#ffc62e', { rough: 0.3, clear: 0.7, glow: 0.15 }), [0.3, 0.32, 0]);
+  for (let i = 0; i < 10; i++) {
+    const a = (i * PI) / 5;
+    add(
+      g,
+      cap(0.07, 0.16),
+      '#ffb020',
+      [0.3 + Math.cos(a) * 0.9, 0.32 + Math.sin(a) * 0.9, 0],
+      [0, 0, a - PI / 2]
+    );
+  }
+  const w = mat('#fff', { rough: 0.6, clear: 0.1 });
+  [
+    [-0.75, -0.45, 0.35],
+    [-0.3, -0.25, 0.48],
+    [0.22, -0.4, 0.4],
+    [0.6, -0.52, 0.28],
+  ].forEach(([x, y, r]) => add(g, sph(r), w, [x, y, 0.5]));
+};
+const trophy = (g) => {
+  add(
+    g,
+    turn([
+      [0.001, -0.35],
+      [0.2, -0.33],
+      [0.55, 0],
+      [0.7, 0.5],
+      [0.74, 0.95],
+      [0.66, 0.95],
+      [0.001, 0.8],
+    ]),
+    gold()
+  );
+  [-1, 1].forEach((s) => add(g, tor(0.32, 0.075), gold(), [s * 0.76, 0.48, 0]));
+  add(g, cyl(0.12, 0.2, 0.4, 0.04), gold(), [0, -0.5, 0]);
+  add(g, cyl(0.45, 0.52, 0.28, 0.06), '#7a4a2b', [0, -0.8, 0]);
+  star(g, 0, 0.42, 0.74, 0.3, '#ef4f5f');
+};
+const scene = (name) => (g) => {
+  S[name].build(group(g, [0, 0, 0], [S[name].tilt ?? 0.24, S[name].spin ?? 0, 0]));
+};
+
+/** Medal: lentasi, oltin gardishi va o'rtasida haftaning belgisi */
+const medal = (color, ribbon, emblem) => ({
+  bg: sun,
+  tilt: 0.05,
+  fit: 2.3,
+  build: (g) => {
+    [-1, 1].forEach((s) =>
+      add(
+        g,
+        poly(
+          [
+            [-0.3, 0],
+            [0.3, 0],
+            [0.3, -1.15],
+            [0, -0.92],
+            [-0.3, -1.15],
+          ],
+          0.06,
+          0.03
+        ),
+        ribbon,
+        [s * 0.4, -0.72, -0.2],
+        [0, 0, s * 0.3]
+      )
+    );
+    for (let i = 0; i < 16; i++) {
+      const a = (i * PI) / 8;
+      add(
+        g,
+        sph(0.24),
+        gold(),
+        [Math.cos(a) * 1.13, Math.sin(a) * 1.13, 0],
+        [0, 0, 0],
+        [1, 1, 0.5]
+      );
+    }
+    add(g, cyl(1.18, 1.18, 0.3, 0.1), gold(), [0, 0, 0], [PI / 2, 0, 0]);
+    add(
+      g,
+      cyl(1, 1, 0.1, 0.04),
+      mat(color, { rough: 0.3, clear: 0.8 }),
+      [0, 0, 0.14],
+      [PI / 2, 0, 0]
+    );
+    // Belgi har xil o'lchamda chizilgan: bir xil joyga sig'diriladi, qalinligi kamaytiriladi
+    const inner = new THREE.Group();
+    emblem(inner);
+    const bounds = new THREE.Box3().setFromObject(inner, true);
+    const size = bounds.getSize(new THREE.Vector3());
+    const center = bounds.getCenter(new THREE.Vector3());
+    const k = 1.95 / Math.hypot(size.x, size.y);
+    const depth = Math.min(k, 0.5 / size.z);
+    inner.position.set(-center.x * k, -center.y * k, 0.2 - bounds.min.z * depth);
+    inner.scale.set(k, k, depth);
+    g.add(inner);
+  },
+});
+
+[
+  ['#ffe9a8', '#ef4f5f', letters],
+  ['#8fd0ff', '#2f7de0', speech],
+  ['#ffe3e8', '#ef4f5f', family],
+  ['#bfe8d2', '#18a566', scene('rabota')],
+  ['#a9dcff', '#7a5fc4', scene('gorod')],
+  ['#6f8cf0', '#2f55c8', scene('klyuch')],
+  ['#ffd9a0', '#18a566', scene('magazin')],
+  ['#bfe3ff', '#ef8a1f', clock],
+  ['#ffe0b0', '#2f7de0', pot],
+  ['#9adbb8', '#ef4f5f', scene('taksi')],
+  ['#cfe6ff', '#c8323e', scene('pasport')],
+  ['#ffd0dc', '#7a5fc4', scene('telefon')],
+  ['#9fd8f5', '#18a566', scene('apteka')],
+  ['#d3c4f7', '#7a5fc4', bell],
+  ['#6fb4f5', '#ef8a1f', weather],
+  ['#c8323e', '#c8323e', trophy],
+].forEach(([color, ribbon, emblem], index) => {
+  S[`nishon-${index + 1}`] = medal(color, ribbon, emblem);
+});

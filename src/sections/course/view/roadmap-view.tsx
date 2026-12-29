@@ -1,6 +1,7 @@
 'use client';
 
 import type { Streak } from 'src/server/streak';
+import type { Badge } from 'src/server/achievements';
 import type { Roadmap, RoadmapDay } from 'src/server/queries/courses';
 
 import { useTranslations } from 'next-intl';
@@ -12,6 +13,7 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import ListItemText from '@mui/material/ListItemText';
+import CardActionArea from '@mui/material/CardActionArea';
 import LinearProgress from '@mui/material/LinearProgress';
 import ListItemButton from '@mui/material/ListItemButton';
 
@@ -23,6 +25,7 @@ import { DashboardContent } from 'src/layouts/dashboard';
 import { Label } from 'src/components/label';
 import { Iconify } from 'src/components/iconify';
 
+import { Picture } from '../picture';
 import { StreakWeek } from '../streak-week';
 import { ReminderCard } from '../reminder-card';
 
@@ -35,14 +38,21 @@ type Props = {
   mistakeCount: number;
   /** Bugungi me'yordan qolgani va o'tilgan so'zlar */
   words: { today: number; total: number };
+  badges: Badge[];
 };
 
-export function RoadmapView({ roadmap, streak, hasGrammar, mistakeCount, words }: Props) {
+export function RoadmapView({ roadmap, streak, hasGrammar, mistakeCount, words, badges }: Props) {
   const t = useTranslations('course');
+
+  const tAchievements = useTranslations('achievements');
 
   const { slug, title, description, modules, days, completedDays, currentDay } = roadmap;
 
   const percent = days.length ? Math.round((completedDays / days.length) * 100) : 0;
+
+  const earnedCount = badges.filter(({ earned }) => earned).length;
+  // Navbatdagi nishon: hammasi olingan bo'lsa, oxirgisi
+  const nextBadge = badges.find(({ earned }) => !earned) ?? badges.at(-1);
 
   return (
     <DashboardContent maxWidth="md">
@@ -76,6 +86,41 @@ export function RoadmapView({ roadmap, streak, hasGrammar, mistakeCount, words }
           </Typography>
         )}
       </Card>
+
+      {nextBadge && (
+        <Card sx={{ mb: 2 }}>
+          <CardActionArea
+            component={RouterLink}
+            href={paths.dashboard.achievements(slug)}
+            sx={{ p: 2, gap: 2, display: 'flex', justifyContent: 'flex-start' }}
+          >
+            <Box
+              sx={{
+                display: 'flex',
+                ...(!nextBadge.earned && { filter: 'grayscale(1)', opacity: 0.6 }),
+              }}
+            >
+              <Picture src={nextBadge.image} size={64} />
+            </Box>
+            <Box sx={{ minWidth: 0, flexGrow: 1 }}>
+              <Typography variant="subtitle1" component="h2">
+                {tAchievements('title')}
+              </Typography>
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                {nextBadge.earned
+                  ? tAchievements('all')
+                  : tAchievements('left', {
+                      number: nextBadge.number,
+                      count: nextBadge.total - nextBadge.done,
+                    })}
+              </Typography>
+            </Box>
+            <Typography variant="subtitle1" component="p" sx={{ flexShrink: 0 }}>
+              {earnedCount} / {badges.length}
+            </Typography>
+          </CardActionArea>
+        </Card>
+      )}
 
       {words.total > 0 && (
         <Button

@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
 import { CONFIG } from 'src/config-global';
+import { getBadges } from 'src/server/achievements';
 import { getWordPlan } from 'src/server/words/queries';
 import { getMistakes } from 'src/server/answers/queries';
 import { getStreak, getGrammar, getRoadmap } from 'src/server/queries/courses';
@@ -36,6 +37,7 @@ export default async function Page({ params }: Props) {
     <RoadmapView
       roadmap={roadmap}
       streak={streak}
+      badges={getBadges(roadmap)}
       words={{ today: words.todayCount, total: words.total }}
       hasGrammar={grammar.length > 0}
       mistakeCount={mistakes.reduce((sum, { questions }) => sum + questions.length, 0)}
