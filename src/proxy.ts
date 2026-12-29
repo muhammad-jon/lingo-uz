@@ -14,7 +14,7 @@ const DASHBOARD = new RegExp(`^/(${routing.locales.join('|')})/dashboard(/|$)`);
  * Cookie borligini tekshiradi, sessiyaning o'zi `requireUser` da tekshiriladi.
  * HTTP redirect kerak: Telegram initData'ni URL fragmentida beradi va u shunda saqlanadi.
  */
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const locale = request.nextUrl.pathname.match(DASHBOARD)?.[1];
 
   if (locale && !request.cookies.has(SESSION_COOKIE)) {

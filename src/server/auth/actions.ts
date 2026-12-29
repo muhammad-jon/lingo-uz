@@ -14,13 +14,14 @@ import { SESSION_COOKIE } from './cookies';
 // ----------------------------------------------------------------------
 
 export async function signOut() {
-  const token = cookies().get(SESSION_COOKIE)?.value;
+  const cookieStore = await cookies();
+  const token = cookieStore.get(SESSION_COOKIE)?.value;
 
   if (token) {
     await getDb()
       .delete(sessions)
       .where(eq(sessions.tokenHash, hashToken(token)));
-    cookies().delete(SESSION_COOKIE);
+    cookieStore.delete(SESSION_COOKIE);
   }
 
   redirect({ href: '/sign-in', locale: await getLocale() });

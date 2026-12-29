@@ -14,7 +14,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'forbidden' }, { status: 403 });
   }
 
-  const secret = cookies().get(LOGIN_COOKIE)?.value;
+  const secret = (await cookies()).get(LOGIN_COOKIE)?.value;
   const result = secret ? await consumeLoginRequest(secret) : { status: 'expired' as const };
   const response = NextResponse.json({ status: result.status });
 

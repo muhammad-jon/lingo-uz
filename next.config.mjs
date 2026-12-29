@@ -10,6 +10,9 @@ const isStaticExport = 'false';
 
 const nextConfig = {
   trailingSlash: true,
+  // Next har `dev` da AGENTS.md yaratmasin
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   basePath: process.env.NEXT_PUBLIC_BASE_PATH,
   env: {
     BUILD_STATIC_EXPORT: isStaticExport,
@@ -42,17 +45,13 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/:locale(uz|ru|en)', destination: '/:locale/dashboard/', permanent: false },
-      // Til qo'shilishidan oldingi havolalar middleware'da /uz/... ga o'tadi
+      // Til qo'shilishidan oldingi havolalar proxy'da /uz/... ga o'tadi
     ];
   },
-  webpack(config) {
-    config.module.rules.push({
-      test: /\.svg$/,
-      use: ['@svgr/webpack'],
-    });
-
-    return config;
-  },
+  // Dockerfile shu bilan faqat kerakli fayllarni yig'adi
+  ...(process.env.BUILD_STANDALONE === 'true' && {
+    output: 'standalone',
+  }),
   ...(isStaticExport === 'true' && {
     output: 'export',
   }),

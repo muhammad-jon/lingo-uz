@@ -1,6 +1,7 @@
 /** **************************************
 * Fonts: app
 *************************************** */
+@import './components/scrollbar/styles.css';
 @import '@fontsource/public-sans/400.css';
 @import '@fontsource/public-sans/500.css';
 @import '@fontsource/public-sans/600.css';
@@ -41,29 +42,27 @@
   font-family: 'Cyrillic';
   font-weight: 400;
   font-display: swap;
-  src: url('~@fontsource/roboto/files/roboto-cyrillic-400-normal.woff2') format('woff2');
+  src: url('@fontsource/roboto/files/roboto-cyrillic-400-normal.woff2') format('woff2');
   unicode-range: U+0301, U+0400-045F;
 }
 @font-face {
   font-family: 'Cyrillic';
   font-weight: 500;
   font-display: swap;
-  src: url('~@fontsource/roboto/files/roboto-cyrillic-500-normal.woff2') format('woff2');
+  src: url('@fontsource/roboto/files/roboto-cyrillic-500-normal.woff2') format('woff2');
   unicode-range: U+0301, U+0400-045F;
 }
 @font-face {
   font-family: 'Cyrillic';
   font-weight: 600 900;
   font-display: swap;
-  src: url('~@fontsource/roboto/files/roboto-cyrillic-700-normal.woff2') format('woff2');
+  src: url('@fontsource/roboto/files/roboto-cyrillic-700-normal.woff2') format('woff2');
   unicode-range: U+0301, U+0400-045F;
 }
 
 /** **************************************
 * Plugins
 *************************************** */
-/* scrollbar */
-@import './components/scrollbar/styles.css';
 
 /** **************************************
 * Baseline

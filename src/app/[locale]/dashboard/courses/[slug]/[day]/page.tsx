@@ -9,11 +9,12 @@ import { DayView } from 'src/sections/course/view';
 
 // ----------------------------------------------------------------------
 
-type Props = { params: { slug: string; day: string } };
+type Props = { params: Promise<{ slug: string; day: string }> };
 
 async function getDay(params: Props['params']) {
-  const roadmap = await getRoadmap(params.slug);
-  const index = roadmap?.days.findIndex((day) => day.slug === params.day) ?? -1;
+  const { slug, day: daySlug } = await params;
+  const roadmap = await getRoadmap(slug);
+  const index = roadmap?.days.findIndex((day) => day.slug === daySlug) ?? -1;
 
   return roadmap && index >= 0
     ? { roadmap, day: roadmap.days[index], nextDay: roadmap.days[index + 1] ?? null }

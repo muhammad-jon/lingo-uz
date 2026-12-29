@@ -31,5 +31,4 @@ Rus tili 0 dan, A1, 16 hafta, kuniga 45 daqiqa. Reja va holati: `docs/course/rus
 
 ## Internetga chiqarishdan oldin
 - Ruscha matn va ovozlarni ona tili egasi tekshirishi
-- Next 14'ni yangi versiyaga o'tkazish
-- `APP_URL` ni to'ldirib, `npm run bot:webhook` ni bir marta ishga tushirish
+- Coolify'da deploy va bot webhook'i: [deploy.md](deploy.md)

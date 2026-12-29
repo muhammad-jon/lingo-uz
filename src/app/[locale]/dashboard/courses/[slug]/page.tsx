@@ -8,17 +8,19 @@ import { RoadmapView } from 'src/sections/course/view';
 
 // ----------------------------------------------------------------------
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const t = await getTranslations('error');
-  const roadmap = await getRoadmap(params.slug);
+  const { slug } = await params;
+  const roadmap = await getRoadmap(slug);
 
   return { title: `${roadmap?.title ?? t('notFoundTitle')} - ${CONFIG.site.name}` };
 }
 
 export default async function Page({ params }: Props) {
-  const [roadmap, streak] = await Promise.all([getRoadmap(params.slug), getStreak()]);
+  const { slug } = await params;
+  const [roadmap, streak] = await Promise.all([getRoadmap(slug), getStreak()]);
 
   if (!roadmap) notFound();
 

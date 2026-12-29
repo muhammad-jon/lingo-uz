@@ -20,7 +20,7 @@ async function main() {
   if (!url) throw new Error('DATABASE_URL .env faylida berilmagan');
 
   const dir = path.resolve(process.env.CONTENT_DIR || 'content');
-  const files = (await readdir(dir)).filter((file) => file.endsWith('.ts')).sort();
+  const files = (await readdir(dir)).filter((file) => /\.(ts|mjs)$/.test(file)).sort();
   if (!files.length) throw new Error(`${dir} papkasida kurs fayli yo'q`);
 
   const client = postgres(url, { max: 1, connect_timeout: 10 });

@@ -1,0 +1,11 @@
+.git
+.next
+.cache
+.vscode
+node_modules
+dist
+docs
+.env*
+*.log
+*.tsbuildinfo
+Dockerfile

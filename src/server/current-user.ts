@@ -25,7 +25,7 @@ export type CurrentUser = {
 
 /** Joriy foydalanuvchini aniqlaydigan yagona joy. */
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
-  const token = cookies().get(SESSION_COOKIE)?.value;
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!token) return null;
 
   const [user] = await getDb()

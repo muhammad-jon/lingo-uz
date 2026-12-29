@@ -8,7 +8,7 @@ import { GrammarView } from 'src/sections/course/view';
 
 // ----------------------------------------------------------------------
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata() {
   const t = await getTranslations('course');
@@ -17,7 +17,8 @@ export async function generateMetadata() {
 }
 
 export default async function Page({ params }: Props) {
-  const roadmap = await getRoadmap(params.slug);
+  const { slug } = await params;
+  const roadmap = await getRoadmap(slug);
 
   if (!roadmap) notFound();
 
