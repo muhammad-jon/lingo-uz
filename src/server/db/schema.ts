@@ -274,3 +274,34 @@ export const wordReviews = pgTable(
   },
   (t) => [primaryKey({ columns: [t.userId, t.word] })]
 );
+
+export const feedbackStatus = pgEnum('feedback_status', ['new', 'seen', 'fixed', 'declined']);
+
+/** Bo'limga qoldirilgan izoh, xato yoki taklif. O'quvchilarga ismsiz ko'rinadi. */
+export const feedback = pgTable(
+  'feedback',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    dayId: uuid('day_id')
+      .notNull()
+      .references(() => days.id, { onDelete: 'cascade' }),
+    // item_marks dagidek: tur va sarlavha (getItemKey)
+    item: text('item').notNull(),
+    note: text('note').notNull(),
+    status: feedbackStatus('status').notNull().default('new'),
+    // Haqorat yoki reklama: o'quvchilarga ko'rinmaydi
+    hidden: boolean('hidden').notNull().default(false),
+    // Yozilgan paytdagi bo'lim: keyin tuzatilsa ham nima haqida ekani bilinadi
+    content: jsonb('content').notNull(),
+    // Qurilma: "ishlamayapti" degan izohlar uchun
+    userAgent: text('user_agent').notNull(),
+    createdAt,
+  },
+  (t) => [
+    index('feedback_item_idx').on(t.dayId, t.item, t.createdAt),
+    index('feedback_user_idx').on(t.userId, t.createdAt),
+  ]
+);

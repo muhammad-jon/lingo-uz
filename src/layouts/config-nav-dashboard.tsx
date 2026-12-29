@@ -27,7 +27,10 @@ export function useDashboardNav() {
         items: [
           { title: t('courses'), path: paths.dashboard.root, icon: icon('ic-course') },
           ...(isAdmin
-            ? [{ title: t('results'), path: paths.dashboard.results, icon: icon('ic-analytics') }]
+            ? [
+                { title: t('results'), path: paths.dashboard.results, icon: icon('ic-analytics') },
+                { title: t('feedback'), path: paths.dashboard.feedback, icon: icon('ic-chat') },
+              ]
             : []),
         ],
       },

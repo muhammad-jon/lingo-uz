@@ -3,7 +3,8 @@
     "results": "Results",
     "learning": "Learning",
     "courses": "Courses",
-    "menu": "Menu"
+    "menu": "Menu",
+    "feedback": "Comments"
   },
   "language": "Language",
   "account": {
@@ -263,7 +264,6 @@
     "open": "Comment, mistake or idea",
     "note": "Your comment, mistake or idea",
     "send": "Send",
-    "preview": "Preview: these comments are made up, yours will not be saved.",
     "close": "Close",
     "list": "Comments left",
     "empty": "No comments yet. Be the first.",
@@ -271,6 +271,15 @@
     "new": "New",
     "seen": "Seen by admin",
     "fixed": "Fixed",
-    "declined": "Not fixed"
+    "declined": "Not fixed",
+    "public": "Others will see your comment without your name.",
+    "error": "That did not work. Check your internet and try again.",
+    "limit": "You have written too many comments today. Continue tomorrow.",
+    "adminTitle": "Learner comments",
+    "adminEmpty": "No comments here.",
+    "all": "All",
+    "hidden": "hidden",
+    "hide": "Hide",
+    "unhide": "Show"
   }
 }

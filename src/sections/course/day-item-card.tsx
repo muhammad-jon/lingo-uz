@@ -41,8 +41,6 @@ const ICONS = {
 type Props = {
   item: DayItem;
   week?: { title: string; href: string }[];
-  /** Burchakda "Xato yoki taklif" belgisi */
-  feedback: boolean;
   done: boolean;
   open: boolean;
   /** Oldingi bo'lim tugab, shu bo'lim ochildi */
@@ -58,7 +56,6 @@ type Props = {
 export function DayItemCard({
   item,
   week,
-  feedback,
   done,
   open,
   focused,
@@ -120,14 +117,14 @@ export function DayItemCard({
           />
         </Box>
 
-        <Typography variant="h6" component="h2" sx={{ mt: 1, ...(feedback && open && { pr: 5 }) }}>
+        <Typography variant="h6" component="h2" sx={{ mt: 1, ...(open && { pr: 5 }) }}>
           {item.title}
         </Typography>
       </ButtonBase>
 
-      {feedback && open && (
+      {open && (
         <Box sx={{ position: 'absolute', top: { xs: 44, md: 48 }, right: { xs: 12, md: 16 } }}>
-          <ItemFeedback title={item.title} />
+          <ItemFeedback dayId={item.dayId} item={item.key} title={item.title} />
         </Box>
       )}
 

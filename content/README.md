@@ -33,6 +33,12 @@ Testda `options`/`answer` o'rniga `accept: ['де́вять', '9']` yozilsa, o'q
 - `record: true`: har gap tagida ovoz yozish tugmasi.
 - Hafta nazoratida izoh oxiriga `(3-kun)` deb yozing: xato qilgan o'quvchiga shu kun takrorga tavsiya qilinadi.
 
+## O'quvchilar izohlari
+
+- Har bo'lim burchagidagi belgi orqali yoziladi (`feedback` jadvali), admin `/dashboard/feedback` da ko'radi.
+- Izoh bo'limga tur va sarlavha orqali bog'langan: sarlavha o'zgarsa, eski izohlar o'quvchi oynasida ko'rinmaydi, admin sahifasida qoladi.
+- Tuzatilgandan keyin holatini «Tuzatildi» qiling: o'quvchi shu belgini ko'radi.
+
 ## Savollar
 
 - Variantlar ekranda o'zi aralashadi (`src/server/content/option-order.ts`), to'g'ri javobni istalgan o'ringa yozing. "Birinchi bo'g'inda" yoki raqam bilan boshlangan variantlar o'z tartibida qoladi.

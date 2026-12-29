@@ -1,7 +1,10 @@
-import { useId, useState } from 'react';
+import type { ItemFeedback as Feedback } from 'src/server/feedback/actions';
+
 import { useTranslations } from 'next-intl';
+import { useId, useState, useTransition } from 'react';
 
 import Box from '@mui/material/Box';
+import Alert from '@mui/material/Alert';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
@@ -11,62 +14,72 @@ import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogContent from '@mui/material/DialogContent';
+import CircularProgress from '@mui/material/CircularProgress';
+
+import { sendFeedback, getItemFeedback } from 'src/server/feedback/actions';
+import { MAX_NOTE_LENGTH, FEEDBACK_STATUSES } from 'src/server/feedback/status';
 
 import { Iconify } from 'src/components/iconify';
 
+import { STATUS_ICONS } from '../feedback/feedback-status';
+
 // ----------------------------------------------------------------------
 
-const STATUSES = {
-  new: { icon: 'solar:clock-circle-bold', color: 'text.disabled' },
-  seen: { icon: 'solar:eye-bold', color: 'info.main' },
-  fixed: { icon: 'solar:check-circle-bold', color: 'success.main' },
-  declined: { icon: 'solar:close-circle-bold', color: 'error.main' },
-};
-
-const STATUS_LIST = ['new', 'seen', 'fixed', 'declined'] as const;
-
-type Feedback = {
-  id: number;
-  note: string;
-  status: keyof typeof STATUSES;
-  mine?: boolean;
-};
-
-// NAMUNA: ko'rinishi kelishilmoqda. Saqlash qo'shilganda bazadan keladi
-const SAMPLES: Feedback[] = [
-  { id: 1, note: "«ра» bo'g'ini past eshitilyapti.", status: 'fixed' },
-  { id: 2, note: "Urg'u belgisi nimaligini tushunmadim.", status: 'seen' },
-  { id: 3, note: 'Bu mashq menga juda qiyin.', status: 'declined' },
-  { id: 4, note: "Ko'proq so'z bo'lsa yaxshi bo'lardi.", status: 'new' },
-];
+type Props = { dayId: string; item: string; title: string };
 
 /** Bo'lim burchagidagi belgi: oynada qoldirilgan izohlar va yangi izoh formasi */
-export function ItemFeedback({ title }: { title: string }) {
+export function ItemFeedback({ dayId, item: itemKey, title }: Props) {
   const t = useTranslations('feedback');
 
   const id = useId();
 
   const [open, setOpen] = useState(false);
 
-  const [items, setItems] = useState(SAMPLES);
+  // null: hali yuklanmagan
+  const [items, setItems] = useState<Feedback[] | null>(null);
 
   const [note, setNote] = useState('');
 
+  const [error, setError] = useState<'error' | 'limit' | null>(null);
+
+  const [pending, startTransition] = useTransition();
+
   const handleClose = () => setOpen(false);
 
+  // Izohlar faqat so'ralganda yuklanadi: dars sahifasi sekinlashmasin
+  const handleOpen = () => {
+    setOpen(true);
+    setError(null);
+    startTransition(async () => {
+      try {
+        setItems(await getItemFeedback(dayId, itemKey));
+      } catch {
+        setError('error');
+      }
+    });
+  };
+
   const handleSend = () => {
-    setItems([{ id: items.length + 1, note: note.trim(), status: 'new', mine: true }, ...items]);
-    setNote('');
+    setError(null);
+    startTransition(async () => {
+      try {
+        const sent = await sendFeedback(dayId, itemKey, note);
+        if (!sent) {
+          setError('limit');
+          return;
+        }
+        setItems((prev) => [sent, ...(prev ?? [])]);
+        setNote('');
+      } catch {
+        setError('error');
+      }
+    });
   };
 
   return (
     <>
       <Tooltip title={t('open')}>
-        <IconButton
-          aria-label={t('open')}
-          onClick={() => setOpen(true)}
-          sx={{ color: 'text.disabled' }}
-        >
+        <IconButton aria-label={t('open')} onClick={handleOpen} sx={{ color: 'text.disabled' }}>
           <Iconify icon="solar:chat-round-dots-bold" />
         </IconButton>
       </Tooltip>
@@ -79,12 +92,12 @@ export function ItemFeedback({ title }: { title: string }) {
           </Typography>
           {/* Belgilar ma'nosi: telefonda ustiga borib bo'lmaydi, shuning uchun doim ko'rinadi */}
           <Box sx={{ mt: 1.5, columnGap: 1.5, rowGap: 0.5, display: 'flex', flexWrap: 'wrap' }}>
-            {STATUS_LIST.map((status) => (
+            {FEEDBACK_STATUSES.map((status) => (
               <Box key={status} sx={{ gap: 0.5, display: 'flex', alignItems: 'center' }}>
                 <Iconify
                   width={14}
-                  icon={STATUSES[status].icon}
-                  sx={{ color: STATUSES[status].color }}
+                  icon={STATUS_ICONS[status].icon}
+                  sx={{ color: STATUS_ICONS[status].color }}
                 />
                 <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                   {t(status)}
@@ -103,13 +116,18 @@ export function ItemFeedback({ title }: { title: string }) {
 
         {/* Faqat ro'yxat aylanadi, forma doim ko'rinib turadi */}
         <DialogContent dividers sx={{ py: 0, minHeight: 96 }}>
-          {!items.length && (
+          {!items && pending && (
+            <Box sx={{ py: 3, display: 'flex', justifyContent: 'center' }}>
+              <CircularProgress size={24} aria-label={t('list')} />
+            </Box>
+          )}
+          {items?.length === 0 && (
             <Typography variant="body2" sx={{ py: 3, color: 'text.secondary' }}>
               {t('empty')}
             </Typography>
           )}
           <Box component="ul" aria-label={t('list')} sx={{ p: 0, m: 0, listStyle: 'none' }}>
-            {items.map((item) => (
+            {items?.map((item) => (
               <Box
                 key={item.id}
                 component="li"
@@ -137,9 +155,9 @@ export function ItemFeedback({ title }: { title: string }) {
                 <Box
                   role="img"
                   aria-label={t(item.status)}
-                  sx={{ p: 0.5, display: 'flex', color: STATUSES[item.status].color }}
+                  sx={{ p: 0.5, display: 'flex', color: STATUS_ICONS[item.status].color }}
                 >
-                  <Iconify icon={STATUSES[item.status].icon} />
+                  <Iconify icon={STATUS_ICONS[item.status].icon} />
                 </Box>
               </Box>
             ))}
@@ -147,6 +165,7 @@ export function ItemFeedback({ title }: { title: string }) {
         </DialogContent>
 
         <Stack spacing={2} sx={{ p: 3, pt: 2, flexShrink: 0 }}>
+          {error && <Alert severity="error">{t(error)}</Alert>}
           <TextField
             fullWidth
             multiline
@@ -155,13 +174,18 @@ export function ItemFeedback({ title }: { title: string }) {
             value={note}
             label={t('note')}
             onChange={(event) => setNote(event.target.value)}
-            inputProps={{ maxLength: 1000 }}
+            inputProps={{ maxLength: MAX_NOTE_LENGTH }}
           />
-          <Button fullWidth variant="contained" disabled={!note.trim()} onClick={handleSend}>
+          <Button
+            fullWidth
+            variant="contained"
+            disabled={pending || !note.trim()}
+            onClick={handleSend}
+          >
             {t('send')}
           </Button>
           <Typography variant="caption" sx={{ color: 'text.secondary', textAlign: 'center' }}>
-            {t('preview')}
+            {t('public')}
           </Typography>
         </Stack>
       </Dialog>

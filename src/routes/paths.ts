@@ -5,6 +5,7 @@ export const paths = {
   dashboard: {
     root: '/dashboard',
     results: '/dashboard/results',
+    feedback: '/dashboard/feedback',
     course: (slug: string) => `/dashboard/courses/${slug}`,
     grammar: (slug: string) => `/dashboard/courses/${slug}/grammar`,
     words: (slug: string) => `/dashboard/courses/${slug}/words`,
