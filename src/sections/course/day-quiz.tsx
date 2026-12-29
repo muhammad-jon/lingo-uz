@@ -1,4 +1,4 @@
-import type { Quiz } from 'src/server/content/format';
+import type { KeyedQuestion } from 'src/server/answers/questions';
 
 import { useId, useState } from 'react';
 import { useTranslations } from 'next-intl';
@@ -15,32 +15,50 @@ import Typography from '@mui/material/Typography';
 import FormControl from '@mui/material/FormControl';
 import FormControlLabel from '@mui/material/FormControlLabel';
 
+import { saveAnswers } from 'src/server/answers/actions';
+import { isCorrect, isAnswered, correctAnswer } from 'src/server/content/check-answer';
+
 import { PlayAllButton } from './audio/audio-button';
-import { isCorrect, isAnswered, correctAnswer } from './check-answer';
 
 // ----------------------------------------------------------------------
 
-type Props = { quiz: Quiz; onCheck?: () => void };
+type Props = { dayId: string; questions: KeyedQuestion[]; onCheck?: () => void };
 
-export function DayQuiz({ quiz: { questions }, onCheck }: Props) {
+export function DayQuiz({ dayId, questions: keyed, onCheck }: Props) {
   const t = useTranslations('quiz');
 
   const id = useId();
+
+  const questions = keyed.map(({ question }) => question);
 
   const [answers, setAnswers] = useState<Record<number, string>>({});
 
   const [checked, setChecked] = useState(false);
 
+  const [saveFailed, setSaveFailed] = useState(false);
+
   const correct = questions.filter((q, index) => isCorrect(q, answers[index])).length;
+
+  // Natija darrov ko'rinadi, saqlash orqa fonda: internet uzilsa ham o'quvchi kutib qolmaydi
+  const save = async () => {
+    setSaveFailed(false);
+    try {
+      await saveAnswers(keyed.map(({ key }, index) => ({ dayId, key, answer: answers[index] })));
+    } catch {
+      setSaveFailed(true);
+    }
+  };
 
   const handleCheck = () => {
     setChecked(true);
+    save();
     onCheck?.();
   };
 
   const handleReset = () => {
     setAnswers({});
     setChecked(false);
+    setSaveFailed(false);
   };
 
   return (
@@ -70,6 +88,7 @@ export function DayQuiz({ quiz: { questions }, onCheck }: Props) {
                 'aria-label': q.question,
                 spellCheck: false,
                 autoCorrect: 'off',
+                maxLength: 500,
                 autoComplete: 'off',
                 autoCapitalize: 'none',
               }}
@@ -100,6 +119,19 @@ export function DayQuiz({ quiz: { questions }, onCheck }: Props) {
           )}
         </FormControl>
       ))}
+
+      {saveFailed && (
+        <Alert
+          severity="warning"
+          action={
+            <Button color="inherit" size="small" onClick={save}>
+              {t('saveAgain')}
+            </Button>
+          }
+        >
+          {t('saveError')}
+        </Alert>
+      )}
 
       {checked ? (
         <Stack direction="row" spacing={2} alignItems="center">

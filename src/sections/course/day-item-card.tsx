@@ -1,5 +1,5 @@
 import type { DayItem } from 'src/server/queries/courses';
-import type { Quiz, Words, Dialog } from 'src/server/content/format';
+import type { Words, Dialog } from 'src/server/content/format';
 
 import { useTranslations } from 'next-intl';
 
@@ -69,13 +69,15 @@ export function DayItemCard({ item }: { item: DayItem }) {
 
       {item.body && <ItemMarkdown>{item.body}</ItemMarkdown>}
 
-      {item.type === 'quiz' && <DayQuiz quiz={item.data as Quiz} />}
+      {item.type === 'quiz' && <DayQuiz dayId={item.dayId} questions={item.questions} />}
 
       {(item.type === 'words' || item.type === 'grammar') && item.data !== null && (
         <DayWords data={item.data as Words} />
       )}
 
-      {item.type === 'dialog' && <DayDialog data={item.data as Dialog} />}
+      {item.type === 'dialog' && (
+        <DayDialog data={item.data as Dialog} dayId={item.dayId} questions={item.questions} />
+      )}
 
       {item.url && (
         <Button

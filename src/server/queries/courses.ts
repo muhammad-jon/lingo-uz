@@ -5,7 +5,10 @@ import { eq, and, asc, sql, count, inArray } from 'drizzle-orm';
 import { getDb } from '../db';
 import { calcStreak } from '../streak';
 import { requireUser } from '../current-user';
+import { getQuestions } from '../answers/questions';
 import { days, courses, modules, dayItems, dayCompletions } from '../db/schema';
+
+import type { KeyedQuestion } from '../answers/questions';
 
 // ----------------------------------------------------------------------
 
@@ -121,14 +124,17 @@ export const getRoadmap = cache(async (slug: string): Promise<Roadmap | null> =>
   };
 });
 
-export type DayItem = typeof dayItems.$inferSelect;
+/** `questions`: test va dialog savollari, javobni saqlash kaliti bilan */
+export type DayItem = typeof dayItems.$inferSelect & { questions: KeyedQuestion[] };
 
 export async function getDayItems(dayId: string): Promise<DayItem[]> {
-  return getDb()
+  const items = await getDb()
     .select()
     .from(dayItems)
     .where(eq(dayItems.dayId, dayId))
     .orderBy(asc(dayItems.position));
+
+  return items.map((item) => ({ ...item, questions: getQuestions(item) }));
 }
 
 export type GrammarRule = {

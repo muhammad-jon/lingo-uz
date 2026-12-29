@@ -1,4 +1,5 @@
 import type { Dialog } from 'src/server/content/format';
+import type { KeyedQuestion } from 'src/server/answers/questions';
 
 import { useId, useState } from 'react';
 import { useTranslations } from 'next-intl';
@@ -18,7 +19,9 @@ import { AudioButton, PlayAllButton } from './audio/audio-button';
 
 type Stage = 'listen' | 'text' | 'translation';
 
-export function DayDialog({ data }: { data: Dialog }) {
+type Props = { data: Dialog; dayId: string; questions: KeyedQuestion[] };
+
+export function DayDialog({ data, dayId, questions }: Props) {
   const t = useTranslations('dialog');
 
   const id = useId();
@@ -105,7 +108,7 @@ export function DayDialog({ data }: { data: Dialog }) {
       {data.choice && (
         <Box sx={{ mt: 3 }}>
           <Typography variant="subtitle1">{t('choice')}</Typography>
-          <DayQuiz quiz={{ questions: [data.choice] }} onCheck={() => setAfterOpen(true)} />
+          <DayQuiz dayId={dayId} questions={questions} onCheck={() => setAfterOpen(true)} />
         </Box>
       )}
 

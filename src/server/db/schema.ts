@@ -191,3 +191,27 @@ export const contentReviews = pgTable('content_reviews', {
   content: jsonb('content').notNull(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 });
+
+/** Test javoblari. Har urinish alohida qator: birinchisi savol qiyinligini, oxirgisi xatolarni beradi. */
+export const quizAnswers = pgTable(
+  'quiz_answers',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    dayId: uuid('day_id')
+      .notNull()
+      .references(() => days.id, { onDelete: 'cascade' }),
+    // Savol mazmuni xeshi (answers/questions.ts): `day_items` har yuklashda qayta yoziladi
+    questionKey: text('question_key').notNull(),
+    // Tanlangan variant matni yoki yozilgan javob
+    answer: text('answer').notNull(),
+    correct: boolean('correct').notNull(),
+    createdAt,
+  },
+  (t) => [
+    index('quiz_answers_question_idx').on(t.userId, t.dayId, t.questionKey, t.createdAt),
+    index('quiz_answers_day_idx').on(t.dayId),
+  ]
+);

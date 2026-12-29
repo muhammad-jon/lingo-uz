@@ -4,8 +4,10 @@ export const paths = {
   signIn: '/sign-in',
   dashboard: {
     root: '/dashboard',
+    results: '/dashboard/results',
     course: (slug: string) => `/dashboard/courses/${slug}`,
     grammar: (slug: string) => `/dashboard/courses/${slug}/grammar`,
+    mistakes: (slug: string) => `/dashboard/courses/${slug}/mistakes`,
     day: (slug: string, day: string) => `/dashboard/courses/${slug}/${day}`,
   },
 };

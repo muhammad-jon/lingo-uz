@@ -28,9 +28,10 @@ type Props = {
   roadmap: Roadmap;
   streak: number;
   hasGrammar: boolean;
+  mistakeCount: number;
 };
 
-export function RoadmapView({ roadmap, streak, hasGrammar }: Props) {
+export function RoadmapView({ roadmap, streak, hasGrammar, mistakeCount }: Props) {
   const t = useTranslations('course');
 
   const { slug, title, description, modules, days, completedDays, currentDay } = roadmap;
@@ -71,6 +72,21 @@ export function RoadmapView({ roadmap, streak, hasGrammar }: Props) {
           </Typography>
         )}
       </Card>
+
+      {mistakeCount > 0 && (
+        <Button
+          fullWidth
+          size="large"
+          color="warning"
+          variant="soft"
+          component={RouterLink}
+          href={paths.dashboard.mistakes(slug)}
+          startIcon={<Iconify icon="solar:restart-bold" />}
+          sx={{ mb: 2 }}
+        >
+          {t('mistakes', { count: mistakeCount })}
+        </Button>
+      )}
 
       {hasGrammar && (
         <Button

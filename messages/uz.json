@@ -1,5 +1,5 @@
 {
-  "nav": { "learning": "O'qish", "courses": "Kurslar", "menu": "Menyu" },
+  "nav": { "results": "Natijalar", "learning": "O'qish", "courses": "Kurslar", "menu": "Menyu" },
   "language": "Til",
   "account": { "profile": "Profil", "close": "Yopish", "signOut": "Chiqish" },
   "search": {
@@ -21,6 +21,7 @@
     "errorNetwork": "Telegram bilan bog'lanib bo'lmadi. Birozdan keyin qayta urinib ko'ring."
   },
   "course": {
+    "mistakes": "Xatolarimni takrorlash: {count} ta savol",
     "grammar": "Grammatika",
     "grammarHint": "Kursning barcha qoidalari va jadvallari bir joyda. Kerakli qoidani bosing.",
     "openLesson": "{number}-kun darsini ochish",
@@ -81,6 +82,8 @@
     "choice": "Jasur nima deydi?"
   },
   "quiz": {
+    "saveError": "Natija saqlanmadi. Internetni tekshiring.",
+    "saveAgain": "Qayta saqlash",
     "typeAnswer": "Ruscha yozing",
     "listen": "Ovozni tinglash",
     "check": "Tekshirish",
@@ -135,5 +138,25 @@
     "empty": "Bu yerda hech narsa yo'q.",
     "correct": "to'g'ri javob",
     "questions": "Nimaga e'tibor berish kerak"
+  },
+  "mistakes": {
+    "title": "Xatolarim",
+    "hint": "Oxirgi marta xato javob bergan savollaringiz. To'g'ri yechsangiz, savol ro'yxatdan chiqadi.",
+    "empty": "Hozircha takrorlaydigan xato yo'q. Zo'r!"
+  },
+  "results": {
+    "title": "Natijalar",
+    "learners": "O'quvchilar: {count}",
+    "stoppedAt": "Navbatdagi: {day}",
+    "accuracy": "Birinchi urinishda {percent}% to'g'ri",
+    "noAnswers": "Test yechmagan",
+    "lastActive": "Oxirgi faollik: {date}",
+    "neverActive": "Hali boshlamagan",
+    "hard": "Qiyin savollar",
+    "hardHint": "Har o'quvchining faqat birinchi javobi hisoblanadi. Ko'pchilik xato qilgan savolda darsning o'zi tushunarsiz bo'lishi mumkin.",
+    "hardEmpty": "Hali xato javob yo'q.",
+    "wrong": "{total} tadan {wrong} tasi xato",
+    "correct": "To'g'ri javob: {answer}",
+    "wrongAnswers": "Xato javoblar: {answers}"
   }
 }

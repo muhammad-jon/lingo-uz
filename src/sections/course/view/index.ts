@@ -4,4 +4,6 @@ export * from './grammar-view';
 
 export * from './roadmap-view';
 
+export * from './mistakes-view';
+
 export * from './course-list-view';

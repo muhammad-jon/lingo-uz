@@ -1,5 +1,5 @@
 {
-  "nav": { "learning": "Learning", "courses": "Courses", "menu": "Menu" },
+  "nav": { "results": "Results", "learning": "Learning", "courses": "Courses", "menu": "Menu" },
   "language": "Language",
   "account": { "profile": "Profile", "close": "Close", "signOut": "Sign out" },
   "search": {
@@ -21,6 +21,7 @@
     "errorNetwork": "Couldn't reach Telegram. Please try again shortly."
   },
   "course": {
+    "mistakes": "Review my mistakes: {count}",
     "grammar": "Grammar",
     "grammarHint": "All rules and tables of the course in one place. Tap a rule to open it.",
     "openLesson": "Open the lesson: day {number}",
@@ -81,6 +82,8 @@
     "choice": "What does Jasur say?"
   },
   "quiz": {
+    "saveError": "Your result wasn't saved. Check your connection.",
+    "saveAgain": "Save again",
     "typeAnswer": "Type in Russian",
     "listen": "Listen",
     "check": "Check answers",
@@ -135,5 +138,25 @@
     "empty": "Nothing here.",
     "correct": "correct answer",
     "questions": "Please pay attention to"
+  },
+  "mistakes": {
+    "title": "My mistakes",
+    "hint": "Questions you got wrong the last time you answered. Answer correctly and the question leaves the list.",
+    "empty": "No mistakes to review right now. Great!"
+  },
+  "results": {
+    "title": "Results",
+    "learners": "Learners: {count}",
+    "stoppedAt": "Next up: {day}",
+    "accuracy": "{percent}% correct on the first try",
+    "noAnswers": "No quizzes taken",
+    "lastActive": "Last active: {date}",
+    "neverActive": "Not started yet",
+    "hard": "Hard questions",
+    "hardHint": "Only each learner's first answer counts. If most people get a question wrong, the lesson itself may be unclear.",
+    "hardEmpty": "No wrong answers yet.",
+    "wrong": "{wrong} of {total} wrong",
+    "correct": "Correct answer: {answer}",
+    "wrongAnswers": "Wrong answers: {answers}"
   }
 }

@@ -7,6 +7,8 @@ import { CONFIG } from 'src/config-global';
 
 import { SvgColor } from 'src/components/svg-color';
 
+import { useUser } from 'src/auth/user-context';
+
 // ----------------------------------------------------------------------
 
 const icon = (name: string) => (
@@ -16,13 +18,20 @@ const icon = (name: string) => (
 export function useDashboardNav() {
   const t = useTranslations('nav');
 
+  const isAdmin = useUser().role === 'admin';
+
   return useMemo(
     () => [
       {
         subheader: t('learning'),
-        items: [{ title: t('courses'), path: paths.dashboard.root, icon: icon('ic-course') }],
+        items: [
+          { title: t('courses'), path: paths.dashboard.root, icon: icon('ic-course') },
+          ...(isAdmin
+            ? [{ title: t('results'), path: paths.dashboard.results, icon: icon('ic-analytics') }]
+            : []),
+        ],
       },
     ],
-    [t]
+    [t, isAdmin]
   );
 }
