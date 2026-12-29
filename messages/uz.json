@@ -1,7 +1,16 @@
 {
-  "nav": { "results": "Natijalar", "learning": "O'qish", "courses": "Kurslar", "menu": "Menyu" },
+  "nav": {
+    "results": "Natijalar",
+    "learning": "O'qish",
+    "courses": "Kurslar",
+    "menu": "Menyu"
+  },
   "language": "Til",
-  "account": { "profile": "Profil", "close": "Yopish", "signOut": "Chiqish" },
+  "account": {
+    "profile": "Profil",
+    "close": "Yopish",
+    "signOut": "Chiqish"
+  },
   "search": {
     "placeholder": "Qidirish...",
     "enterKeywords": "Qidiruv so'zini kiriting",
@@ -57,7 +66,16 @@
     "words": "So'zlar",
     "dialog": "Dialog",
     "core": "★ Qisqa kun",
-    "coreHint": "Vaqtingiz kammi? Faqat ★ belgili qismlarni qiling: jami {count} daqiqa. Kun baribir hisobga o'tadi."
+    "coreHint": "Vaqtingiz kammi? Faqat ★ belgili qismlarni qiling: jami {count} daqiqa. Kun baribir hisobga o'tadi.",
+    "drill": "Harf mashqi",
+    "optional": "ixtiyoriy",
+    "itemDone": "bajarildi",
+    "markItem": "Bajardim",
+    "markNotebook": "Daftarga yozdim",
+    "unmarkItem": "Belgini olib tashlash",
+    "itemsProgress": "Bajarildi: {done} / {total}",
+    "markError": "Belgi saqlanmadi. Internetni tekshiring.",
+    "continue": "Davom etish"
   },
   "goal": {
     "title": "Rus tili sizga nima uchun kerak?",
@@ -193,8 +211,18 @@
     "sentence": "{number}-yozuv",
     "check": "Tekshirish",
     "own": "O'zingiz yozing",
-    "sample": "Namunani ko'rish",
-    "done": "Daftarga yozdim",
-    "error": "Saqlab bo'lmadi. Qayta urinib ko'ring."
+    "sample": "Namunani ko'rish"
+  },
+  "drill": {
+    "read": "O'qing, keyin bosib tekshiring",
+    "readHint": "Avval ovoz chiqarib o'zingiz ayting.",
+    "listen": "Eshiting va harfni toping",
+    "left": "Qoldi: {count}",
+    "play": "Tinglash",
+    "right": "To'g'ri:",
+    "wrong": "Bu:",
+    "next": "Keyingisi",
+    "result": "Birinchi urinishda: {correct} / {total}",
+    "retry": "Qaytadan"
   }
 }

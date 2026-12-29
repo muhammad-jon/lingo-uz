@@ -27,6 +27,7 @@ export const itemType = pgEnum('item_type', [
   'dialog',
   'grammar',
   'notebook',
+  'drill',
 ]);
 
 const createdAt = timestamp('created_at', { withTimezone: true }).notNull().defaultNow();
@@ -169,7 +170,24 @@ export const enrollments = pgTable(
 );
 
 /** Qator borligi kun tugatilganini bildiradi. */
-/** «Daftarga yozdim» belgisi */
+/** Mashg'ulotning «bajarildi» belgisi */
+export const itemMarks = pgTable(
+  'item_marks',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    dayId: uuid('day_id')
+      .notNull()
+      .references(() => days.id, { onDelete: 'cascade' }),
+    // day_items.id har yuklashda yangilanadi, shuning uchun tur va sarlavha (getItemKey)
+    item: text('item').notNull(),
+    createdAt,
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.dayId, t.item] })]
+);
+
+/** Eskirgan: belgilar item_marks ga ko'chirilgan. Eski versiyadagi sayt o'chgach, olib tashlanadi. */
 export const notebookMarks = pgTable(
   'notebook_marks',
   {

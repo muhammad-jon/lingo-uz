@@ -46,7 +46,13 @@ test("dialogdagi savolning javobi variantlardan tashqarida bo'lmaydi", () => {
 });
 
 test("maqsadga bog'liq qism ikkala maqsad uchun ham yoziladi", () => {
-  const mission = (goal: string) => ({ type: 'exercise', title: 'M', body: 'B', minutes: 5, goal });
+  const mission = (goal: string) => ({
+    type: 'exercise',
+    title: goal,
+    body: 'B',
+    minutes: 5,
+    goal,
+  });
   const day = (items: object[]) => {
     const input = withItem(items[0]);
     input.modules[0].days[0].items = items;
@@ -54,4 +60,6 @@ test("maqsadga bog'liq qism ikkala maqsad uchun ham yoziladi", () => {
   };
   assert.ok(day([mission('life'), mission('work')]));
   assert.equal(day([mission('life')]), false);
+  // «Bajarildi» belgisi tur va sarlavhaga bog'langan
+  assert.equal(day([mission('life'), mission('work'), mission('life'), mission('work')]), false);
 });

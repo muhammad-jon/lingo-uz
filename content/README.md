@@ -22,6 +22,14 @@ Yangi so'zlar ro'yxatida `data: { vocab: true, words: [...] }` yozing: kun tugat
 
 Testda `options`/`answer` o'rniga `accept: ['де́вять', '9']` yozilsa, o'quvchi javobni o'zi yozadi. Birinchisi namuna sifatida ko'rsatiladi. Katta harf, urg'u, ё/е va tinish belgisi farq qilmaydi. Tayyor yordamchilar: `content/russian/helpers.ts`.
 
+## Harf mashqi
+
+`type: 'drill', data: drill('ша ща', [['ща', 'Ш Щ']])` (`content/russian/drill.ts`): bo'g'inlarni o'qib tekshirish, keyin eshitib harfni topish. To'g'ri javob aytilgan bo'g'indan topiladi, shuning uchun variantlardan faqat bittasi unda bo'lsin.
+
+## Bajarildi belgisi
+
+Har mashg'ulotning belgisi uning turi va sarlavhasiga bog'langan: sarlavha o'zgarsa, belgi yo'qoladi. Bir kunda ikkita bir xil tur va sarlavha bo'lmasin. `minutes` yozilmagan mashg'ulot ixtiyoriy hisoblanadi va yig'ilgan holda chiqadi.
+
 ## Daftar
 
 `type: 'notebook'`: o'quvchi daftarga bosma harflar bilan yozadi. `letters` (yangi harflar), `copy` (5 ta so'z), `dictation` (3 ta gap, ovozi majburiy) va `own` (topshiriq va namuna). Faqat shu kungacha o'tilgan harf va so'zlarni ishlating. Kun oxirida, yakuniy testdan keyin turadi.

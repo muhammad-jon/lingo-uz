@@ -1,6 +1,7 @@
 import type { CourseContent } from '../../src/server/content/format';
 
 import { say } from './voice';
+import { drill } from './drill';
 
 // ----------------------------------------------------------------------
 
@@ -18,20 +19,16 @@ export const week1: CourseContent['modules'][number] = {
         {
           type: 'exercise',
           title: 'Kurs qanday ishlaydi va mening rejam',
-          minutes: 3,
-          body: `Xush kelibsiz! Bu kurs — Toshkentdagi «Chinor» xostelida ishlayotgan Jasur haqidagi hikoya. Jasur ham sizdek rus tilini noldan boshlaydi. 16 hafta ichida u — va siz — mehmon kutib olishni, do'konda, yo'lda, shifokor qabulida va ishda gaplashishni o'rganasiz.
+          minutes: 2,
+          body: `Bu kurs — Toshkentdagi «Chinor» xostelida ishlayotgan Jasur haqidagi hikoya. U ham sizdek rus tilini noldan boshlaydi.
 
-Har kun 45 daqiqa atrofida. Vaqt bo'lmasa — faqat ★ belgili qismlarni qiling, bu ham hisobga o'tadi. Bir kun o'tkazib yuborsangiz, hech narsa yo'qolmaydi: reja shunchaki bir kunga suriladi.
+- **Har kun 45 daqiqa atrofida.** Vaqt bo'lmasa, faqat ★ belgili qismlarni qiling: bu ham hisobga o'tadi.
+- **Kun qolib ketsa,** hech narsa yo'qolmaydi, reja bir kunga suriladi.
+- **16 haftada** erkin gapirib ketmaysiz, lekin do'konda, yo'lda, shifokorda va ishda o'zingizni eplay olasiz.
 
-Halol gap: 16 haftada erkin gapirib ketmaysiz. Lekin oddiy vaziyatlarda o'zingizni eplay olasiz — bu haqiqiy va'da.
+**Hozir bitta ish qiling:** shu gapni to'ldirib, daftaringizga yozing.
 
-**Hozir bitta ish qiling.** Quyidagi gapni to'ldirib, daftaringizga yoki telefoningizga yozib qo'ying:
-
-«Men har kuni soat ____ da, ____ (qayerda) rus tili bilan shug'ullanaman. Agar o'sha payt band bo'lsam, ____ da qilaman.»
-
-Aniq vaqt va joy yozgan odam rejasini bajarishi osonroq bo'ladi.
-
-Ovozlar kompyuterda yaratilgan ([Piper](https://github.com/OHF-Voice/piper1-gpl)); ayol ovozi SOVA TTS «natasha» yozuvlari asosida ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), tezligi va balandligi o'zgartirilgan.`,
+«Men har kuni soat ____ da, ____ (qayerda) rus tili bilan shug'ullanaman.»`,
         },
         {
           type: 'quiz',
@@ -117,7 +114,7 @@ Ovozlar kompyuterda yaratilgan ([Piper](https://github.com/OHF-Voice/piper1-gpl)
         {
           type: 'words',
           title: "Besh do'st harf: А К М О Т",
-          minutes: 4,
+          minutes: 3,
           core: true,
           body: `Bu beshta harf lotin harflariga o'xshaydi va deyarli o'shanday o'qiladi.
 
@@ -167,7 +164,7 @@ Endi o'zingiz o'qing: **КОТ · ТОК · КТО · ТАМ · МАМА · АТ
         {
           type: 'words',
           title: "Uch ayyor harf va bitta yarim do'st: Н Р С Е",
-          minutes: 5,
+          minutes: 4,
           core: true,
           body: `Bu harflar lotin harflariga o'xshaydi, lekin **boshqacha** o'qiladi. Shu yerda adashmasangiz — yarim yo'l bosildi.
 
@@ -208,19 +205,26 @@ Tuzoq: «РЕСТОРАН» ni lotincha o'qimang. Har harfni barmoq bilan ko'rsa
           },
         },
         {
-          type: 'video',
-          title: 'Alifbo: 33 ta harfning nomi',
-          minutes: 2,
-          url: 'https://www.youtube.com/watch?v=pbznlAfmkKc',
-          sourceName: 'Russian Level 1',
-          body: `Boshidan oxirigacha bir marta ko'ring. Bugungi 9 ta harf aytilganda ekranda toping.
-
-Videoda harflarning **nomi** aytiladi: Н — "en", Р — "er", С — "es". So'z o'qiganda esa harfning **tovushi** kerak: "n", "r", "s". Qolgan harflarni hozircha yodlash shart emas.`,
+          type: 'drill',
+          title: "Harf mashqi: bo'g'in o'qiymiz",
+          minutes: 3,
+          core: true,
+          body: "Harfdan so'zga birdan o'tmaymiz: avval ikki harfni qo'shib o'qiymiz. **М + А = МА.**",
+          data: drill('ма мо та то ка ко на но не ра ро са со се те', [
+            ['ра', 'К Р Т'],
+            ['на', 'М Н Т'],
+            ['са', 'К С Т'],
+            ['ро', 'Н Р С'],
+            ['не', 'М Н Р'],
+            ['со', 'К М С'],
+            ['ка', 'К Р С'],
+            ['те', 'Н С Т'],
+          ]),
         },
         {
           type: 'dialog',
           title: '1-epizod: «Кто там?»',
-          minutes: 6,
+          minutes: 4,
           core: true,
           body: `Jasur Qo'qondan Toshkentga keldi. Vokzaldan chiqdi — hamma yozuv ruscha: **МЕТРО**… **КАССА**… Ko'chaning narigi betida **РЕСТОРАН** va **ТЕАТР**. Do'kon oynasida: **СОК**, **ТОРТ**. "O'qiy olyapman-ku!" — deb o'ylaydi Jasur.
 
@@ -265,7 +269,7 @@ Kechqurun. «Chinor» xostelidagi kichkina xona. Jasur charchagan. Birdan… esh
         {
           type: 'words',
           title: "Yangi so'zlar",
-          minutes: 6,
+          minutes: 5,
           core: true,
           body: `"Mitro", "ristaran" — nega "metro", "restoran" emas? Rus tilida urg'u tushmagan unli kuchsiz aytiladi. Buni hozircha qoida sifatida yodlamang — ovozga quloq soling va takrorlang.`,
           data: {
@@ -316,8 +320,8 @@ Kechqurun. «Chinor» xostelidagi kichkina xona. Jasur charchagan. Birdan… esh
         },
         {
           type: 'words',
-          title: "O'qish mashqi: 16 ta so'z",
-          minutes: 4,
+          title: "O'qish mashqi: 10 ta so'z",
+          minutes: 3,
           body: `Bu so'zlarni yodlash shart emas. Maqsad — harflarni tez tanish. Avval o'zingiz o'qing, keyin ovozni bosib tekshiring.`,
           data: {
             hide: 'uz',
@@ -328,14 +332,8 @@ Kechqurun. «Chinor» xostelidagi kichkina xona. Jasur charchagan. Birdan… esh
               { ru: 'мост', uz: "ko'prik", audio: say('мост') },
               { ru: 'ко́смос', uz: 'kosmos', audio: say('ко́смос') },
               { ru: 'секре́т', uz: 'sir', audio: say('секре́т') },
-              { ru: 'анана́с', uz: 'ananas', audio: say('анана́с') },
               { ru: 'раке́та', uz: 'raketa', audio: say('раке́та') },
               { ru: 'тра́ктор', uz: 'traktor', audio: say('тра́ктор') },
-              { ru: 'мото́р', uz: 'motor', audio: say('мото́р') },
-              { ru: 'но́та', uz: 'nota', audio: say('но́та') },
-              { ru: 'а́том', uz: 'atom', audio: say('а́том') },
-              { ru: 'те́рмос', uz: 'termos', audio: say('те́рмос') },
-              { ru: 'самса́', uz: 'somsa', audio: say('самса́') },
               { ru: 'тома́т', uz: 'tomat', audio: say('тома́т') },
               { ru: 'ка́рта', uz: 'xarita', audio: say('ка́рта') },
             ],
@@ -365,15 +363,15 @@ Ko'chadagi yozuvlar, kitob va xabarlarda urg'u belgisi **qo'yilmaydi**. U faqat 
         {
           type: 'quiz',
           title: 'Yakuniy test',
-          minutes: 5,
-          core: true,
+          minutes: 4,
           data: {
             questions: [
               {
-                question: '«Р» harfi qaysi tovushni beradi?',
-                options: ['r', 'p', 'n'],
-                answer: 0,
-                explanation: 'Р — "r". Lotincha P ga o\'xshaydi, lekin u emas. РОТ — "rot".',
+                question: "Qaysi so'zni eshitdingiz?",
+                audio: say('нет'),
+                options: ['нос', 'сон', 'нет'],
+                answer: 2,
+                explanation: 'нет — yo\'q. «Е» dan oldingi «н» yumshoq: "nyet".',
               },
               {
                 question: "«СОК» qanday o'qiladi?",
@@ -382,10 +380,12 @@ Ko'chadagi yozuvlar, kitob va xabarlarda urg'u belgisi **qo'yilmaydi**. U faqat 
                 explanation: 'С — "s".',
               },
               {
-                question: '«Н» harfi — bu…',
-                options: ['"h"', '"i"', '"n"'],
-                answer: 2,
-                explanation: 'Н — "n". НОС — "nos", НЕТ — "nyet".',
+                question: "Qaysi so'zni eshitdingiz?",
+                audio: say('кот'),
+                options: ['ток', 'кот', 'кто'],
+                answer: 1,
+                explanation:
+                  'кот — mushuk. Ток — elektr toki, кто — kim: harflar bir xil, tartibi boshqa.',
               },
               {
                 question: "Qaysi yozuv tomosha ko'rsatiladigan joyni bildiradi?",
@@ -445,7 +445,9 @@ Ko'chadagi yozuvlar, kitob va xabarlarda urg'u belgisi **qo'yilmaydi**. U faqat 
           minutes: 1,
           body: `Bugun men: 9 ta harfni taniyman; МЕТРО, КАССА, РЕСТОРАН, ТЕАТР yozuvlarini o'qiyman; «Кто там?» deya olaman.
 
-**Ertaga:** xostelga birinchi mehmon keladi. Jasur unga nima deydi? Va mushuk kimniki?`,
+**Ertaga:** xostelga birinchi mehmon keladi. Jasur unga nima deydi? Va mushuk kimniki?
+
+Ovozlar kompyuterda yaratilgan ([Piper](https://github.com/OHF-Voice/piper1-gpl)); ayol ovozi SOVA TTS «natasha» yozuvlari asosida ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), tezligi va balandligi o'zgartirilgan.`,
         },
       ],
     },
@@ -458,7 +460,7 @@ Ko'chadagi yozuvlar, kitob va xabarlarda urg'u belgisi **qo'yilmaydi**. U faqat 
         {
           type: 'quiz',
           title: '«Eslash» (kechagi kun)',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               {
@@ -574,9 +576,26 @@ O'qing: **ДА · ПАРК · СУП · ПЛОВ · ВОДА · ПОКА · ТА
           },
         },
         {
+          type: 'drill',
+          title: 'Harf mashqi',
+          minutes: 3,
+          core: true,
+          body: "**Й** alohida bo'g'in bo'lmaydi, unlining oxiriga qo'shiladi: «мой» (mening) bir bo'g'in, «мои́» (meniki, ko'plik) ikki bo'g'in.",
+          data: drill('ва ву ви ха хо пи па ла ли да ду ой ай мой', [
+            ['ва', 'В П Х'],
+            ['ха', 'К Х Р'],
+            ['па', 'В П Р'],
+            ['ду', 'Д Л П'],
+            ['ли', 'Д Л П'],
+            ['мой', 'И Й'],
+            ['мои́', 'И Й'],
+            ['ви', 'В Н Х'],
+          ]),
+        },
+        {
           type: 'dialog',
           title: '2-epizod: «Привет!»',
-          minutes: 7,
+          minutes: 5,
           core: true,
           body: `Ertalab. Xostel eshigi oldiga **ТАКСИ** to'xtaydi. Undan ryukzakli yigit tushadi. Ko'chaning narigi betida ikkita yozuv: **АПТЕКА** va **ПАРК**. Eshik tepasida: **ХОСТЕЛ**.
 
@@ -657,7 +676,7 @@ Jasur bitta so'z bilan gapiryapti: «Па́спорт?», «Вода́?» — ho
         {
           type: 'words',
           title: "Yangi so'zlar",
-          minutes: 6,
+          minutes: 5,
           core: true,
           data: {
             vocab: true,
@@ -726,7 +745,7 @@ Jasur bitta so'z bilan gapiryapti: «Па́спорт?», «Вода́?» — ho
         {
           type: 'words',
           title: "O'qish mashqi: shaharlar va tanish so'zlar",
-          minutes: 4,
+          minutes: 3,
           body: `Yodlash shart emas — o'qing va tanib oling.`,
           data: {
             hide: 'uz',
@@ -738,22 +757,16 @@ Jasur bitta so'z bilan gapiryapti: «Па́спорт?», «Вода́?» — ho
               { ru: 'лимо́н', uz: 'limon', audio: say('лимо́н') },
               { ru: 'студе́нт', uz: 'talaba', audio: say('студе́нт') },
               { ru: 'до́ктор', uz: 'doktor', audio: say('до́ктор') },
-              { ru: 'дире́ктор', uz: 'direktor', audio: say('дире́ктор') },
-              { ru: 'институ́т', uz: 'institut', audio: say('институ́т') },
-              { ru: 'университе́т', uz: 'universitet', audio: say('университе́т') },
               { ru: 'Москва́', uz: 'Moskva', audio: say('Москва́') },
               { ru: 'Самарка́нд', uz: 'Samarqand', audio: say('Самарка́нд') },
-              { ru: 'Кока́нд', uz: "Qo'qon", audio: say('Кока́нд') },
               { ru: 'Хива́', uz: 'Xiva', audio: say('Хива́') },
-              { ru: 'Нуку́с', uz: 'Nukus', audio: say('Нуку́с') },
-              { ru: 'Навои́', uz: 'Navoiy', audio: say('Навои́') },
             ],
           },
         },
         {
           type: 'words',
           title: "Avval o'zingiz ayting",
-          minutes: 5,
+          minutes: 4,
           body: `Yangi mashq turi. O'zbekchasini o'qing (yoki tinglang) → **ovoz chiqarib** ruschasini ayting → keyin javobni oching va tinglang. Xato qilsangiz — yaxshi: eslashga urinishning o'zi xotirani mustahkamlaydi.`,
           data: {
             hide: 'ru',
@@ -772,7 +785,7 @@ Jasur bitta so'z bilan gapiryapti: «Па́спорт?», «Вода́?» — ho
         {
           type: 'words',
           title: 'Talaffuz burchagi: "vada", "paka"',
-          minutes: 3,
+          minutes: 2,
           body: `Avval tinglang, qaysi «о» urg'uli ekanini toping, keyin tekshiring.
 
 Yozilishi «о», aytilishi "a"ga yaqin. Nega? Chunki bu «о» larga urg'u tushmagan. Urg'uli «о» esa aniq "o": **хо́стел**, **кот**, **сок**. To'liq qoida keyingi haftada.`,
@@ -788,30 +801,39 @@ Yozilishi «о», aytilishi "a"ga yaqin. Nega? Chunki bu «о» larga urg'u tush
           },
         },
         {
+          type: 'exercise',
+          title: "Rus klaviaturasini qo'shing",
+          minutes: 3,
+          body: `Bugundan boshlab ba'zi javoblarni o'zingiz yozasiz, buning uchun ruscha klaviatura kerak.
+
+1. **Telefonda:** Sozlamalar → Klaviatura → Tillar → **Русский**. Tillar orasida 🌐 tugmasi bilan o'tiladi.
+2. **Kompyuterda:** Sozlamalar → Til va klaviatura → **Русский** ni qo'shing.
+3. Sinab ko'ring, o'zingizga yozing: **привет, вода, как дела**.
+
+Katta-kichik harf va urg'u belgisi javobga ta'sir qilmaydi. Harfni topolmasangiz, shoshilmang: 2–3 kunda qo'l o'rganadi.`,
+        },
+        {
           type: 'quiz',
           title: 'Yakuniy test',
-          minutes: 5,
-          core: true,
+          minutes: 4,
           data: {
             questions: [
               {
-                question: '«В» harfi qaysi tovush?',
-                options: ['b', 'v', 'f'],
+                question: 'Ruscha yozing: "suv"',
+                accept: ['вода'],
+                explanation: 'вода́. Eshitilishi "vada", lekin «о» yoziladi.',
+              },
+              {
+                question: "Qaysi so'zni eshitdingiz?",
+                audio: say('такси́'),
+                options: ['парк', 'такси́', 'апте́ка'],
                 answer: 1,
-                explanation:
-                  'В — "v": вода́. "B" tovushi uchun boshqa harf bor — uni ertaga ko\'rasiz.',
+                explanation: "такси́: urg'u oxirgi bo'g'inda.",
               },
               {
-                question: '«У» harfi qaysi tovush?',
-                options: ['u', 'y', 'i'],
-                answer: 0,
-                explanation: 'У — "u": суп, тури́ст.',
-              },
-              {
-                question: '«И» harfi qaysi tovush?',
-                options: ['n', 'u', 'i'],
-                answer: 2,
-                explanation: 'И — "i": такси́, приве́т.',
+                question: 'Do\'stingizga ruscha "Salom!" deb yozing.',
+                accept: ['Привет!'],
+                explanation: "Приве́т! — do'stona salom.",
               },
               {
                 question: "Do'stingiz bilan xayrlashyapsiz. Nima deysiz?",
@@ -870,7 +892,7 @@ Yozilishi «о», aytilishi "a"ga yaqin. Nega? Chunki bu «о» larga urg'u tush
           type: 'exercise',
           title: 'Bugun men…',
           minutes: 1,
-          body: `Bugun men: 17 ta harfni taniyman; «Приве́т!», «Пока́!», «Как дела́?» deya olaman; ПАСПОРТ, ТАКСИ, АПТЕКА, ХОСТЕЛ yozuvlarini o'qiyman.
+          body: `Bugun men: 17 ta harfni taniyman; «Приве́т!», «Пока́!», «Как дела́?» deya olaman; ПАСПОРТ, ТАКСИ, АПТЕКА, ХОСТЕЛ yozuvlarini o'qiyman; ruscha klaviaturada yozaman.
 
 **Ertaga:** mushukning egasi topiladi. U Jasurdan ismini so'raydi — Jasur nima deydi?`,
         },
@@ -885,7 +907,7 @@ Yozilishi «о», aytilishi "a"ga yaqin. Nega? Chunki bu «о» larga urg'u tush
         {
           type: 'quiz',
           title: '«Eslash» (1–2-kunlar)',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               {
@@ -920,10 +942,9 @@ Yozilishi «о», aytilishi "a"ga yaqin. Nega? Chunki bu «о» larga urg'u tush
                 explanation: 'вода́ — suv.',
               },
               {
-                question: "«Как дела́?» degan savolga qaysi javob to'g'ri keladi?",
-                options: ['Су́пер!', 'Па́спорт.', 'Кто там?'],
-                answer: 0,
-                explanation: "«Су́пер!» — zo'r. Bugun yana bir javobni o'rganasiz.",
+                question: 'Ruscha yozing: "ha"',
+                accept: ['да'],
+                explanation: "да — ha, нет — yo'q.",
               },
             ],
           },
@@ -1000,6 +1021,25 @@ Ixtiyoriy: база́р · вокза́л · Ташке́нт · Узбекис�
           },
         },
         {
+          type: 'drill',
+          title: 'Harf mashqi',
+          minutes: 3,
+          core: true,
+          body: 'Adashtiradigan juftliklar: **Б–В, Ш–Ж, Э–З, Ы–И**. «Ы» da til orqaga tortiladi, lablar jilmaygan holatda qoladi.',
+          data: drill('ба бо за зо га го я ша шо жа жо мы ми ты бы', [
+            ['ба', 'Б В'],
+            ['ва', 'Б В'],
+            ['ша', 'Ж Ш'],
+            ['жа', 'Ж Ш'],
+            ['за', 'Э З'],
+            ['э́то', 'Э З'],
+            ['мы', 'И Ы'],
+            ['ми', 'И Ы'],
+            ['га', 'Г Т Б'],
+            ['я', 'Я Р А'],
+          ]),
+        },
+        {
           type: 'video',
           title: 'Birinchi suhbat: 1 daqiqada tanishuv',
           minutes: 2,
@@ -1012,7 +1052,7 @@ O'qituvchi faqat ruscha, juda sekin gapiradi va rasm chizadi. Siz allaqachon bil
         {
           type: 'dialog',
           title: '3-epizod: «Меня зовут Жасур»',
-          minutes: 6,
+          minutes: 5,
           core: true,
           body: `Mushuk kechasi Jasurning xonasida qoldi. Ertalab xostel eshigini bir ayol taqillatadi. Qo'lida **МАГАЗИН** yozuvli sumka. U xavotirda.
 
@@ -1219,7 +1259,7 @@ Tuzib bo'lgach, xulosani o'qing:
         {
           type: 'words',
           title: 'Birinchi ovoz yozuvingiz',
-          minutes: 4,
+          minutes: 2,
           body: `Telefoningiz diktofonini (yoki Telegramdagi "Saqlangan xabarlar"ga ovozli xabarni) oching va namunadagi gapni **o'z ismingiz bilan** ayting. Keyin namunani tinglab, solishtiring:
 
 - «Здра́вствуйте» da birinchi «в» ni aytmadim.
@@ -1239,55 +1279,9 @@ Bu yozuvni saqlab qo'ying — 16-haftada qayta tinglaysiz.`,
           },
         },
         {
-          type: 'exercise',
-          title: 'Ismingizni ruscha yozing',
-          minutes: 2,
-          body: `Ismingizni bosma kirill harflari bilan yozing. Yordam uchun:
-
-| Lotin | Kirill | Lotin | Kirill | Lotin | Kirill |
-|---|---|---|---|---|---|
-| a | а | k, q | к | sh | ш |
-| b | б | l | л | ch | ч (ertaga) |
-| d | д | m | м | x, h | х |
-| e | е (so'z boshida э) | n | н | y | й |
-| g, gʻ | г | o | о (ba'zan а) | ya | я |
-| i | и | oʻ | у | yu | ю (ertaga) |
-| j | ж (ba'zan дж) | p | п | z | з |
-| u | у | r | р | f | ф (ertaga) |
-| v | в | s | с | t | т |
-
-Misollar: Jasur — Жасу́р · Zarina — Зари́на · Shahlo — Шахло́ · Bobur — Бобу́р.
-
-**Muhim:** pasportingiz yoki boshqa hujjatingizda ismingiz ruscha yozilgan bo'lsa — o'sha yozuv to'g'ri hisoblanadi. Bu jadval taxminiy.`,
-        },
-        {
-          type: 'words',
-          title: 'Talaffuz burchagi',
-          minutes: 2,
-          body: `Har birini tinglang va uch martadan takrorlang. «Ы» da til orqaga tortiladi, lablar jilmaygan holatda qoladi. Oxirgi ikki qatordagi so'zlarning ma'nosi hozir muhim emas — faqat tovush.`,
-          data: {
-            words: [
-              {
-                ru: 'хорошо́',
-                uz: '"xa-ra-SHO": ikkala urg\'usiz «о» ham "a"ga yaqin',
-                audio: say('хорошо́'),
-              },
-              { ru: 'спаси́бо', uz: '"spa-SI-ba"', audio: say('спаси́бо') },
-              { ru: 'здра́вствуйте', uz: '"ZDRAST-vuy-ti"', audio: say('здра́вствуйте') },
-              {
-                ru: 'был – бил',
-                uz: 'Ы – И: avval qattiq, keyin yumshoq',
-                audio: say('был. бил.'),
-              },
-              { ru: 'мыл – мил', uz: 'Ы – И', audio: say('мыл. мил.') },
-            ],
-          },
-        },
-        {
           type: 'quiz',
           title: 'Yakuniy test',
-          minutes: 5,
-          core: true,
+          minutes: 4,
           data: {
             questions: [
               {
@@ -1303,10 +1297,9 @@ Misollar: Jasur — Жасу́р · Zarina — Зари́на · Shahlo — Ша
                 explanation: '«Меня́ зову́т…» — ismni aytishning odatiy usuli.',
               },
               {
-                question: '«Ж» harfi qaysi tovush?',
-                options: ['"z"', '"jo\'ja" so\'zidagi "j"', '"jurnal" so\'zidagi "j"'],
-                answer: 2,
-                explanation: 'Ж — sirg\'aluvchi "j": Жасу́р, гара́ж, бага́ж.',
+                question: 'Ruscha yozing: "rahmat"',
+                accept: ['спасибо'],
+                explanation: 'спаси́бо. Oxirida "ba" eshitiladi, lekin «о» yoziladi.',
               },
               {
                 question: '"Bu — pasport." ruscha qanday?',
@@ -1329,10 +1322,11 @@ Misollar: Jasur — Жасу́р · Zarina — Зари́на · Shahlo — Ша
                 explanation: '«Как вас зову́т?» — "Ismingiz nima?".',
               },
               {
-                question: "Qaysi so'zda «Ы» tovushi bor?",
-                options: ['вы', 'ви́за', 'такси́'],
-                answer: 0,
-                explanation: 'ВЫ — qattiq "i". ви́за va такси́ da — oddiy «И».',
+                question: "Tinglang. Sizdan nima so'rashdi?",
+                audio: say('Как вас зову́т?'),
+                options: ['Ishlaringiz qalay?', 'Ismingiz nima?', 'Bu nima?'],
+                answer: 1,
+                explanation: "«Как вас зову́т?» — ismingizni so'rashdi. Javob: «Меня́ зову́т…».",
               },
             ],
           },
@@ -1340,7 +1334,24 @@ Misollar: Jasur — Жасу́р · Zarina — Зари́на · Shahlo — Ша
         {
           type: 'notebook',
           title: 'Bugungi yozuv',
-          minutes: 5,
+          minutes: 6,
+          body: `4-topshiriqda ismingizni kirillda yozasiz. Yordam uchun:
+
+| Lotin | Kirill | Lotin | Kirill | Lotin | Kirill |
+|---|---|---|---|---|---|
+| a | а | k, q | к | sh | ш |
+| b | б | l | л | ch | ч (ertaga) |
+| d | д | m | м | x, h | х |
+| e | е (so'z boshida э) | n | н | y | й |
+| g, gʻ | г | o | о (ba'zan а) | ya | я |
+| i | и | oʻ | у | yu | ю (ertaga) |
+| j | ж (ba'zan дж) | p | п | z | з |
+| u | у | r | р | f | ф (ertaga) |
+| v | в | s | с | t | т |
+
+Misollar: Jasur — Жасу́р · Zarina — Зари́на · Shahlo — Шахло́ · Bobur — Бобу́р.
+
+**Muhim:** pasportingiz yoki boshqa hujjatingizda ismingiz ruscha yozilgan bo'lsa — o'sha yozuv to'g'ri hisoblanadi. Bu jadval taxminiy.`,
           data: {
             letters: 'Бб Гг Зз Ээ Ыы Яя Шш Жж',
             copy: [
@@ -1380,7 +1391,7 @@ Misollar: Jasur — Жасу́р · Zarina — Зари́на · Shahlo — Ша
         {
           type: 'quiz',
           title: '«Eslash» (1–3-kunlar)',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               {
@@ -1390,10 +1401,9 @@ Misollar: Jasur — Жасу́р · Zarina — Зари́на · Shahlo — Ша
                 explanation: 'спаси́бо — rahmat.',
               },
               {
-                question: '«вы» — bu…',
-                options: ['men', 'sen', 'siz'],
-                answer: 2,
-                explanation: 'я — men, ты — sen, вы — siz.',
+                question: 'Ruscha yozing: "siz"',
+                accept: ['вы'],
+                explanation: 'вы — siz, ты — sen, я — men.',
               },
               {
                 question: '«магази́н» — bu…',
@@ -1479,9 +1489,28 @@ O'qing: **ЧАЙ · ЧТО · КЛЮЧ · КОФЕ · ЦЕНТР · ЕЩЁ · Т
           },
         },
         {
+          type: 'drill',
+          title: 'Harf mashqi',
+          minutes: 3,
+          core: true,
+          body: 'Adashtiradigan juftliklar: **Ш–Щ** (qattiq – yumshoq), **Ц–С**, **Ц–Ч**, **Ф–П**.',
+          data: drill('ча чи ца цо ща щи ю лю ё лё фа фо', [
+            ['ша', 'Ш Щ'],
+            ['ща', 'Ш Щ'],
+            ['ца', 'С Ц Ч'],
+            ['ча', 'Ц Ч Щ'],
+            ['са', 'С Ц'],
+            ['щи', 'Ш Щ Ч'],
+            ['фа', 'П Ф'],
+            ['па', 'П Ф'],
+            ['лю', 'Ё Ю'],
+            ['лё', 'Ё Ю'],
+          ]),
+        },
+        {
           type: 'dialog',
           title: '4-epizod: «Что это?»',
-          minutes: 7,
+          minutes: 6,
           core: true,
           body: `Tushlik payti. Xostel oshxonasiga Jasurning amakivachchasi Nilufar kirib keladi — qo'lida issiq somsa. Birozdan keyin Dima ham paydo bo'ladi: u doim nimanidir yo'qotib yuradi.
 
@@ -1638,7 +1667,7 @@ O'qing: **ЧАЙ · ЧТО · КЛЮЧ · КОФЕ · ЦЕНТР · ЕЩЁ · Т
           minutes: 5,
           core: true,
           body: `- «что» yozilishi "chto", aytilishi **"shto"**.
-- «пожа́луйста» da «уй» deyarli eshitilmaydi: **"pa-JA-lus-ta"**.`,
+- «пожа́луйста» da «й» eshitilmaydi: **"pa-JA-lus-ta"**.`,
           data: {
             vocab: true,
             words: [
@@ -1699,7 +1728,7 @@ O'qing: **ЧАЙ · ЧТО · КЛЮЧ · КОФЕ · ЦЕНТР · ЕЩЁ · Т
         {
           type: 'grammar',
           title: '«Кто?», «Что?» va «пожа́луйста»',
-          minutes: 7,
+          minutes: 6,
           body: `**1. «Кто э́то?» yoki «Что э́то?»**
 
 Siz bilasiz: **кто** — kim, **что** — nima, **э́то** — bu. O'ylab ko'ring: "Bu nima?" ruscha qanday bo'ladi? "Bu kim?"-chi?
@@ -1730,7 +1759,7 @@ Demak, kechagi savolga javob: «Спаси́бо!» ga **«Пожа́луйст�
         {
           type: 'words',
           title: 'Gap tuzing',
-          minutes: 3,
+          minutes: 2,
           body: `So'zlar aralashib ketgan. Ularni to'g'ri tartibda ayting yoki daftarga yozing, keyin javobni oching.`,
           data: {
             hide: 'ru',
@@ -1751,37 +1780,13 @@ Demak, kechagi savolga javob: «Спаси́бо!» ga **«Пожа́луйст�
         {
           type: 'words',
           title: "Avval o'zingiz ayting",
-          minutes: 2,
+          minutes: 1,
           data: {
             hide: 'ru',
             words: [
-              { ru: 'Что э́то?', uz: 'Bu nima?', audio: say('Что э́то?') },
-              { ru: 'Э́то ключ.', uz: 'Bu — kalit.', audio: say('Э́то ключ.') },
               { ru: 'Чай, пожа́луйста.', uz: 'Choy, iltimos.', audio: say('Чай, пожа́луйста.') },
-              { ru: 'Ещё ко́фе?', uz: 'Yana kofe?', audio: say('Ещё ко́фе?') },
-              { ru: 'Нет, спаси́бо.', uz: "Yo'q, rahmat.", audio: say('Нет, спаси́бо.') },
               { ru: 'Пожа́луйста!', uz: 'Arzimaydi! (rahmatga javob)', audio: say('Пожа́луйста!') },
               { ru: 'До свида́ния!', uz: 'Xayr! (rasmiy)', audio: say('До свида́ния!') },
-              { ru: 'Кто э́то?', uz: 'Bu kim?', audio: say('Кто э́то?') },
-            ],
-          },
-        },
-        {
-          type: 'words',
-          title: 'Talaffuz burchagi',
-          minutes: 2,
-          body: `Tinglang va takrorlang: Ц, Щ, Ф.`,
-          data: {
-            words: [
-              { ru: 'центр', uz: '"tsentr", "sentr" emas', audio: say('центр') },
-              { ru: 'цирк', uz: 'sirk, "ts" bilan', audio: say('цирк') },
-              {
-                ru: 'ещё – хорошо́',
-                uz: 'Щ – Ш: avval yumshoq, keyin qattiq',
-                audio: say('ещё. хорошо́.'),
-              },
-              { ru: 'ко́фе', uz: '"f": pastki lab yuqori tishlarga tegadi', audio: say('ко́фе') },
-              { ru: 'телефо́н', uz: '"telefon", "telepon" emas', audio: say('телефо́н') },
             ],
           },
         },
@@ -1797,34 +1802,24 @@ Demak, kechagi savolga javob: «Спаси́бо!» ga **«Пожа́луйст�
               { ru: 'цена́', uz: 'narx', audio: say('цена́') },
               { ru: 'конце́рт', uz: 'konsert', audio: say('конце́рт') },
               { ru: 'поли́ция', uz: 'politsiya', audio: say('поли́ция') },
-              { ru: 'ста́нция', uz: 'bekat, stansiya', audio: say('ста́нция') },
               { ru: 'у́лица', uz: "ko'cha", audio: say('у́лица') },
               { ru: 'чек', uz: 'chek', audio: say('чек') },
               { ru: 'врач', uz: 'shifokor', audio: say('врач') },
               { ru: 'по́чта', uz: 'pochta', audio: say('по́чта') },
-              { ru: 'челове́к', uz: 'odam', audio: say('челове́к') },
               { ru: 'чайхана́', uz: 'choyxona', audio: say('чайхана́') },
               { ru: 'меню́', uz: 'menyu', audio: say('меню́') },
               { ru: 'кафе́', uz: 'kafe', audio: say('кафе́') },
-              { ru: 'фо́то', uz: 'foto', audio: say('фо́то') },
-              { ru: 'о́фис', uz: 'ofis', audio: say('о́фис') },
-              { ru: 'футбо́л', uz: 'futbol', audio: say('футбо́л') },
               { ru: 'борщ', uz: 'borsh', audio: say('борщ') },
-              { ru: 'щи', uz: "karam sho'rva", audio: say('щи') },
               { ru: 'актёр', uz: 'aktyor', audio: say('актёр') },
               { ru: 'юри́ст', uz: 'yurist', audio: say('юри́ст') },
               { ru: 'Чиланза́р', uz: 'joy nomi (Toshkent)', audio: say('Чиланза́р') },
-              { ru: 'Юнусаба́д', uz: 'joy nomi (Toshkent)', audio: say('Юнусаба́д') },
-              { ru: 'Чорсу́', uz: 'joy nomi (Toshkent)', audio: say('Чорсу́') },
-              { ru: 'всё', uz: 'hammasi', audio: say('всё') },
             ],
           },
         },
         {
           type: 'quiz',
           title: 'Yakuniy test',
-          minutes: 5,
-          core: true,
+          minutes: 4,
           data: {
             questions: [
               {
@@ -1853,16 +1848,17 @@ Demak, kechagi savolga javob: «Спаси́бо!» ga **«Пожа́луйст�
                 explanation: '«Спаси́бо» ga javob — «Пожа́луйста» (arzimaydi).',
               },
               {
-                question: '"Yana kofe?" ruscha:',
-                options: ['Что ко́фе?', 'Ещё ко́фе?', 'Нет ко́фе?'],
-                answer: 1,
-                explanation: 'ещё — yana.',
+                question: 'Tinglang. Sizga nima taklif qilishdi?',
+                audio: say('Ещё ко́фе?'),
+                options: ['choy', 'suv', 'yana kofe'],
+                answer: 2,
+                explanation:
+                  "«Ещё ко́фе?» — yana kofe. Rozi bo'lsangiz: «Да, пожа́луйста», yo'q bo'lsa: «Нет, спаси́бо».",
               },
               {
-                question: '«Ц» harfi qaysi tovush?',
-                options: ['"s"', '"ch"', '"ts"'],
-                answer: 2,
-                explanation: 'центр — "tsentr", цирк — "tsirk".',
+                question: 'Ruscha yozing: "kalit"',
+                accept: ['ключ'],
+                explanation: 'ключ — kalit.',
               },
               {
                 question: "Yoshi katta qo'shningiz bilan xayrlashyapsiz:",
@@ -1916,7 +1912,7 @@ Demak, kechagi savolga javob: «Спаси́бо!» ga **«Пожа́луйст�
         {
           type: 'quiz',
           title: '«Eslash» (1–4-kunlar)',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               {
@@ -1939,10 +1935,9 @@ Demak, kechagi savolga javob: «Спаси́бо!» ga **«Пожа́луйст�
                 explanation: 'ко́фе — "f" bilan.',
               },
               {
-                question: '«ещё» — bu…',
-                options: ["yo'q", 'yana', 'nima'],
-                answer: 1,
-                explanation: 'ещё — yana.',
+                question: 'Ruscha yozing: "yana"',
+                accept: ['ещё'],
+                explanation: "ещё. «Ё» o'rniga «е» yozsangiz ham to'g'ri hisoblanadi.",
               },
               {
                 question: '"Mening ismim…" ruscha (3-kundan):',
@@ -1962,7 +1957,7 @@ Demak, kechagi savolga javob: «Спаси́бо!» ga **«Пожа́луйст�
         {
           type: 'words',
           title: 'Ikki belgi: Ь va Ъ. Alifbo tugadi!',
-          minutes: 5,
+          minutes: 4,
           core: true,
           body: `Bu ikki belgining **o'z tovushi yo'q**. Ular yonidagi harfga ta'sir qiladi:
 
@@ -1994,7 +1989,28 @@ Tabriklaymiz — siz endi har qanday ruscha so'zni harfma-harf o'qiy olasiz.`,
           minutes: 2,
           url: 'https://www.youtube.com/watch?v=pbznlAfmkKc',
           sourceName: 'Russian Level 1',
-          body: `Bu safar har bir harfni o'qituvchi bilan **birga** ayting. 1-kunda 9 tasini tanigan edingiz — endi hammasini.`,
+          body: `Har bir harfni o'qituvchi bilan **birga** ayting.
+
+Videoda harflarning **nomi** aytiladi: Н — "en", Р — "er", С — "es". So'z o'qiganda esa siz bilgan **tovush** kerak: "n", "r", "s".`,
+        },
+        {
+          type: 'drill',
+          title: 'Harf mashqi: butun alifbo',
+          minutes: 3,
+          core: true,
+          body: 'Diqqat: **ЖИ** va **ШИ** da «и» yoziladi, lekin qattiq «ы» eshitiladi.',
+          data: drill('ба ва да за ца ча ша ща жи ши ты ти', [
+            ['ба', 'Б В Д'],
+            ['ва', 'Б В З'],
+            ['да', 'Д Л Б'],
+            ['ла', 'Д Л П'],
+            ['за', 'З Э С'],
+            ['жи', 'Ж Ш З'],
+            ['ча', 'Ч Ц Щ'],
+            ['ща', 'Ш Щ Ч'],
+            ['ты', 'И Ы'],
+            ['ти', 'И Ы'],
+          ]),
         },
         {
           type: 'dialog',
@@ -2210,7 +2226,7 @@ Tabriklaymiz — siz endi har qanday ruscha so'zni harfma-harf o'qiy olasiz.`,
         {
           type: 'quiz',
           title: "«Quloq mashqi» (ovozli savollar; baho qo'yilmaydi)",
-          minutes: 6,
+          minutes: 4,
           body: `Yumshoq va qattiq undosh rus tilida so'z ma'nosini o'zgartiradi. Bu so'zlarni yodlash shart emas — faqat farqni eshiting.`,
           data: {
             questions: [
@@ -2271,17 +2287,6 @@ Tabriklaymiz — siz endi har qanday ruscha so'zni harfma-harf o'qiy olasiz.`,
 Bu videoda o'qituvchi salomlashuv iboralarini o'zbek tilida tushuntiradi. Biz o'rgangan so'zlarni tanib oling: «Приве́т», «Здра́вствуйте», «До́брое у́тро», «До́брый день», «До́брый ве́чер», «Пока́», «До свида́ния», «Спаси́бо», «Извини́те». Videoda bulardan tashqari yangi iboralar ham bor — ularni hozir yodlash **shart emas**.`,
         },
         {
-          type: 'exercise',
-          title: "Telefoningizga rus klaviaturasini qo'shing",
-          minutes: 3,
-          body: `1. Telefon sozlamalari → Klaviatura → Tillar → **Русский** ni qo'shing.
-2. Klaviaturani ruschaga o'tkazing va yozing: **Привет! Как дела?**
-3. Yana yozing: **Здравствуйте! Меня зовут …** (ismingiz).
-4. Xohlasangiz, buni rus tilini biladigan tanishingizga yuboring.
-
-Eslatma: «ё» harfi ko'p telefonlarda «е» ni bosib turganda chiqadi; «ъ» — «ь» ni bosib turganda.`,
-        },
-        {
           type: 'words',
           title: "Avval o'zingiz ayting",
           minutes: 3,
@@ -2305,15 +2310,15 @@ Eslatma: «ё» harfi ko'p telefonlarda «е» ni bosib turganda chiqadi; «ъ»
         {
           type: 'quiz',
           title: 'Yakuniy test',
-          minutes: 5,
-          core: true,
+          minutes: 4,
           data: {
             questions: [
               {
-                question: 'Soat 9:00. Ish joyingizga mehmon kirdi. Nima deysiz?',
-                options: ['До́брый ве́чер!', 'До́брое у́тро!', 'Пока́!'],
+                question: 'Tinglang. Sizga shunday deyishdi. Qaysi payt?',
+                audio: say('До́брый день!'),
+                options: ['ertalab', 'kunduzi', 'kechqurun'],
                 answer: 1,
-                explanation: 'Ertalab — «До́брое у́тро!».',
+                explanation: '«До́брый день!» — kunduzi aytiladi.',
               },
               {
                 question: "Soat 15:00. Do'konga kirdingiz. Sotuvchiga nima deysiz?",
@@ -2329,10 +2334,9 @@ Eslatma: «ё» harfi ko'p telefonlarda «е» ni bosib turganda chiqadi; «ъ»
                 explanation: '«Извини́те» — kechirasiz.',
               },
               {
-                question: '«гость» — bu…',
-                options: ['mehmon', "do'kon", 'kalit'],
-                answer: 0,
-                explanation: 'гость — mehmon.',
+                question: 'Ruscha yozing: "mehmon"',
+                accept: ['гость'],
+                explanation: 'гость: oxirida yumshatuvchi «ь» bor.',
               },
               {
                 question: '«Ь» belgisi nima qiladi?',
@@ -2393,7 +2397,7 @@ Eslatma: «ё» harfi ko'p telefonlarda «е» ni bosib turganda chiqadi; «ъ»
           type: 'exercise',
           title: 'Bugun men…',
           minutes: 1,
-          body: `Bugun men: **butun alifboni** bilaman; kun vaqtiga qarab salomlashaman; uzr so'rayman; kimga «Приве́т», kimga «Здра́вствуйте» deyishni bilaman; telefonimda ruscha yozdim.
+          body: `Bugun men: **butun alifboni** bilaman; kun vaqtiga qarab salomlashaman; uzr so'rayman; kimga «Приве́т», kimga «Здра́вствуйте» deyishni bilaman.
 
 **Ertaga:** dam olish kuni — multfilm va ko'cha yozuvlari. Indinga esa birinchi nazorat va missiya.`,
         },
@@ -2408,7 +2412,7 @@ Eslatma: «ё» harfi ko'p telefonlarda «е» ni bosib turganda chiqadi; «ъ»
         {
           type: 'quiz',
           title: 'Aralash «Eslash»: butun hafta',
-          minutes: 6,
+          minutes: 4,
           core: true,
           data: {
             questions: [
@@ -2452,16 +2456,16 @@ Eslatma: «ё» harfi ko'p telefonlarda «е» ni bosib turganda chiqadi; «ъ»
                 explanation: '4-kun: «Кто э́то?» — «Э́то кот.»',
               },
               {
-                question: '«И» harfi qaysi tovush?',
-                options: ['"u"', '"n"', '"i"'],
-                answer: 2,
-                explanation: '2-kun: такси́, приве́т.',
+                question: 'Ruscha yozing: "yo\'q"',
+                accept: ['нет'],
+                explanation: "нет — yo'q (1-kun).",
               },
               {
-                question: '"Yana" ruscha:',
-                options: ['ещё', 'что', 'нет'],
+                question: "Qaysi so'zni eshitdingiz?",
+                audio: say('магази́н'),
+                options: ['магази́н', 'рабо́та', 'телефо́н'],
                 answer: 0,
-                explanation: '4-kun: «Ещё ко́фе?»',
+                explanation: "магази́н — do'kon (3-kun).",
               },
               {
                 question: 'Soat 20:00. Qanday salomlashasiz?',
@@ -2484,6 +2488,7 @@ Eslatma: «ё» harfi ko'p telefonlarda «е» ni bosib turganda chiqadi; «ъ»
         {
           type: 'quiz',
           title: 'Multfilmdan keyin: 3 ta savol',
+          minutes: 1,
           core: true,
           data: {
             questions: [
@@ -2516,23 +2521,30 @@ Eslatma: «ё» harfi ko'p telefonlarda «е» ni bosib turganda chiqadi; «ъ»
         },
         {
           type: 'video',
-          title: "Alifbo: ovozsiz sinab ko'ring",
-          minutes: 2,
-          url: 'https://www.youtube.com/watch?v=pbznlAfmkKc',
-          sourceName: 'Russian Level 1',
-          body: `Videoni ovozsiz qo'ying va har bir harfni **o'zingiz** ayting; keyin ovoz bilan tekshiring.`,
-        },
-        {
-          type: 'video',
           title: "Alifbo qo'shig'i (ixtiyoriy)",
           url: 'https://www.youtube.com/watch?v=PNQt6bu2MtE',
           sourceName: 'Синий трактор',
           body: "Bolalar uchun alifbo qo'shig'i. Kayfiyat uchun.",
         },
         {
+          type: 'drill',
+          title: 'Harf mashqi: adashtiradiganlar',
+          minutes: 2,
+          data: drill('ша ща ца ча ба ва ми мы', [
+            ['ща', 'Ш Щ'],
+            ['ша', 'Ш Щ'],
+            ['ча', 'Ц Ч'],
+            ['ца', 'Ц Ч'],
+            ['ва', 'Б В'],
+            ['ба', 'Б В'],
+            ['мы', 'И Ы'],
+            ['мой', 'И Й'],
+          ]),
+        },
+        {
           type: 'words',
           title: "Ko'cha yozuvlari: 15 ta",
-          minutes: 5,
+          minutes: 4,
           core: true,
           body: `Bularni siz allaqachon o'qiy olasiz. Avval o'zingiz o'qing, keyin tarjimasini oching.
 
@@ -2563,7 +2575,7 @@ Javob: ПОЧТА · ВОКЗАЛ · ЗАКРЫТО`,
         {
           type: 'exercise',
           title: 'Soyadek ergashing',
-          minutes: 5,
+          minutes: 4,
           body: `1. 2-kunni oching va «Привет!» dialogini matnga qarab tinglang.
 2. Ikkinchi marta — ovoz bilan **bir vaqtda**, yarim qadam orqada ayting. Tushunish emas, ohang va tezlik muhim.
 3. Xuddi shunday: 3-kun dialogi va 5-kun dialogining 1-sahnasi.
@@ -2619,7 +2631,7 @@ Javob: ПОЧТА · ВОКЗАЛ · ЗАКРЫТО`,
         {
           type: 'notebook',
           title: 'Bugungi yozuv',
-          minutes: 5,
+          minutes: 4,
           data: {
             copy: [
               { ru: 'вход', uz: 'kirish', audio: say('вход') },
@@ -2651,8 +2663,8 @@ Javob: ПОЧТА · ВОКЗАЛ · ЗАКРЫТО`,
         {
           type: 'exercise',
           title: 'Ertaga nazorat',
-          minutes: 2,
-          body: `Ertaga — 1-nazorat: 15 ta savol, ovoz yozish va kichik missiya. Qo'rqmang: natija sizga qaysi kunni takrorlash kerakligini ko'rsatadi, xolos.
+          minutes: 1,
+          body: `Ertaga — 1-nazorat: 15 ta savol (ba'zilarini eshitasiz, ba'zilariga javobni yozasiz), ovoz yozish va kichik missiya. Qo'rqmang: natija sizga qaysi kunni takrorlash kerakligini ko'rsatadi, xolos.
 
 Tayyorgarlik uchun bitta ish: 1–5-kunlardagi «Yangi so'zlar»ni tarjimasini yashirib, bir marta aylanib chiqing.
 
@@ -2671,7 +2683,7 @@ Tayyorgarlik uchun bitta ish: 1–5-kunlardagi «Yangi so'zlar»ni tarjimasini y
           title: '1-nazorat: 15 savol',
           minutes: 12,
           core: true,
-          body: `Bu sinov emas, ko'zgu. 15 tadan 11 ta va undan ko'p to'g'ri javob — hafta o'zlashtirildi. Har izoh oxirida qaysi kunni takrorlash kerakligi yozilgan.
+          body: `Bu sinov emas, ko'zgu. Ba'zi savollarni eshitasiz, ba'zilariga javobni ruscha yozasiz. 15 tadan 11 ta va undan ko'p to'g'ri javob — hafta o'zlashtirildi. Har izoh oxirida qaysi kunni takrorlash kerakligi yozilgan.
 
 - **13–15 ta to'g'ri:** A'lo! Alifbo va birinchi iboralar sizniki.
 - **11–12 ta to'g'ri:** Yaxshi. Xato qilingan savollardagi kunlarning "Yangi so'zlar" qismini bir marta takrorlang.
@@ -2693,16 +2705,16 @@ Bu rasmiy sertifikat emas.`,
                 explanation: 'апте́ка — dorixona. (2-kun)',
               },
               {
-                question: '«Ш» harfi qaysi tovush?',
-                options: ['"s"', '"ch"', '"sh"'],
-                answer: 2,
-                explanation: 'шко́ла, хорошо́. (3-kun)',
+                question: "Qaysi so'zni eshitdingiz?",
+                audio: say('хорошо́'),
+                options: ['пожа́луйста', 'хорошо́', 'спаси́бо'],
+                answer: 1,
+                explanation: 'хорошо́ — yaxshi. (3-kun)',
               },
               {
-                question: '«Н» harfi qaysi tovush?',
-                options: ['"n"', '"h"', '"i"'],
-                answer: 0,
-                explanation: 'Н — "n": нет, нос. (1-kun)',
+                question: 'Ruscha yozing: "mushuk"',
+                accept: ['кот'],
+                explanation: 'кот — mushuk. (1-kun)',
               },
               {
                 question: "Qaysi so'zni eshitdingiz?",
@@ -2726,16 +2738,14 @@ Bu rasmiy sertifikat emas.`,
                 explanation: 'ключ — kalit. (4-kun)',
               },
               {
-                question: '«вода́» — bu…',
-                options: ['choy', 'suv', 'sharbat'],
-                answer: 1,
-                explanation: 'вода́ — suv; чай — choy; сок — sharbat. (2-kun)',
+                question: 'Ruscha yozing: "suv"',
+                accept: ['вода'],
+                explanation: 'вода́ — suv. (2-kun)',
               },
               {
-                question: '"Ish" ruscha:',
-                options: ['магази́н', 'рабо́та', 'хо́стел'],
-                answer: 1,
-                explanation: 'рабо́та — ish. (3-kun)',
+                question: 'Ruscha yozing: "rahmat"',
+                accept: ['спасибо'],
+                explanation: 'спаси́бо — rahmat. (3-kun)',
               },
               {
                 question: 'Mehmon sizga «Спаси́бо!» dedi. Javobingiz:',
@@ -2744,10 +2754,11 @@ Bu rasmiy sertifikat emas.`,
                 explanation: '«Пожа́луйста» — arzimaydi. (4-kun)',
               },
               {
-                question: "Ertalab boshlig'ingizni ko'rdingiz. Nima deysiz?",
-                options: ['До́брое у́тро!', 'Пока́!', 'До́брый ве́чер!'],
-                answer: 0,
-                explanation: 'Ertalab — «До́брое у́тро!». (5-kun)',
+                question: 'Tinglang. Bu salom qachon aytiladi?',
+                audio: say('До́брый ве́чер!'),
+                options: ['ertalab', 'kunduzi', 'kechqurun'],
+                answer: 2,
+                explanation: '«До́брый ве́чер!» — kechqurun. (5-kun)',
               },
               {
                 question: "Do'stingiz «Как дела́?» deb so'radi. Javobingiz:",
@@ -2756,10 +2767,9 @@ Bu rasmiy sertifikat emas.`,
                 explanation: '«Хорошо́, спаси́бо!» — "Yaxshi, rahmat!". (3-kun)',
               },
               {
-                question: '"Bu — kalit." ruscha:',
-                options: ['Э́то ключ.', 'Я ключ.', 'Ключ что.'],
-                answer: 0,
-                explanation: '«Э́то» + narsa nomi; "-dir" o\'rnida hech narsa yo\'q. (3–4-kun)',
+                question: 'Ruscha yozing: "Bu — kalit."',
+                accept: ['Это ключ.'],
+                explanation: '«Э́то ключ.»: "-dir" o\'rnida hech narsa yo\'q. (3–4-kun)',
               },
               {
                 question: "Suratdagi odam haqida so'rayapsiz:",
@@ -2824,7 +2834,7 @@ Bu rasmiy sertifikat emas.`,
             ],
             own: {
               task: 'Yangi mehmonga xat qoldiring: salom, ism va familiyangiz, «Mana kalit», xayr. Ism uchun 3-kundagi jadval yordam beradi.',
-              sample: 'Здра́вствуйте! Меня́ зову́т Жасу́р Кари́мов. Вот ключ. До свида́ния!',
+              sample: 'Здравствуйте! Меня зовут Жасур Каримов. Вот ключ. До свидания!',
             },
           },
         },

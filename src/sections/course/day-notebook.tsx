@@ -1,17 +1,12 @@
 import type { Notebook } from 'src/server/content/format';
 
+import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { useState, useTransition } from 'react';
 
 import Box from '@mui/material/Box';
-import Alert from '@mui/material/Alert';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import Checkbox from '@mui/material/Checkbox';
 import Typography from '@mui/material/Typography';
-import FormControlLabel from '@mui/material/FormControlLabel';
-
-import { setNotebookDone } from 'src/server/actions/notebook';
 
 import { AudioButton } from './audio/audio-button';
 
@@ -19,38 +14,13 @@ import { AudioButton } from './audio/audio-button';
 
 type Step = { title: string; hint?: string; content: React.ReactNode };
 
-type Props = {
-  dayId: string;
-  data: Notebook;
-  done: boolean;
-};
-
 /** Ekrandan daftarga: ko'chirish, eshitib yozish va o'zidan yozish. O'quvchi o'zi tekshiradi. */
-export function DayNotebook({ dayId, data, done: savedDone }: Props) {
+export function DayNotebook({ data }: { data: Notebook }) {
   const t = useTranslations('notebook');
 
   const [opened, setOpened] = useState<number[]>([]);
 
   const [sampleOpen, setSampleOpen] = useState(false);
-
-  const [done, setDone] = useState(savedDone);
-
-  const [failed, setFailed] = useState(false);
-
-  const [pending, startTransition] = useTransition();
-
-  const handleDone = (value: boolean) => {
-    setDone(value);
-    setFailed(false);
-    startTransition(async () => {
-      try {
-        await setNotebookDone(dayId, value);
-      } catch {
-        setDone(!value);
-        setFailed(true);
-      }
-    });
-  };
 
   const steps: Step[] = [];
 
@@ -146,20 +116,6 @@ export function DayNotebook({ dayId, data, done: savedDone }: Props) {
           <Box sx={{ mt: 1 }}>{step.content}</Box>
         </div>
       ))}
-
-      <div>
-        <FormControlLabel
-          control={
-            <Checkbox
-              checked={done}
-              disabled={pending}
-              onChange={(event) => handleDone(event.target.checked)}
-            />
-          }
-          label={t('done')}
-        />
-        {failed && <Alert severity="error">{t('error')}</Alert>}
-      </div>
     </Stack>
   );
 }

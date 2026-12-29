@@ -23,7 +23,7 @@ export const week2: CourseContent['modules'][number] = {
           type: 'quiz',
           title: 'Eslash: 1-hafta',
           minutes: 5,
-          body: "Bugundan ayrim javoblarni **o'zingiz yozasiz**. Rus klaviaturasini yoqing (5-kunda qo'shgan edingiz). Katta harf, urg'u va tinish belgisi muhim emas.",
+          body: "Ayrim javoblarni **o'zingiz yozasiz**: rus klaviaturasini yoqing. Katta harf, urg'u va tinish belgisi muhim emas.",
           data: {
             questions: [
               pick(

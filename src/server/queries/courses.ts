@@ -5,8 +5,9 @@ import { eq, and, asc, sql, count, inArray } from 'drizzle-orm';
 import { getDb } from '../db';
 import { calcStreak } from '../streak';
 import { requireUser } from '../current-user';
+import { getItemKey } from '../content/format';
 import { getQuestions } from '../answers/questions';
-import { days, courses, modules, dayItems, notebookMarks, dayCompletions } from '../db/schema';
+import { days, courses, modules, dayItems, itemMarks, dayCompletions } from '../db/schema';
 
 import type { KeyedQuestion } from '../answers/questions';
 
@@ -125,7 +126,7 @@ export const getRoadmap = cache(async (slug: string): Promise<Roadmap | null> =>
 });
 
 /** `questions`: test va dialog savollari, javobni saqlash kaliti bilan */
-export type DayItem = typeof dayItems.$inferSelect & { questions: KeyedQuestion[] };
+export type DayItem = typeof dayItems.$inferSelect & { questions: KeyedQuestion[]; key: string };
 
 export async function getDayItems(dayId: string): Promise<DayItem[]> {
   const items = await getDb()
@@ -134,19 +135,19 @@ export async function getDayItems(dayId: string): Promise<DayItem[]> {
     .where(eq(dayItems.dayId, dayId))
     .orderBy(asc(dayItems.position));
 
-  return items.map((item) => ({ ...item, questions: getQuestions(item) }));
+  return items.map((item) => ({ ...item, key: getItemKey(item), questions: getQuestions(item) }));
 }
 
-/** O'quvchi shu kunning daftar mashqini yozdim deb belgilaganmi */
-export async function getNotebookDone(dayId: string) {
+/** O'quvchi shu kunda bajargan mashg'ulotlar kaliti */
+export async function getDoneItems(dayId: string) {
   const { id: userId } = await requireUser();
 
   const marks = await getDb()
-    .select({ dayId: notebookMarks.dayId })
-    .from(notebookMarks)
-    .where(and(eq(notebookMarks.userId, userId), eq(notebookMarks.dayId, dayId)));
+    .select({ item: itemMarks.item })
+    .from(itemMarks)
+    .where(and(eq(itemMarks.userId, userId), eq(itemMarks.dayId, dayId)));
 
-  return marks.length > 0;
+  return marks.map(({ item }) => item);
 }
 
 export type GrammarRule = {

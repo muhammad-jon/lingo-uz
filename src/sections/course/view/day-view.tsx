@@ -6,11 +6,14 @@ import type { DayItem, RoadmapDay } from 'src/server/queries/courses';
 import { useTranslations } from 'next-intl';
 import { Fragment, useState, useTransition } from 'react';
 
+import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Alert from '@mui/material/Alert';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
+import Snackbar from '@mui/material/Snackbar';
 import Typography from '@mui/material/Typography';
+import LinearProgress from '@mui/material/LinearProgress';
 
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
@@ -19,7 +22,9 @@ import { RouterLink } from 'src/routes/components';
 import { setGoal } from 'src/server/actions/goal';
 import { DashboardContent } from 'src/layouts/dashboard';
 import { setDayDone } from 'src/server/actions/progress';
+import { setItemDone } from 'src/server/actions/item-mark';
 
+import { stop } from '../audio/player';
 import { GoalSwitch } from '../goal-switch';
 import { DayItemCard } from '../day-item-card';
 
@@ -31,7 +36,7 @@ type Props = {
   day: RoadmapDay;
   nextDay: RoadmapDay | null;
   items: DayItem[];
-  notebookDone: boolean;
+  doneItems: string[];
   goal: Goal;
 };
 
@@ -41,7 +46,7 @@ export function DayView({
   day,
   nextDay,
   items: allItems,
-  notebookDone,
+  doneItems: savedDoneItems,
   goal: savedGoal,
 }: Props) {
   const t = useTranslations('day');
@@ -57,6 +62,64 @@ export function DayView({
   const [goal, setGoalState] = useState(savedGoal);
 
   const items = allItems.filter((item) => !item.goal || item.goal === goal);
+
+  const [doneItems, setDoneItems] = useState(savedDoneItems);
+
+  const [markFailed, setMarkFailed] = useState(false);
+
+  const required = items.filter((item) => item.minutes !== null);
+  const doneCount = required.filter((item) => doneItems.includes(item.key)).length;
+
+  // Birdaniga bitta bo'lim ochiq: uzun dars ko'zni qo'rqitmasin
+  const [openItems, setOpenItems] = useState(() =>
+    required
+      .filter((item) => !doneItems.includes(item.key))
+      .slice(0, 1)
+      .map((item) => item.key)
+  );
+
+  const [focusedItem, setFocusedItem] = useState<string>();
+
+  const handleToggle = (key: string) => {
+    setFocusedItem(undefined);
+    setOpenItems((current) =>
+      current.includes(key) ? current.filter((other) => other !== key) : [...current, key]
+    );
+  };
+
+  const handleItem = async (key: string, done: boolean) => {
+    if (done === doneItems.includes(key)) return;
+    const update = (value: boolean) =>
+      setDoneItems((current) =>
+        value ? [...current, key] : current.filter((other) => other !== key)
+      );
+
+    update(done);
+    setMarkFailed(false);
+    try {
+      await setItemDone(day.id, key, done);
+    } catch {
+      update(!done);
+      setMarkFailed(true);
+    }
+  };
+
+  const handleNext = (item: DayItem) => {
+    handleItem(item.key, true);
+    stop();
+
+    const left = required.filter(
+      (other) => other.key !== item.key && !doneItems.includes(other.key)
+    );
+    // Avval pastdagisi, keyin o'tkazib yuborilgani
+    const next = left.find((other) => items.indexOf(other) > items.indexOf(item)) ?? left[0];
+
+    setOpenItems((current) => [
+      ...current.filter((key) => key !== item.key && key !== next?.key),
+      ...(next ? [next.key] : []),
+    ]);
+    setFocusedItem(next?.key);
+  };
 
   const firstGoalItem = items.find((item) => item.goal);
 
@@ -114,16 +177,43 @@ export function DayView({
         </Alert>
       )}
 
+      <Box sx={{ mb: 3 }}>
+        <Typography variant="subtitle2" sx={{ mb: 1 }}>
+          {t('itemsProgress', { done: doneCount, total: required.length })}
+        </Typography>
+        <LinearProgress
+          variant="determinate"
+          value={required.length ? (doneCount / required.length) * 100 : 0}
+          aria-label={t('itemsProgress', { done: doneCount, total: required.length })}
+        />
+      </Box>
+
       <Stack spacing={3}>
         {items.map((item) => (
           <Fragment key={item.id}>
             {item === firstGoalItem && (
               <GoalSwitch goal={goal} disabled={pending} onChange={handleGoal} />
             )}
-            <DayItemCard item={item} notebookDone={notebookDone} />
+            <DayItemCard
+              item={item}
+              done={doneItems.includes(item.key)}
+              open={openItems.includes(item.key)}
+              focused={focusedItem === item.key}
+              onToggle={() => handleToggle(item.key)}
+              onDone={() => handleItem(item.key, true)}
+              onUndo={() => handleItem(item.key, false)}
+              onNext={() => handleNext(item)}
+            />
           </Fragment>
         ))}
       </Stack>
+
+      <Snackbar
+        open={markFailed}
+        autoHideDuration={6000}
+        onClose={() => setMarkFailed(false)}
+        message={t('markError')}
+      />
 
       {failed && (
         <Alert severity="error" sx={{ mt: 3 }}>

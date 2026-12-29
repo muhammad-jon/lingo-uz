@@ -1,7 +1,16 @@
 {
-  "nav": { "results": "Results", "learning": "Learning", "courses": "Courses", "menu": "Menu" },
+  "nav": {
+    "results": "Results",
+    "learning": "Learning",
+    "courses": "Courses",
+    "menu": "Menu"
+  },
   "language": "Language",
-  "account": { "profile": "Profile", "close": "Close", "signOut": "Sign out" },
+  "account": {
+    "profile": "Profile",
+    "close": "Close",
+    "signOut": "Sign out"
+  },
   "search": {
     "placeholder": "Search...",
     "enterKeywords": "Enter a search term",
@@ -57,7 +66,16 @@
     "words": "Words",
     "dialog": "Dialogue",
     "core": "★ Short day",
-    "coreHint": "Short on time? Do only the parts marked ★: {count} minutes in total. The day still counts."
+    "coreHint": "Short on time? Do only the parts marked ★: {count} minutes in total. The day still counts.",
+    "drill": "Letter practice",
+    "optional": "optional",
+    "itemDone": "done",
+    "markItem": "Done",
+    "markNotebook": "Written in my notebook",
+    "unmarkItem": "Remove the mark",
+    "itemsProgress": "Done: {done} / {total}",
+    "markError": "The mark wasn't saved. Check your connection.",
+    "continue": "Continue"
   },
   "goal": {
     "title": "Why do you need Russian?",
@@ -193,8 +211,18 @@
     "sentence": "Recording {number}",
     "check": "Check",
     "own": "Write your own",
-    "sample": "Show an example",
-    "done": "Written in my notebook",
-    "error": "Couldn't save. Please try again."
+    "sample": "Show an example"
+  },
+  "drill": {
+    "read": "Read, then tap to check",
+    "readHint": "Say it out loud yourself first.",
+    "listen": "Listen and find the letter",
+    "left": "Left: {count}",
+    "play": "Listen",
+    "right": "Correct:",
+    "wrong": "It was:",
+    "next": "Next",
+    "result": "First try: {correct} / {total}",
+    "retry": "Start over"
   }
 }

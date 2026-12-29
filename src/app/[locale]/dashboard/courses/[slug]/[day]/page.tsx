@@ -3,7 +3,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { CONFIG } from 'src/config-global';
 import { requireUser } from 'src/server/current-user';
-import { getRoadmap, getDayItems, getNotebookDone } from 'src/server/queries/courses';
+import { getRoadmap, getDayItems, getDoneItems } from 'src/server/queries/courses';
 
 import { DayView } from 'src/sections/course/view';
 
@@ -35,7 +35,7 @@ export default async function Page({ params }: Props) {
 
   const { roadmap, day, nextDay } = data;
   const { goal } = await requireUser();
-  const [items, notebookDone] = await Promise.all([getDayItems(day.id), getNotebookDone(day.id)]);
+  const [items, doneItems] = await Promise.all([getDayItems(day.id), getDoneItems(day.id)]);
 
   return (
     <DayView
@@ -46,7 +46,7 @@ export default async function Page({ params }: Props) {
       courseSlug={roadmap.slug}
       courseTitle={roadmap.title}
       items={items}
-      notebookDone={notebookDone}
+      doneItems={doneItems}
     />
   );
 }

@@ -66,6 +66,31 @@ export const wordsSchema = z
   })
   .strict();
 
+/** Harf mashqi: bo'g'in o'qish va eshitib harfni topish */
+export const drillSchema = z
+  .object({
+    syllables: z.array(z.object({ ru: text, audio }).strict()).min(1),
+    rounds: z
+      .array(
+        z
+          .object({
+            /** Aytilgan bo'g'in yoki so'z: javobdan keyin ko'rinadi */
+            text,
+            audio,
+            options: z.array(text).min(2),
+            answer: z.number().int().min(0),
+          })
+          .strict()
+          .refine((r) => r.answer < r.options.length, 'answer variantlar sonidan katta')
+      )
+      .min(1)
+      .refine(
+        (rounds) => new Set(rounds.map((r) => r.text)).size === rounds.length,
+        'Savol takrorlangan'
+      ),
+  })
+  .strict();
+
 /** Daftarga yoziladigan mashq (bosma harflar bilan) */
 export const notebookSchema = z
   .object({
@@ -102,6 +127,7 @@ export const dialogSchema = z
   .strict();
 
 export type Question = z.infer<typeof questionSchema>;
+export type Drill = z.infer<typeof drillSchema>;
 export type Quiz = z.infer<typeof quizSchema>;
 export type Words = z.infer<typeof wordsSchema>;
 export type Notebook = z.infer<typeof notebookSchema>;
@@ -113,6 +139,7 @@ const itemSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('exercise'), ...base, body: text }).strict(),
   z.object({ type: z.literal('quiz'), data: quizSchema, ...base }).strict(),
   z.object({ type: z.literal('words'), data: wordsSchema, ...base }).strict(),
+  z.object({ type: z.literal('drill'), data: drillSchema, ...base }).strict(),
   z.object({ type: z.literal('notebook'), data: notebookSchema, ...base }).strict(),
   z.object({ type: z.literal('dialog'), data: dialogSchema, ...base }).strict(),
   /** Qoida: darsda ham, kursning «Grammatika» sahifasida ham chiqadi */
@@ -121,9 +148,16 @@ const itemSchema = z.discriminatedUnion('type', [
     .strict(),
 ]);
 
+/** Kun ichidagi doimiy belgi: o'quvchining «bajarildi» belgisi shunga bog'lanadi */
+export const getItemKey = ({ type, title }: { type: string; title: string }) => `${type}:${title}`;
+
 const daySchema = z
   .object({ slug, title: text, summary: text, items: z.array(itemSchema).min(1) })
   .strict()
+  .refine(
+    ({ items }) => new Set(items.map(getItemKey)).size === items.length,
+    "Bir kunda turi va sarlavhasi bir xil mashg'ulotlar bor"
+  )
   .refine(({ items }) => {
     const [life, work] = (['life', 'work'] as const).map((goal) =>
       items.filter((item) => item.goal === goal).reduce((sum, item) => sum + (item.minutes ?? 0), 0)
