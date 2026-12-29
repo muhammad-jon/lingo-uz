@@ -1,6 +1,7 @@
 import {
   uuid,
   text,
+  date,
   index,
   jsonb,
   bigint,
@@ -44,6 +45,12 @@ export const users = pgTable('users', {
   photoUrl: text('photo_url'),
   role: userRole('role').notNull().default('student'),
   goal: goal('goal').notNull().default('life'),
+  // Bot eslatmasi soati (Toshkent). Bo'sh bo'lsa, o'chiq
+  reminderHour: integer('reminder_hour'),
+  // Oxirgi eslatma kuni: kuniga bittadan oshmasin
+  remindedOn: date('reminded_on'),
+  // Ketma-ket javobsiz qolgan eslatmalar
+  reminderMisses: integer('reminder_misses').notNull().default(0),
   createdAt,
 });
 

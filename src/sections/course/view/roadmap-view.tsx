@@ -22,6 +22,8 @@ import { DashboardContent } from 'src/layouts/dashboard';
 import { Label } from 'src/components/label';
 import { Iconify } from 'src/components/iconify';
 
+import { ReminderCard } from '../reminder-card';
+
 // ----------------------------------------------------------------------
 
 type Props = {
@@ -101,6 +103,8 @@ export function RoadmapView({ roadmap, streak, hasGrammar, mistakeCount }: Props
           {t('grammar')}
         </Button>
       )}
+
+      <ReminderCard />
 
       <Stack spacing={3}>
         {modules.map((module) => (

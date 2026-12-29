@@ -158,5 +158,13 @@
     "wrong": "{wrong} of {total} wrong",
     "correct": "Correct answer: {answer}",
     "wrongAnswers": "Wrong answers: {answers}"
+  },
+  "reminder": {
+    "title": "Daily reminder",
+    "hint": "The Telegram bot reminds you about today's lesson. It stays quiet once you've done it.",
+    "off": "Off",
+    "startBot": "The bot can't message you yet. Open it, press Start, then choose the time again.",
+    "openBot": "Open the bot",
+    "error": "Couldn't save. Please try again."
   }
 }

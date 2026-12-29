@@ -158,5 +158,13 @@
     "wrong": "{total} tadan {wrong} tasi xato",
     "correct": "To'g'ri javob: {answer}",
     "wrongAnswers": "Xato javoblar: {answers}"
+  },
+  "reminder": {
+    "title": "Kunlik eslatma",
+    "hint": "Telegram bot bugungi darsni eslatadi. Darsni qilgan kuningiz yozmaydi.",
+    "off": "O'chiq",
+    "startBot": "Bot sizga hali yoza olmaydi. Botni ochib, Start bosing, keyin vaqtni qayta tanlang.",
+    "openBot": "Botni ochish",
+    "error": "Saqlab bo'lmadi. Qayta urinib ko'ring."
   }
 }

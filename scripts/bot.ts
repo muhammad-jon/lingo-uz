@@ -19,6 +19,13 @@ async function webhook() {
     allowed_updates: ALLOWED_UPDATES,
   });
 
+  await callTelegram('setMyCommands', {
+    commands: [
+      { command: 'start', description: 'Platformani ochish' },
+      { command: 'eslatma', description: 'Kunlik eslatma vaqti' },
+    ],
+  });
+
   console.log(`Webhook ulandi: ${appUrl}${WEBHOOK_PATH}`);
 }
 

@@ -1,0 +1,7 @@
+/** Next server ishga tushganda bir marta chaqiradi. */
+export async function register() {
+  if (process.env.NEXT_RUNTIME === 'nodejs') {
+    const { startReminders } = await import('src/server/reminders/start');
+    startReminders();
+  }
+}

@@ -57,6 +57,13 @@
       "when": 1798523123260,
       "tag": "0007_quiz_answers",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798523478637,
+      "tag": "0008_reminders",
+      "breakpoints": true
     }
   ]
 }

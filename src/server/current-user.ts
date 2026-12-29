@@ -22,6 +22,7 @@ export type CurrentUser = {
   photoUrl: string | null;
   goal: Goal;
   role: (typeof users.$inferSelect)['role'];
+  reminderHour: number | null;
 };
 
 /** Joriy foydalanuvchini aniqlaydigan yagona joy. */
@@ -37,6 +38,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
       photoUrl: users.photoUrl,
       goal: users.goal,
       role: users.role,
+      reminderHour: users.reminderHour,
     })
     .from(sessions)
     .innerJoin(users, eq(users.id, sessions.userId))

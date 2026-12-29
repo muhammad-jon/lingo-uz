@@ -18,6 +18,7 @@ Sayt `Dockerfile` orqali yig'iladi. Har deployda konteyner o'zi: jadvallarni yan
 4. **Birinchi deploydan oldin bazadan zaxira nusxa oling** (Postgres → Backups).
 5. **Deploy.** Logda `112 kun yuklandi` va `Ready` chiqishi kerak. Tekshirish: `https://.../api/health/` → `{"ok":true}`.
 6. **Bot:** Coolify'dagi ilova terminalida bir marta `node ops/bot.mjs webhook`. Shundan keyin shu bot bilan `npm run bot:dev` ishlamaydi, lokal ish uchun BotFather'da alohida bot oching.
+   Bu buyruq botga `/eslatma` menyusini ham qo'shadi. Kunlik eslatmalarni sayt o'zi yuboradi, alohida cron kerak emas: `APP_URL` to'g'ri bo'lsa yetarli.
 7. **BotFather:** Mini App manzilini (Menu Button) saytga yo'naltiring.
 
 ## Keyin

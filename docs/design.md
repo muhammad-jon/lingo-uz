@@ -13,6 +13,7 @@
 - **Auth faqat Telegram orqali.** Joriy foydalanuvchi `src/server/current-user.ts` dan olinadi, sessiya DB'da (30 kun).
   - *Mini App:* `initData` imzosi serverda tekshiriladi, kirish avtomatik.
   - *Brauzer:* bir martalik token bilan bot havolasi (5 daqiqa). Start'dan keyin botda kodni solishtirib tasdiqlash kerak: busiz kimdir o'z havolasini boshqaga yuborib, uning akkauntiga kirib olishi mumkin edi.
+- **Kunlik eslatma** server ichida daqiqada bir tekshiriladi (`src/instrumentation.ts`), faqat production va `APP_URL` bilan. Bir necha nusxa ishlasa ham bazadagi `reminded_on` tufayli xabar bitta ketadi.
 - **Materiallar:** videolar embed, maqolalar havola va manba nomi bilan. Begona matn ko'chirilmaydi.
 - **Tillar:** `/uz`, `/ru`, `/en` (next-intl). Asosiysi `uz`, tanlangan til cookie'da saqlanadi. Matnlar `messages/*.json` da.
   - Havola va router faqat `src/routes` yoki `src/i18n/navigation` dan olinadi, tilni ular qo'shadi.

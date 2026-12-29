@@ -1,6 +1,9 @@
 import 'server-only';
 
 import { callTelegram } from './api';
+import { REMINDER_HOURS } from '../reminders/schedule';
+import { saveReminderHour } from '../reminders/settings';
+import { reminderMenu, reminderSaved } from '../reminders/messages';
 import { claimLoginRequest, rejectLoginRequest, approveLoginRequest } from '../auth/login-requests';
 
 import type { TelegramUser } from './init-data';
@@ -24,6 +27,10 @@ export type TelegramUpdate = {
 export async function handleUpdate({ message, callback_query: query }: TelegramUpdate) {
   if (message?.from && message.chat.type === 'private' && message.text?.startsWith('/start')) {
     await handleStart(message.chat.id, message.from, message.text.split(' ')[1]);
+  } else if (message?.chat.type === 'private' && message.text?.startsWith('/eslatma')) {
+    await callTelegram('sendMessage', { chat_id: message.chat.id, ...reminderMenu });
+  } else if (query?.data?.startsWith('remind:')) {
+    await handleReminder(query);
   } else if (query) {
     await handleLoginAnswer(query);
   }
@@ -69,6 +76,31 @@ async function handleStart(chatId: number, from: TelegramUser, startToken?: stri
           text: 'Havola eskirgan. Saytda «Telegram orqali kirish»ni qayta bosing.',
         }
   );
+}
+
+async function handleReminder(query: NonNullable<TelegramUpdate['callback_query']>) {
+  const value = query.data?.split(':')[1];
+  const hour = value === 'off' ? null : Number(value);
+
+  await callTelegram('answerCallbackQuery', { callback_query_id: query.id });
+
+  if (value === 'menu') {
+    await callTelegram('sendMessage', { chat_id: query.from.id, ...reminderMenu });
+    return;
+  }
+
+  if (hour !== null && !REMINDER_HOURS.includes(hour)) return;
+
+  const saved = await saveReminderHour(query.from.id, hour);
+  const text = saved ? reminderSaved(hour) : 'Avval platformaga bir marta kiring: /start';
+
+  if (query.message) {
+    await callTelegram('editMessageText', {
+      chat_id: query.message.chat.id,
+      message_id: query.message.message_id,
+      text,
+    });
+  }
 }
 
 async function handleLoginAnswer(query: NonNullable<TelegramUpdate['callback_query']>) {
