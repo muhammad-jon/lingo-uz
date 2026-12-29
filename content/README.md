@@ -28,3 +28,10 @@ Elementga `goal: 'life'` (kundalik hayot) yoki `goal: 'work'` (ish) qo'yilsa, un
 
 - Bir kunda ikkala maqsad uchun ham yozing va umumiy vaqtini teng qiling, aks holda yuklash xato beradi.
 - Tanlov tugmasi birinchi `goal` li element oldida o'zi chiqadi. Standart qiymat: `life`.
+
+## Ona tili egasi tekshiruvi
+
+- `.env` (va Coolify) da `REVIEW_KEY` bo'lsin: `openssl rand -hex 16`. Tekshiruvchiga `/ru/review/<kalit>` havolasini yuboring, ro'yxatdan o'tish kerak emas. Boshqa hafta: `?week=2`.
+- Havolani bilgan odam belgi qo'ya oladi. Tarqalib ketsa, kalitni almashtiring: belgilar saqlanadi.
+- «Xatolar» bo'limida topilgan xatolar izohi bilan turadi. Matnni tuzatib, `content:load` qilsangiz, qator yana «tekshirilmagan» bo'ladi. Faqat ovoz fayli almashsa, belgini qo'lda olib tashlang.
+- Muallif ikkilangan joylar: `src/server/review/questions.ts`.

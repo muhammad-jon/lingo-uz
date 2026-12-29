@@ -13,6 +13,7 @@ Sayt `Dockerfile` orqali yig'iladi. Har deployda konteyner o'zi: jadvallarni yan
    | `DATABASE_URL` | Postgres resursidagi **ichki** manzil ("Postgres URL (internal)"). Ilova va baza bitta tarmoqda bo'lsin |
    | `TELEGRAM_BOT_TOKEN` | BotFather bergan token |
    | `APP_URL` | Sayt manzili, masalan `https://kurs.example.uz` |
+   | `REVIEW_KEY` | Tekshiruv sahifasi kaliti: `openssl rand -hex 16` (ixtiyoriy, qarang: `content/README.md`) |
 
 4. **Birinchi deploydan oldin bazadan zaxira nusxa oling** (Postgres → Backups).
 5. **Deploy.** Logda `112 kun yuklandi` va `Ready` chiqishi kerak. Tekshirish: `https://.../api/health/` → `{"ok":true}`.

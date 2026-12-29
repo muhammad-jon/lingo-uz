@@ -114,5 +114,26 @@
     "color": "Color",
     "integrate": "Light",
     "apparent": "Dark"
+  },
+  "review": {
+    "metaTitle": "Course review",
+    "intro": "Thank you for helping! These are Russian lessons for Uzbek speakers. Please check the Russian text, stress marks and audio. Everything saves automatically, so you can close the page and continue later.",
+    "showUzbek": "I know Uzbek: show the explanations too",
+    "day": "Day {number}",
+    "filterAll": "All",
+    "filterTodo": "Not checked",
+    "filterErrors": "Errors: {count}",
+    "progress": "{done} of {total} checked",
+    "ok": "Correct",
+    "error": "Error",
+    "note": "What is wrong?",
+    "notePlaceholder": "For example: stress falls on the second syllable; the audio says «е» instead of «ё»; nobody says this, better…",
+    "saveNote": "Save",
+    "saved": "Saved",
+    "allOk": "The rest is correct ({count})",
+    "saveError": "Couldn't save. Check your connection and try again.",
+    "empty": "Nothing here.",
+    "correct": "correct answer",
+    "questions": "Please pay attention to"
   }
 }

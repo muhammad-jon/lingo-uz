@@ -32,6 +32,7 @@ const createdAt = timestamp('created_at', { withTimezone: true }).notNull().defa
 /** O'quvchining maqsadi: kundalik hayot yoki ish */
 export const goal = pgEnum('goal', ['life', 'work']);
 export const loginStatus = pgEnum('login_status', ['pending', 'approved']);
+export const reviewStatus = pgEnum('review_status', ['ok', 'error']);
 
 // ----------------------------------------------------------------------
 
@@ -176,3 +177,17 @@ export const dayCompletions = pgTable(
     index('day_completions_day_idx').on(t.dayId),
   ]
 );
+
+/**
+ * Ona tili egasining belgilari. Kontent qayta yuklanganda `day_items` o'chib yoziladi,
+ * shuning uchun belgi qatorga emas, matn mazmuniga (`key`, qarang: review/entries.ts) bog'lanadi.
+ */
+export const contentReviews = pgTable('content_reviews', {
+  key: text('key').primaryKey(),
+  daySlug: text('day_slug').notNull(),
+  status: reviewStatus('status').notNull(),
+  note: text('note').notNull().default(''),
+  // Belgi qo'yilgan paytdagi matn: keyin tuzatilsa ham nima xato bo'lgani ko'rinadi
+  content: jsonb('content').notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});

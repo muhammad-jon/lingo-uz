@@ -114,5 +114,26 @@
     "color": "Rang",
     "integrate": "Yorug'",
     "apparent": "To'q"
+  },
+  "review": {
+    "metaTitle": "Kursni tekshirish",
+    "intro": "Yordamingiz uchun rahmat! Bu o'zbek tilida so'zlashuvchilar uchun rus tili darslari. Ruscha matn, urg'u va ovozni tekshiring. Hammasi o'zi saqlanadi, sahifani yopib, keyin davom etsa bo'ladi.",
+    "showUzbek": "O'zbekcha bilaman: izohlarni ham ko'rsatish",
+    "day": "{number}-kun",
+    "filterAll": "Hammasi",
+    "filterTodo": "Tekshirilmagan",
+    "filterErrors": "Xatolar: {count}",
+    "progress": "{total} tadan {done} tasi tekshirildi",
+    "ok": "To'g'ri",
+    "error": "Xato",
+    "note": "Nimasi xato?",
+    "notePlaceholder": "Masalan: urg'u ikkinchi bo'g'inda; ovozda «ё» o'rniga «е» eshitiladi; bunday deyilmaydi, yaxshirog'i…",
+    "saveNote": "Saqlash",
+    "saved": "Saqlandi",
+    "allOk": "Qolgani to'g'ri ({count})",
+    "saveError": "Saqlab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",
+    "empty": "Bu yerda hech narsa yo'q.",
+    "correct": "to'g'ri javob",
+    "questions": "Nimaga e'tibor berish kerak"
   }
 }
