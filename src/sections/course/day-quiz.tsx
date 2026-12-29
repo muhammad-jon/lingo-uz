@@ -20,6 +20,7 @@ import { RouterLink } from 'src/routes/components';
 
 import { saveAnswers } from 'src/server/answers/actions';
 import { getRepeatDays } from 'src/server/content/repeat';
+import { getOptionOrder } from 'src/server/content/option-order';
 import { isCorrect, isAnswered, correctAnswer } from 'src/server/content/check-answer';
 
 import { StreetSign } from './street-sign';
@@ -120,12 +121,12 @@ export function DayQuiz({ dayId, questions: keyed, onCheck, week = [] }: Props) 
               value={answers[index] ?? ''}
               onChange={(event) => setAnswers({ ...answers, [index]: event.target.value })}
             >
-              {q.options.map((option, optionIndex) => (
+              {getOptionOrder(q.question, q.options).map((optionIndex) => (
                 <FormControlLabel
-                  key={option}
+                  key={optionIndex}
                   value={String(optionIndex)}
                   control={<Radio />}
-                  label={option}
+                  label={q.options[optionIndex]}
                 />
               ))}
             </RadioGroup>

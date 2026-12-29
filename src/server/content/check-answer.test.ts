@@ -14,6 +14,13 @@ test("yozma javobda urg'u, ё/е, katta harf va tinish belgisi farq qilmaydi", (
   assert.equal(isCorrect(question, 'ещё кофе'), false);
 });
 
+test("telefon raqamini istalgancha bo'lib yozish mumkin", () => {
+  ['3806', '38-06', '3 8 0 6', '3, 8, 0, 6'].forEach((answer) =>
+    assert.ok(isCorrect(typed('3806'), answer), answer)
+  );
+  assert.equal(isCorrect(typed('3806'), '3860'), false);
+});
+
 test('«й» harfi «и» ga aylanib qolmaydi', () => {
   assert.ok(isCorrect(typed('чай'), 'чаи\u0306'));
   assert.equal(isCorrect(typed('чай'), 'чаи'), false);

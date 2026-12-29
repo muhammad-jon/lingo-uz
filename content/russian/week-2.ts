@@ -210,7 +210,7 @@ Endi gaplarni o'zingiz tuzing, keyin javobni oching.`,
         {
           type: 'grammar',
           title: '«Нет» yoki «не»?',
-          minutes: 3,
+          minutes: 2,
           body: `Ikkalasi o'xshaydi, lekin vazifasi boshqa:
 
 | So'z | O'zbekcha | Misol |
@@ -218,11 +218,29 @@ Endi gaplarni o'zingiz tuzing, keyin javobni oching.`,
 | **нет** | yo'q (javobning o'zi) | — Он тури́ст? — **Нет**. |
 | **не** | emas | Он **не** тури́ст. |
 
-Ko'pincha ikkalasi birga keladi: «**Нет**, он **не** тури́ст» — "**Yo'q**, u turist **emas**".
-
-Ovoz chiqarib to'ldiring: 1) — Э́то чай? — …, э́то … чай. Э́то ко́фе. 2) — Вы администра́тор? — …, я … администра́тор.
-
-Javob: 1) Нет, не. 2) Нет, не.`,
+Ko'pincha ikkalasi birga keladi: «**Нет**, он **не** тури́ст» — "**Yo'q**, u turist **emas**".`,
+        },
+        {
+          type: 'quiz',
+          title: 'Tekshiring: нет yoki не',
+          minutes: 1,
+          data: {
+            questions: [
+              pick('— Э́то чай? — …, э́то ко́фе.', ['Нет', 'Не'], 0, "Javobning o'zi — «нет»."),
+              pick(
+                'Я … администра́тор. Я гость.',
+                ['нет', 'не'],
+                1,
+                '"Administrator emasman" — «не».'
+              ),
+              pick(
+                '— Она́ студе́нтка? — …, она́ … студе́нтка.',
+                ['Не, нет', 'Нет, не'],
+                1,
+                'Avval javob: «нет», keyin "emas": «не».'
+              ),
+            ],
+          },
         },
         {
           type: 'build',
@@ -572,7 +590,7 @@ Ro'yxatda shahringiz bo'lmasa, «Я из Узбекиста́на» deng.`,
             questions: [
               typed(
                 '"Qayerdansiz?" deb yozing (hurmat bilan).',
-                'Отку́да вы?',
+                ['Отку́да вы?', 'Вы отку́да?'],
                 "отку́да — qayerdan. Urg'usiz «о» eshitilmasa ham yoziladi."
               ),
               pick(
@@ -656,7 +674,7 @@ Ro'yxatda shahringiz bo'lmasa, «Я из Узбекиста́на» deng.`,
                 0,
                 'отку́да — qayerdan (kecha).'
               ),
-              typed('"Choy va kofe" deb yozing.', 'чай и ко́фе', 'и — va.'),
+              typed('"Choy va kofe" deb yozing.', ['чай и ко́фе', 'ко́фе и чай'], 'и — va.'),
               pick(
                 '"U talaba emas." (qiz)',
                 ['Она́ не студе́нтка.', 'Он не студе́нт.', 'Она́ нет студе́нтка.'],
@@ -712,19 +730,32 @@ Ro'yxatda shahringiz bo'lmasa, «Я из Узбекиста́на» deng.`,
           },
         },
         {
-          type: 'exercise',
+          type: 'quiz',
           title: "O'ylab ko'ring: sonlardagi naqsh",
           minutes: 2,
-          body: `Sonlarga qarang va o'zingiz toping:
-
-1. Qaysilari **ь** bilan tugaydi?
-2. Qaysi ikkitasi bir-biriga juda o'xshaydi va adashtiradi?
-
-**Javob.** 1) ноль va 5 dan 10 gacha hammasi: пять, шесть, семь, во́семь, де́вять, де́сять — oxiri yumshoq. 2) **семь – во́семь** (7–8) va **де́вять – де́сять** (9–10).
-
-**Eslab qolish hiylasi:** во́семь uzunroq — 8 ham 7 dan katta. Де́**с**ять dagi «с» — "sanoq tugadi": 10.
-
-Telefonda ruslar ham adashmaslik uchun qayta so'raydi: «Семь и́ли во́семь?»`,
+          body: "Qoidani o'zingiz toping: tepadagi ro'yxatga qarab javob bering.",
+          data: {
+            questions: [
+              pick(
+                'Qaysi sonlarning oxirida yumshatuvchi «ь» bor?',
+                ['1 dan 4 gacha', '5 dan 10 gacha', 'faqat 7 va 8'],
+                1,
+                'пять, шесть, семь, во́семь, де́вять, де́сять — hammasida «ь». Yana ноль da ham bor.'
+              ),
+              pick(
+                'Qaysi juftlik eng oson adashtiriladi?',
+                ['семь – во́семь', 'оди́н – четы́ре', 'два – шесть'],
+                0,
+                'во́семь ichida «семь» eshitiladi. Hiyla: во́семь uzunroq — 8 ham 7 dan katta.'
+              ),
+              pick(
+                '«де́вять» va «де́сять» ning farqi qayerda?',
+                ['boshida', "o'rtasida: «в» yoki «с»", 'oxirida'],
+                1,
+                'Де́сять dagi «с» — "sanoq tugadi": 10. Ruslar ham telefonda qayta so\'raydi: «Де́вять и́ли де́сять?»'
+              ),
+            ],
+          },
         },
         {
           type: 'drill',
@@ -925,7 +956,7 @@ Telefonda ruslar ham adashmaslik uchun qayta so'raydi: «Семь и́ли во�
                 'Как дела́? — Ishlar qalay?',
                 'Как дела́?'
               ),
-              typed('"Ular kim?" deb yozing.', 'Кто они́?', 'они́ — ular.'),
+              typed('"Ular kim?" deb yozing.', ['Кто они́?', 'Они́ кто?'], 'они́ — ular.'),
             ],
           },
         },
@@ -1026,7 +1057,7 @@ Telefonda ruslar ham adashmaslik uchun qayta so'raydi: «Семь и́ли во�
         {
           type: 'grammar',
           title: '«Ты» yoki «вы»?',
-          minutes: 5,
+          minutes: 4,
           body: `Tayyor ko'prik: **ты** = sen, **вы** = siz. Qoidasi ham deyarli bir xil:
 
 | Kimga | Qaysi biri | Tanishuv | Hol-ahvol |
@@ -1036,17 +1067,66 @@ Telefonda ruslar ham adashmaslik uchun qayta so'raydi: «Семь и́ли во�
 
 **Farqi bor joyi:** ko'p rus oilalarida bola ota-onasiga ham «ты» deydi — bu hurmatsizlik emas, yaqinlik.
 
-**Ishonchingiz komil bo'lmasa — «вы» deng.** «Вы» deb hech kimni xafa qilmaysiz.
-
-Tekshiring, kimga qaysi biri: 1) sotuvchi 2) 6 yoshli bola 3) yangi hamkasb, 45 yosh 4) kursdoshingiz
-
-Javob: 1) вы 2) ты 3) вы 4) ты`,
+**Ishonchingiz komil bo'lmasa — «вы» deng.** «Вы» deb hech kimni xafa qilmaysiz.`,
         },
         {
-          type: 'exercise',
+          type: 'quiz',
+          title: 'Tekshiring: kimga nima deysiz?',
+          minutes: 1,
+          data: {
+            questions: [
+              pick("Do'kondagi sotuvchiga:", ['А у тебя́?', 'А у вас?'], 1, 'Notanish odam — «вы».'),
+              pick('6 yoshli bolaga:', ['Как тебя́ зову́т?', 'Как вас зову́т?'], 0, 'Bolaga — «ты».'),
+              pick(
+                '45 yoshli yangi hamkasbga:',
+                ['Как тебя́ зову́т?', 'Как вас зову́т?'],
+                1,
+                "O'zi «ты» ga o'tishni taklif qilmaguncha — «вы»."
+              ),
+              pick(
+                'Kim bilan gaplashyapti?',
+                ["do'sti bilan", 'mijoz bilan'],
+                0,
+                '«А у тебя́?» — demak, «ты».',
+                'Приве́т! Как дела́? А у тебя́?'
+              ),
+            ],
+          },
+        },
+        {
+          type: 'quiz',
           title: "Anketa: o'qing",
           minutes: 3,
-          body: "Jasur to'ldirgan anketa:\n\n| АНКЕТА | |\n|---|---|\n| **ИМЯ** | Виктор |\n| **ФАМИЛИЯ** | Орлов |\n| **ГОРОД** | Самара |\n| **ТЕЛЕФОН** | 603-59-81 |\n| **ПРОФЕССИЯ** | ? |\n\nO'zbekcha javob bering: mehmonning familiyasi nima? Qaysi qator bo'sh?\n\nO'zingizning anketangizni bugun «Bugungi yozuv» bo'limida to'ldirasiz.",
+          body: "Jasur to'ldirgan anketa:\n\n| АНКЕТА | |\n|---|---|\n| **ИМЯ** | Виктор |\n| **ФАМИЛИЯ** | Орлов |\n| **ГОРОД** | Самара |\n| **ТЕЛЕФОН** | 603-59-81 |\n| **ПРОФЕССИЯ** | ? |\n\nO'zingiznikini bugun «Bugungi yozuv» bo'limida to'ldirasiz.",
+          data: {
+            questions: [
+              pick(
+                'Mehmonning familiyasi nima?',
+                ['Viktor', 'Orlov', 'Samara'],
+                1,
+                'ФАМИЛИЯ qatorida — Орлов.'
+              ),
+              pick(
+                'ГОРОД qatorida nima yozilgan?',
+                ['ismi', 'kasbi', 'shahri'],
+                2,
+                'го́род — shahar: Самара.'
+              ),
+              pick(
+                'Tinglang. Aytilgan raqam anketadagi bilan bir xilmi?',
+                ['ha', "yo'q"],
+                1,
+                'Aytildi: 603-59-71. Anketada esa 603-59-81: семь emas, во́семь.',
+                'шесть, ноль, три, пять, де́вять, семь, оди́н'
+              ),
+              pick(
+                "Qaysi qator hali bo'sh?",
+                ['ИМЯ', 'ТЕЛЕФОН', 'ПРОФЕССИЯ'],
+                2,
+                'Kasbi — hozircha sir.'
+              ),
+            ],
+          },
         },
         {
           type: 'words',
@@ -1333,7 +1413,7 @@ Javob: 1) вы 2) ты 3) вы 4) ты`,
 
 > "Men shifokor**man**" → «Я врач». Hech narsa qo'shilmaydi. «Я **есть** врач» deyish — ko'p uchraydigan xato.
 
-Yana bir qulaylik: врач, учи́тель, води́тель, по́вар, продаве́ц erkak haqida ham, ayol haqida ham ishlatiladi: «Она́ врач».
+Yana bir qulaylik: врач, учи́тель, води́тель, по́вар, продаве́ц erkak haqida ham, ayol haqida ham ishlatiladi: «Она́ врач». Ayol o'qituvchini «учи́тельница» deyishlarini ham eshitasiz.
 
 Tanish kasblar ham bor: **инжене́р, дире́ктор, ме́неджер, программи́ст**.
 
@@ -1495,8 +1575,24 @@ Tekshiring: «Я из…» da shahar shakli to'g'rimi? «Я» dan keyin ortiqcha
                 'семь, пять, ноль.',
                 'семь, пять, ноль'
               ),
-              pick('"Dorixona" yozuvi:', ['АПТЕКА', 'КАССА', 'ВОКЗАЛ'], 0, 'апте́ка — 1-hafta.'),
-              typed('"Qayerdansiz?" deb yozing.', 'Отку́да вы?', 'отку́да — qayerdan.'),
+              pick(
+                'Nimani eshitdingiz? Qaysi xona?',
+                ['2-xona', '9-xona', '10-xona'],
+                2,
+                'Но́мер де́сять — 10-xona.',
+                'Но́мер де́сять.'
+              ),
+              pick(
+                'Restoranda buyurtmani kim oladi?',
+                ['официа́нт', 'по́вар', 'строи́тель'],
+                0,
+                'официа́нт — ofitsiant, по́вар — oshpaz.'
+              ),
+              typed(
+                '"Qayerdansiz?" deb yozing.',
+                ['Отку́да вы?', 'Вы отку́да?'],
+                'отку́да — qayerdan.'
+              ),
               pick(
                 "Bolaning ismini so'rayapsiz:",
                 ['Как вас зову́т?', 'Как тебя́ зову́т?'],
@@ -1541,7 +1637,7 @@ Ikkinchi ko'rishda videoni to'xtatib, savoliga **ruscha javob bering**.`,
           sourceName: 'Comprehensible Russian',
           body: `Bir daqiqalik video. Vazifa: Inna qaysi davlatdan? «Я из…» dan keyingi so'zni tuting. («Я родила́сь» — "men tug'ilganman".)
 
-Javob: Qozog'istondan — «Я из Казахста́на».`,
+Javobni pastdagi «Tushundingizmi?» savollarida tekshirasiz.`,
         },
         {
           type: 'video',
@@ -1552,21 +1648,18 @@ Javob: Qozog'istondan — «Я из Казахста́на».`,
         },
         {
           type: 'exercise',
-          title: 'Soyadek ergashing',
-          minutes: 5,
+          title: 'Rolda gapirish: Viktor va ustozi',
+          minutes: 3,
+          body: "5-kunni ochib, dialogda «Rolda gapirish» ni bosing va **Viktor** ni tanlang.\n\n1. Birinchi marta matnga qarab ayting.\n2. Ikkinchi marta faqat o'zbekchasiga qarab, hayrat ohangi bilan ayting.\n3. Qiynalgan joyingizni 3 marta alohida takrorlang.",
           core: true,
-          body: `1. 2-kundagi «Откуда вы?» dialogini ochib, matnga qarab tinglang.
-2. Yana qo'ying va ovoz bilan **bir vaqtda**, yarim qadam orqada ayting. Ohang va tezlikka taqlid qiling.
-3. 5-kun dialogida «Rolda gapirish» ni bosing: Viktor o'rnida gapiring. Hayratni ham takrorlang!
-4. Qiynalgan joyingizni 3 marta alohida ayting.`,
         },
         {
           type: 'words',
           title: 'Hafta hikoyasi',
-          minutes: 4,
+          minutes: 3,
           body: `Bu matnda yangi so'z yo'q. O'qing, tinglang — tarjimasini faqat tekshirish uchun oching.
 
-Keyin o'zbekcha javob bering: Viktorning kasbi nima? U qayerdan? Anna Sergeyevna kim?`,
+Keyin pastdagi savollarga matnga qaramasdan javob bering.`,
           data: {
             hide: 'uz',
             words: [
@@ -1581,19 +1674,66 @@ Keyin o'zbekcha javob bering: Viktorning kasbi nima? U qayerdan? Anna Sergeyevna
           },
         },
         {
+          type: 'quiz',
+          title: 'Tushundingizmi?',
+          minutes: 2,
+          body: 'Birinchi savol — Inna haqidagi videodan, qolgani hikoyadan.',
+          data: {
+            questions: [
+              pick(
+                'Inna qaysi davlatdan?',
+                ['Rossiyadan', "Qozog'istondan", "O'zbekistondan"],
+                1,
+                "«Я из Казахста́на» — Qozog'istondan."
+              ),
+              pick(
+                "Viktor kim bo'lib ishlaydi?",
+                ['turist', "o'qituvchi", 'shifokor'],
+                2,
+                'Он не тури́ст. Он врач.'
+              ),
+              pick(
+                'Bu kim haqida?',
+                ['Viktor', 'Dima', 'Jasur'],
+                2,
+                "Жасу́р — Qo'qondan.",
+                'Он не из Ташке́нта. Он из Кока́нда.'
+              ),
+              pick(
+                "Anna Sergeyevna haqida qaysi gap to'g'ri?",
+                ['Она́ учи́тель.', 'Она́ врач.', 'Он учи́тель.'],
+                0,
+                'Ayol — «она́», kasbi — учи́тель.'
+              ),
+            ],
+          },
+        },
+        {
+          type: 'drill',
+          title: 'Quloq mashqi: aralash sonlar',
+          minutes: 2,
+          body: '3-kundagi sonlar hali esingizdami? Tez toping.',
+          data: drill('де́сять во́семь шесть четы́ре два де́вять семь', [
+            ['де́сять', '9 10 7', '10'],
+            ['во́семь', '7 8 6', '8'],
+            ['шесть', '5 6 7', '6'],
+            ['де́вять', '2 9 10', '9'],
+            ['четы́ре', '3 4 6', '4'],
+            ['два', '2 9 3', '2'],
+          ]),
+        },
+        {
           type: 'words',
           title: '1-haftadan salom: eslaysizmi?',
-          minutes: 3,
+          minutes: 2,
           body: 'Bir hafta oldingi iboralar. Hammasi hali esingizdami? Ovoz chiqarib ayting, keyin oching.',
           data: {
             hide: 'ru',
             words: [
-              word('Кто там?', 'Kim u yerda?'),
               word('Чай, пожа́луйста.', 'Choy, iltimos.'),
               word('Нет, спаси́бо.', "Yo'q, rahmat."),
               word('Па́спорт, пожа́луйста.', 'Pasportingizni bering, iltimos.'),
               word('Вот, пожа́луйста.', 'Mana, marhamat.'),
-              word('До свида́ния!', 'Xayr! (rasmiy)'),
             ],
           },
         },

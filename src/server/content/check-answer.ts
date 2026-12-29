@@ -2,7 +2,10 @@ import type { Question } from 'src/server/content/format';
 
 // ----------------------------------------------------------------------
 
-/** Katta-kichik harf, urg'u, ё/е, tinish belgisi va ortiqcha bo'shliq xato hisoblanmaydi. */
+/**
+ * Katta-kichik harf, urg'u, ё/е, tinish belgisi va ortiqcha bo'shliq xato hisoblanmaydi.
+ * Raqamni qanday bo'lib yozish ham: "38-06" = "3 8 0 6" = "3806".
+ */
 export const normalize = (value: string) =>
   value
     .normalize('NFC')
@@ -10,6 +13,7 @@ export const normalize = (value: string) =>
     .replace(/\u0301/g, '')
     .replace(/ё/g, 'е')
     .replace(/[^a-zа-я0-9]+/g, ' ')
+    .replace(/(\d) (?=\d)/g, '$1')
     .trim();
 
 export const isAnswered = (answer: string | undefined) => !!answer?.trim();

@@ -33,6 +33,12 @@ Testda `options`/`answer` o'rniga `accept: ['де́вять', '9']` yozilsa, o'q
 - `record: true`: har gap tagida ovoz yozish tugmasi.
 - Hafta nazoratida izoh oxiriga `(3-kun)` deb yozing: xato qilgan o'quvchiga shu kun takrorga tavsiya qilinadi.
 
+## Savollar
+
+- Variantlar ekranda o'zi aralashadi (`src/server/content/option-order.ts`), to'g'ri javobni istalgan o'ringa yozing. "Birinchi bo'g'inda" yoki raqam bilan boshlangan variantlar o'z tartibida qoladi.
+- Izohda variantning o'rnini aytmang ("birinchi javob").
+- «Javob: …» ni matnga ochiq yozmang: qisqa `quiz` qiling.
+
 ## Bajarildi belgisi
 
 Har mashg'ulotning belgisi uning turi va sarlavhasiga bog'langan: sarlavha o'zgarsa, belgi yo'qoladi. Bir kunda ikkita bir xil tur va sarlavha bo'lmasin. `minutes` yozilmagan mashg'ulot ixtiyoriy hisoblanadi va yig'ilgan holda chiqadi.
