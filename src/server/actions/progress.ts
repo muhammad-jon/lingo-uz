@@ -5,10 +5,13 @@ import { revalidatePath } from 'next/cache';
 
 import { getDb } from '../db';
 import { requireUser } from '../current-user';
+import { getStreak } from '../queries/courses';
+import { getDayScore } from '../answers/queries';
 import { days, courses, modules, dayCompletions } from '../db/schema';
 
 // ----------------------------------------------------------------------
 
+/** Tugatilganda bayram oynasi uchun natijani qaytaradi */
 export async function setDayDone(courseSlug: string, daySlug: string, done: boolean) {
   const { id: userId } = await requireUser();
   const db = getDb();
@@ -37,4 +40,11 @@ export async function setDayDone(courseSlug: string, daySlug: string, done: bool
   }
 
   revalidatePath('/[locale]/dashboard', 'layout');
+
+  if (!done) return null;
+
+  const [streak, score] = await Promise.all([getStreak(), getDayScore(day.id)]);
+  return { streak, score };
 }
+
+export type DayResult = NonNullable<Awaited<ReturnType<typeof setDayDone>>>;

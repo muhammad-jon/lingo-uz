@@ -1,5 +1,5 @@
 import 'server-only';
-import { eq, asc, max, desc, count, inArray } from 'drizzle-orm';
+import { eq, asc, max, and, desc, count, inArray } from 'drizzle-orm';
 
 import { getDb } from '../db';
 import { getQuestions } from './questions';
@@ -64,6 +64,19 @@ export async function getMistakes({ days: courseDays }: Roadmap): Promise<DayMis
       ),
     }))
     .filter((item) => item.questions.length);
+}
+
+/** Kundagi savollarga oxirgi javoblar: nechtasi to'g'ri */
+export async function getDayScore(dayId: string) {
+  const { id: userId } = await requireUser();
+
+  const latest = await getDb()
+    .selectDistinctOn(perQuestion, answerColumns)
+    .from(quizAnswers)
+    .where(and(eq(quizAnswers.userId, userId), eq(quizAnswers.dayId, dayId)))
+    .orderBy(...perQuestion, desc(quizAnswers.createdAt));
+
+  return { correct: latest.filter((row) => row.correct).length, total: latest.length };
 }
 
 // ----------------------------------------------------------------------

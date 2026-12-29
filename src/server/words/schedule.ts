@@ -14,6 +14,9 @@ export const STRONG_LEVEL = 3;
 /** Bir o'tirishda: taxminan 5 daqiqa */
 export const SESSION_SIZE = 20;
 
+/** Shuncha so'z takrorlansa, me'yor tugamagan bo'lsa ham kun olovga o'tadi */
+export const STREAK_WORDS = 10;
+
 /** Bir so'zga o'rtacha 15 soniya */
 export const getReviewMinutes = (count: number) => Math.ceil(count / 4);
 
@@ -126,6 +129,7 @@ export function getReviewPlan<T>(words: Learned<T>[], states: WordState[], today
   return {
     all,
     due,
+    doneToday,
     hard,
     /** Bugungi me'yordan qolgani */
     todayCount,

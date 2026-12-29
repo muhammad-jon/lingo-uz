@@ -5,10 +5,10 @@ import { sql } from 'drizzle-orm';
 
 import { getDb } from '../db';
 import { getWordPlan } from './queries';
-import { wordReviews } from '../db/schema';
 import { requireUser } from '../current-user';
+import { wordDays, wordReviews } from '../db/schema';
 import { getTashkentTime } from '../reminders/schedule';
-import { GRADES, gradeWord, shouldSave } from './schedule';
+import { GRADES, gradeWord, shouldSave, STREAK_WORDS } from './schedule';
 
 import type { Grade } from './schedule';
 
@@ -26,7 +26,7 @@ export async function saveWordReview(courseSlug: string, word: string, grade: Gr
   const input = inputSchema.parse({ courseSlug, word, grade });
   const { today } = getTashkentTime(new Date());
 
-  const { all } = await getWordPlan(input.courseSlug);
+  const { all, todayCount, doneToday } = await getWordPlan(input.courseSlug);
   const current = all.find(({ key }) => key === input.word);
   if (!current || !shouldSave(current, input.grade, today)) return;
 
@@ -35,7 +35,9 @@ export async function saveWordReview(courseSlug: string, word: string, grade: Gr
     misses: current.misses + (input.grade === 'unknown' ? 1 : 0),
   };
 
-  await getDb()
+  const db = getDb();
+
+  await db
     .insert(wordReviews)
     .values({ userId, word: input.word, ...next })
     .onConflictDoUpdate({
@@ -44,4 +46,9 @@ export async function saveWordReview(courseSlug: string, word: string, grade: Gr
       // Shu orada boshqa so'rov yozib ulgurgan bo'lsa
       ...(input.grade !== 'unknown' && { setWhere: sql`${wordReviews.dueOn} <= ${today}` }),
     });
+
+  // Me'yorning oxirgi so'zi yoki yetarlicha so'z: bugun ham olovga o'tadi
+  if (todayCount === 1 || doneToday + 1 >= STREAK_WORDS) {
+    await db.insert(wordDays).values({ userId, day: today }).onConflictDoNothing();
+  }
 }

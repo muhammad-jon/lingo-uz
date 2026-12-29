@@ -3,12 +3,22 @@ import { cache } from 'react';
 import { eq, and, asc, sql, count, inArray } from 'drizzle-orm';
 
 import { getDb } from '../db';
-import { calcStreak } from '../streak';
+import { getStreakState } from '../streak';
 import { requireUser } from '../current-user';
 import { getItemKey } from '../content/format';
 import { getQuestions } from '../answers/questions';
-import { days, courses, modules, dayItems, itemMarks, dayCompletions } from '../db/schema';
+import { getTashkentTime } from '../reminders/schedule';
+import {
+  days,
+  courses,
+  modules,
+  dayItems,
+  wordDays,
+  itemMarks,
+  dayCompletions,
+} from '../db/schema';
 
+import type { Streak } from '../streak';
 import type { KeyedQuestion } from '../answers/questions';
 
 // ----------------------------------------------------------------------
@@ -195,21 +205,20 @@ export async function getGrammar({ modules: courseModules, days: courseDays }: R
 
 export type GrammarSection = Awaited<ReturnType<typeof getGrammar>>[number];
 
-/** Ketma-ket o'qilgan kunlar soni (Toshkent vaqti bilan). */
-export async function getStreak(): Promise<number> {
+/** Dars tugatilgan yoki so'zlar takrorlangan kunlar olovi (Toshkent vaqti bilan). */
+export async function getStreak(): Promise<Streak> {
   const { id: userId } = await requireUser();
+  const db = getDb();
 
   const date = sql<string>`to_char(${dayCompletions.completedAt} at time zone 'Asia/Tashkent', 'YYYY-MM-DD')`;
 
-  const rows = await getDb()
-    .selectDistinct({ date })
-    .from(dayCompletions)
-    .where(eq(dayCompletions.userId, userId));
+  const [lessons, words] = await Promise.all([
+    db.selectDistinct({ date }).from(dayCompletions).where(eq(dayCompletions.userId, userId)),
+    db.select({ date: wordDays.day }).from(wordDays).where(eq(wordDays.userId, userId)),
+  ]);
 
-  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Tashkent' });
-
-  return calcStreak(
-    rows.map((row) => row.date),
-    today
+  return getStreakState(
+    [...lessons, ...words].map((row) => row.date),
+    getTashkentTime(new Date()).today
   );
 }

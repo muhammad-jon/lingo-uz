@@ -277,6 +277,22 @@ export const wordReviews = pgTable(
   (t) => [primaryKey({ columns: [t.userId, t.word] })]
 );
 
+/**
+ * So'z takrorlab, kunlik ishini qilgan kunlar (olov uchun). `word_reviews` da har so'zning faqat oxirgi
+ * sanasi turadi, tarixni undan bilib bo'lmaydi.
+ */
+export const wordDays = pgTable(
+  'word_days',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    // Toshkent vaqti bilan
+    day: date('day').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.day] })]
+);
+
 export const feedbackStatus = pgEnum('feedback_status', ['new', 'seen', 'fixed', 'declined']);
 
 /** Bo'limga qoldirilgan izoh, xato yoki taklif. O'quvchilarga ismsiz ko'rinadi. */

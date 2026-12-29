@@ -259,7 +259,8 @@ export const badge = (g) => {
   );
 };
 
-export function cat(g, { full = false } = {}) {
+/** `party`: ko'zini yumib kulgan, panjalarini ko'targan */
+export function cat(g, { full = false, party = false } = {}) {
   const o = mat('#ff9d3f', { rough: 0.5 }),
     d = mat('#e2761b', { rough: 0.5 }),
     w = mat('#fff4e4', { rough: 0.55 });
@@ -325,15 +326,21 @@ export function cat(g, { full = false } = {}) {
       [-0.1, 0, s * -0.32],
       [s, 1, 1]
     );
-    add(
-      h,
-      sph(0.105),
-      mat('#241c26', { rough: 0.1, clear: 1 }),
-      [s * 0.28, 0.02, 0.555],
-      [0, s * 0.3, 0],
-      [0.9, 1.25, 0.5]
-    );
-    add(h, sph(0.03), mat('#fff', { glow: 0.8 }), [s * 0.28 - 0.03, 0.075, 0.61]);
+    if (party) {
+      add(h, tor(0.1, 0.028, Math.PI), '#241c26', [s * 0.28, 0.0, 0.575], [0, s * 0.35, 0]);
+      add(g, cap(0.17, 0.42), o, [s * 0.78, -0.62, 0.12], [0, 0, s * -0.75]);
+      add(g, sph(0.2), w, [s * 0.99, -0.4, 0.14]);
+    } else {
+      add(
+        h,
+        sph(0.105),
+        mat('#241c26', { rough: 0.1, clear: 1 }),
+        [s * 0.28, 0.02, 0.555],
+        [0, s * 0.3, 0],
+        [0.9, 1.25, 0.5]
+      );
+      add(h, sph(0.03), mat('#fff', { glow: 0.8 }), [s * 0.28 - 0.03, 0.075, 0.61]);
+    }
     add(h, sph(0.2), w, [s * 0.13, -0.24, 0.52], [0, 0, 0], [1, 0.78, 0.65]);
     [0.09, -0.05].forEach((y) =>
       add(
@@ -358,6 +365,16 @@ export function cat(g, { full = false } = {}) {
     [0, 0, 0],
     [1.15, 0.8, 0.7]
   );
+  if (party) {
+    add(h, sph(0.12), '#7c2f35', [0, -0.35, 0.56], [0, 0, 0], [1, 1.05, 0.5]);
+    add(h, sph(0.075), '#f0637c', [0, -0.4, 0.6], [0, 0, 0], [1, 0.7, 0.5]);
+    const hat = group(h, [0, 0.62, 0.04], [-0.05, 0, 0]);
+    add(hat, cyl(0.03, 0.27, 0.6, 0.02), '#3f8cff', [0, 0.24, 0]);
+    [0.08, 0.26].forEach((y) =>
+      add(hat, tor(0.235 - y * 0.41, 0.03), '#ffd23f', [0, y, 0], [Math.PI / 2, 0, 0])
+    );
+    add(hat, sph(0.1), '#ff5d7a', [0, 0.56, 0]);
+  }
   add(g, tor(0.43, 0.065), '#e0343f', [0, -0.53, 0.05], [Math.PI / 2 + 0.12, 0, 0], [1, 0.9, 1]);
   add(g, sph(0.11), gold(), [0, -0.64, 0.46]);
 }

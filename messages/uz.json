@@ -42,7 +42,6 @@
     "empty": "Hozircha kurs yo'q.",
     "progressLabel": "Kurs progressi",
     "progress": "{done} / {total} kun · {percent}%",
-    "streak": "🔥 {count} kun ketma-ket",
     "start": "Boshlash: {number}-kun",
     "continue": "Davom etish: {number}-kun",
     "finished": "🎉 Kurs tugatildi!",
@@ -324,5 +323,37 @@
     "later": "Keyinroq, darsni boshlash",
     "next": "Darsni boshlash",
     "done": "bajarildi"
+  },
+  "streak": {
+    "count": "{count} kun ketma-ket",
+    "active": "Bugungi kun hisobga o'tdi. Ertaga kutamiz!",
+    "waiting": "Dars qiling yoki so'z takrorlang, olov o'chmasin.",
+    "empty": "Bugun dars qiling, olov yonadi.",
+    "hasSpare": "Zaxirada 1 kun bor: bir kun qoldirsangiz ham olov o'chmaydi.",
+    "spareUsed": "Zaxira kuni ishlatildi, bir haftada yana to'ladi.",
+    "done": "o'qilgan",
+    "spare": "zaxira kuni",
+    "missed": "o'qilmagan",
+    "today": "bugun, hali o'qilmagan",
+    "future": "hali kelmagan",
+    "days": {
+      "0": "Du",
+      "1": "Se",
+      "2": "Chor",
+      "3": "Pay",
+      "4": "Ju",
+      "5": "Shan",
+      "6": "Yak"
+    },
+    "start": "Olovingizni yoqing"
+  },
+  "celebration": {
+    "title": "Barakalla!",
+    "weekTitle": "Hafta tugadi, qoyil!",
+    "subtitle": "{number}-kun darsi tugadi",
+    "words": "yangi so'z",
+    "answers": "to'g'ri javob ({total} tadan)",
+    "close": "Davom etish",
+    "next": "Yana bitta dars: {title}"
   }
 }

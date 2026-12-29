@@ -3,6 +3,7 @@
 import type { Goal } from 'src/server/current-user';
 import type { Words } from 'src/server/content/format';
 import type { DueWord } from 'src/server/words/queries';
+import type { DayResult } from 'src/server/actions/progress';
 import type { DayItem, RoadmapDay } from 'src/server/queries/courses';
 
 import { useTranslations } from 'next-intl';
@@ -18,7 +19,6 @@ import Typography from '@mui/material/Typography';
 import LinearProgress from '@mui/material/LinearProgress';
 
 import { paths } from 'src/routes/paths';
-import { useRouter } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
 
 import { setGoal } from 'src/server/actions/goal';
@@ -32,6 +32,7 @@ import { stop } from '../audio/player';
 import { GoalSwitch } from '../goal-switch';
 import { DayItemCard } from '../day-item-card';
 import { DayReviewCard } from '../day-review-card';
+import { DayCelebration } from '../day-celebration';
 
 // ----------------------------------------------------------------------
 
@@ -64,11 +65,12 @@ export function DayView({
 
   const tCourse = useTranslations('course');
 
-  const router = useRouter();
-
   const [pending, startTransition] = useTransition();
 
   const [failed, setFailed] = useState(false);
+
+  /** Kun hozir tugatildi: bayram oynasi */
+  const [result, setResult] = useState<DayResult | null>(null);
 
   const [goal, setGoalState] = useState(savedGoal);
 
@@ -155,9 +157,10 @@ export function DayView({
     href: paths.dashboard.day(courseSlug, slug),
   }));
 
-  const hasWords = items.some(
-    (item) => item.type === 'words' && (item.data as Words | null)?.vocab
-  );
+  const wordCount = items
+    .filter((item) => item.type === 'words')
+    .map((item) => item.data as Words)
+    .reduce((sum, data) => sum + (data.vocab ? data.words.length : 0), 0);
 
   const firstGoalItem = items.find((item) => item.goal);
 
@@ -182,8 +185,8 @@ export function DayView({
     startTransition(async () => {
       setFailed(false);
       try {
-        await setDayDone(courseSlug, day.slug, done);
-        if (done) router.push(paths.dashboard.course(courseSlug));
+        stop();
+        setResult(await setDayDone(courseSlug, day.slug, done));
       } catch {
         setFailed(true);
       }
@@ -263,6 +266,21 @@ export function DayView({
         message={t('markError')}
       />
 
+      <DayCelebration
+        result={result}
+        dayNumber={day.number}
+        wordCount={wordCount}
+        weekDone={!!week}
+        courseHref={paths.dashboard.course(courseSlug)}
+        next={
+          nextDay && {
+            title: nextDay.title,
+            href: paths.dashboard.day(courseSlug, nextDay.slug),
+          }
+        }
+        onClose={() => setResult(null)}
+      />
+
       {failed && (
         <Alert severity="error" sx={{ mt: 3 }}>
           {t('saveError')}
@@ -291,7 +309,7 @@ export function DayView({
           </Button>
         )}
 
-        {day.done && hasWords && (
+        {day.done && wordCount > 0 && (
           <Button
             size="large"
             color="inherit"

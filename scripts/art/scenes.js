@@ -1380,6 +1380,32 @@ export const S = {
   },
   jasur: P(mint, JASUR),
   anna: P(lilac, ANNA),
+  'barsik-bayram': {
+    bg: sun,
+    person: true,
+    build: (g) => cat(group(g, [0, -0.16, 0], [0, 0, 0], 0.88), { party: true }),
+  },
+  olov: {
+    bg: ['#fff4d6', '#ffc38a'],
+    tilt: 0.06,
+    build: (g) => {
+      const flame = (w, h) => (s) => {
+        s.moveTo(0, 0);
+        s.bezierCurveTo(-0.75 * w, 0, -0.95 * w, 0.62 * h, -0.55 * w, 1.05 * h);
+        s.bezierCurveTo(-0.45 * w, 0.92 * h, -0.4 * w, 0.85 * h, -0.3 * w, 0.8 * h);
+        s.bezierCurveTo(-0.32 * w, 1.3 * h, -0.05 * w, 1.65 * h, 0.2 * w, 1.85 * h);
+        s.bezierCurveTo(0.2 * w, 1.4 * h, 0.85 * w, 1.15 * h, 0.8 * w, 0.6 * h);
+        s.bezierCurveTo(0.78 * w, 0.2 * h, 0.45 * w, 0, 0, 0);
+      };
+      add(g, ext(flame(1, 1), 0.2, 0.16), mat('#ff6a1f', { rough: 0.25, clear: 0.9, glow: 0.12 }));
+      add(
+        g,
+        ext(flame(0.56, 0.58), 0.12, 0.1),
+        mat('#ffd034', { rough: 0.25, clear: 0.9, glow: 0.25 }),
+        [0, 0.06, 0.24]
+      );
+    },
+  },
   barsik: { bg: sky, person: true, build: (g) => cat(g) },
   klyuch: {
     bg: sun,

@@ -42,7 +42,6 @@
     "empty": "No courses yet.",
     "progressLabel": "Course progress",
     "progress": "{done} / {total} days · {percent}%",
-    "streak": "🔥 {count}-day streak",
     "start": "Start: day {number}",
     "continue": "Continue: day {number}",
     "finished": "🎉 Course completed!",
@@ -324,5 +323,37 @@
     "later": "Later, start the lesson",
     "next": "Start the lesson",
     "done": "done"
+  },
+  "streak": {
+    "count": "{count} days in a row",
+    "active": "Today counts. See you tomorrow!",
+    "waiting": "Do a lesson or review words to keep the flame alive.",
+    "empty": "Do a lesson today to light the flame.",
+    "hasSpare": "You have 1 spare day: miss one day and the flame stays lit.",
+    "spareUsed": "Your spare day is used. It comes back in a week.",
+    "done": "studied",
+    "spare": "spare day",
+    "missed": "missed",
+    "today": "today, not studied yet",
+    "future": "not here yet",
+    "days": {
+      "0": "Mon",
+      "1": "Tue",
+      "2": "Wed",
+      "3": "Thu",
+      "4": "Fri",
+      "5": "Sat",
+      "6": "Sun"
+    },
+    "start": "Light your flame"
+  },
+  "celebration": {
+    "title": "Well done!",
+    "weekTitle": "Week complete!",
+    "subtitle": "Day {number} lesson finished",
+    "words": "new words",
+    "answers": "correct answers (of {total})",
+    "close": "Continue",
+    "next": "One more lesson: {title}"
   }
 }

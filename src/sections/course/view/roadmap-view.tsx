@@ -1,5 +1,6 @@
 'use client';
 
+import type { Streak } from 'src/server/streak';
 import type { Roadmap, RoadmapDay } from 'src/server/queries/courses';
 
 import { useTranslations } from 'next-intl';
@@ -22,13 +23,14 @@ import { DashboardContent } from 'src/layouts/dashboard';
 import { Label } from 'src/components/label';
 import { Iconify } from 'src/components/iconify';
 
+import { StreakWeek } from '../streak-week';
 import { ReminderCard } from '../reminder-card';
 
 // ----------------------------------------------------------------------
 
 type Props = {
   roadmap: Roadmap;
-  streak: number;
+  streak: Streak;
   hasGrammar: boolean;
   mistakeCount: number;
   /** Bugungi me'yordan qolgani va o'tilgan so'zlar */
@@ -49,13 +51,11 @@ export function RoadmapView({ roadmap, streak, hasGrammar, mistakeCount, words }
       <Typography sx={{ mt: 1, mb: 3, color: 'text.secondary' }}>{description}</Typography>
 
       <Card sx={{ p: 3, mb: 4 }}>
-        <Stack direction="row" justifyContent="space-between" sx={{ mb: 1 }}>
-          <Typography variant="subtitle2">
-            {t('progress', { done: completedDays, total: days.length, percent })}
-          </Typography>
+        <StreakWeek streak={streak} />
 
-          <Typography variant="subtitle2">{t('streak', { count: streak })}</Typography>
-        </Stack>
+        <Typography variant="subtitle2" sx={{ mt: 3, mb: 1 }}>
+          {t('progress', { done: completedDays, total: days.length, percent })}
+        </Typography>
 
         <LinearProgress variant="determinate" value={percent} aria-label={t('progressLabel')} />
 
