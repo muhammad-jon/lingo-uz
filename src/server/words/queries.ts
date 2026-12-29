@@ -11,7 +11,7 @@ import type { Words } from '../content/format';
 
 type Word = Words['words'][number];
 
-export type DueWord = Pick<Word, 'ru' | 'uz' | 'example' | 'audio'> & {
+export type DueWord = Pick<Word, 'ru' | 'uz' | 'example' | 'audio' | 'image'> & {
   key: string;
   exercise: Exercise;
 };
@@ -30,6 +30,7 @@ export async function getWordPlan(courseSlug: string) {
           uz: word.uz,
           example: word.example,
           audio: word.audio,
+          image: word.image,
           exercise: getExercise(word, plan.all),
         })
       ),

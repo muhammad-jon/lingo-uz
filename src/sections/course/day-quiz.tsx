@@ -23,6 +23,7 @@ import { getRepeatDays } from 'src/server/content/repeat';
 import { getOptionOrder } from 'src/server/content/option-order';
 import { isCorrect, isAnswered, correctAnswer } from 'src/server/content/check-answer';
 
+import { Picture } from './picture';
 import { StreetSign } from './street-sign';
 import { PlayAllButton } from './audio/audio-button';
 
@@ -85,6 +86,12 @@ export function DayQuiz({ dayId, questions: keyed, onCheck, week = [] }: Props) 
             {questions.length > 1 && `${index + 1}. `}
             {q.question}
           </FormLabel>
+
+          {q.image && (
+            <Box sx={{ mt: 1.5, mb: 0.5 }}>
+              <Picture src={q.image} size={120} alt={t('picture')} />
+            </Box>
+          )}
 
           {q.sign && (
             <Box sx={{ mt: 1.5, mb: 0.5 }}>

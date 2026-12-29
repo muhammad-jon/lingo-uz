@@ -9,6 +9,9 @@ const url = z.string().url().startsWith('https://');
 /** `public/` ichidagi fayl yoki https manzil */
 const audio = z.union([z.string().regex(/^\/audio\/[a-z0-9/_-]+\.mp3$/), url]);
 
+/** 3D rasm: scripts/art */
+const image = z.string().regex(/^\/images\/course\/[a-z0-9-]+\.webp$/);
+
 const base = {
   title: text,
   /** Ixtiyoriy elementda yozilmaydi: kun davomiyligiga qo'shilmasin */
@@ -29,6 +32,8 @@ const questionBase = {
   audio: audio.optional(),
   /** Savol ustida ko'cha yozuvi ko'rinadi */
   sign: z.object({ text, tone: signTone }).strict().optional(),
+  /** Savol ustidagi rasm */
+  image: image.optional(),
   explanation: text,
 };
 
@@ -60,6 +65,7 @@ const wordSchema = z
     audio: audio.optional(),
     /** `look: 'signs'` da peshtaxta rangi */
     sign: signTone.optional(),
+    image: image.optional(),
   })
   .strict();
 
@@ -151,7 +157,15 @@ export const dialogSchema = z
             title: text.optional(),
             lines: z
               .array(
-                z.object({ speaker: text, ru: text, uz: text, audio: audio.optional() }).strict()
+                z
+                  .object({
+                    speaker: text,
+                    ru: text,
+                    uz: text,
+                    audio: audio.optional(),
+                    image: image.optional(),
+                  })
+                  .strict()
               )
               .min(1),
           })

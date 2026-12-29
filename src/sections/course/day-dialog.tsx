@@ -14,6 +14,7 @@ import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import { Iconify } from 'src/components/iconify';
 
 import { DayQuiz } from './day-quiz';
+import { SpeakerFace } from './picture';
 import { usePlayer } from './audio/player';
 import { ItemMarkdown } from './item-markdown';
 import { DialogRole, getSpeakers } from './dialog-role';
@@ -83,6 +84,8 @@ export function DayDialog({ data, dayId, questions }: Props) {
                   bgcolor: line === current ? 'action.selected' : 'background.neutral',
                 }}
               >
+                <SpeakerFace speaker={line.speaker} image={line.image} />
+
                 <Box sx={{ minWidth: 0, flexGrow: 1 }}>
                   <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                     {line.speaker}

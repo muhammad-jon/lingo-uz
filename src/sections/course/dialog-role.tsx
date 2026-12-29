@@ -9,6 +9,7 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 
+import { SpeakerFace } from './picture';
 import { play, stop } from './audio/player';
 import { Recorder } from './audio/recorder';
 import { AudioButton } from './audio/audio-button';
@@ -109,6 +110,8 @@ export function DialogRole({ data, onClose }: { data: Dialog; onClose: () => voi
               color: mine ? 'primary.darker' : 'text.primary',
             }}
           >
+            <SpeakerFace speaker={line.speaker} image={line.image} />
+
             <Box sx={{ minWidth: 0, flexGrow: 1 }}>
               <Typography variant="caption" sx={{ opacity: 0.72 }}>
                 {mine ? t('you', { name: line.speaker }) : line.speaker}

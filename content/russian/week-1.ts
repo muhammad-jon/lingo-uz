@@ -2810,6 +2810,7 @@ Bu rasmiy sertifikat emas.`,
               },
               {
                 question: "Suratdagi odam haqida so'rayapsiz:",
+                image: '/images/course/viktor.webp',
                 options: ['Что э́то?', 'Кто э́то?', 'Как дела́?'],
                 answer: 1,
                 explanation: 'Odam (va hayvon) haqida — «Кто э́то?». (4-kun)',

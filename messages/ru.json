@@ -116,7 +116,8 @@
     "retry": "Пройти ещё раз",
     "correctAnswer": "Правильный ответ: {answer}.",
     "repeat": "Повторите:",
-    "repeatDay": "День {day}. {title} (ошибок: {count})"
+    "repeatDay": "День {day}. {title} (ошибок: {count})",
+    "picture": "Картинка к вопросу"
   },
   "error": {
     "title": "Произошла ошибка",

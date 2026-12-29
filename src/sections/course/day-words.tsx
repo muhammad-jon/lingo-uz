@@ -10,6 +10,7 @@ import Typography from '@mui/material/Typography';
 import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 
+import { Picture } from './picture';
 import { Recorder } from './audio/recorder';
 import { StreetSigns } from './street-sign';
 import { AudioButton } from './audio/audio-button';
@@ -65,6 +66,9 @@ export function DayWords({ data }: { data: Words }) {
                 borderBottom: (theme) => `1px dashed ${theme.vars.palette.divider}`,
               }}
             >
+              {/* Tarjima yashirin bo'lsa, rasm ham uni aytib qo'ymasin */}
+              {word.image && showUz && <Picture src={word.image} size={56} />}
+
               <Box sx={{ minWidth: 0, flex: '1 1 0' }}>
                 {showRu && (
                   <Typography variant="subtitle1">

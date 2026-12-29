@@ -116,7 +116,8 @@
     "retry": "Qayta ishlash",
     "correctAnswer": "To'g'ri javob: {answer}.",
     "repeat": "Shularni takrorlang:",
-    "repeatDay": "{day}-kun. {title} (xato: {count})"
+    "repeatDay": "{day}-kun. {title} (xato: {count})",
+    "picture": "Savoldagi rasm"
   },
   "error": {
     "title": "Xatolik yuz berdi",

@@ -1,0 +1,12 @@
+{
+  "name": "course-art",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node make.js"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}

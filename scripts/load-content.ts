@@ -9,9 +9,9 @@ import { loadCourse } from '../src/server/content/load';
 
 // ----------------------------------------------------------------------
 
-/** Kontentda yozilgan, lekin public/ da yo'q ovoz fayllari */
-function missingAudio(course: unknown) {
-  const files = JSON.stringify(course).match(/\/audio\/[^"]+\.mp3/g) ?? [];
+/** Kontentda yozilgan, lekin public/ da yo'q ovoz va rasm fayllari */
+function missingFiles(course: unknown) {
+  const files = JSON.stringify(course).match(/\/(audio|images)\/[^"]+\.(mp3|webp)/g) ?? [];
   return Array.from(new Set(files)).filter((file) => !existsSync(path.join('public', file)));
 }
 
@@ -28,11 +28,11 @@ async function main() {
   try {
     for (const file of files) {
       const { course } = await import(pathToFileURL(path.join(dir, file)).href);
-      const missing = missingAudio(course);
+      const missing = missingFiles(course);
       if (missing.length) {
         throw new Error(
-          `${file}: ${missing.length} ta ovoz fayli yo'q (masalan ${missing[0]}). ` +
-            `Avval npm run content:audio ni ishga tushiring.`
+          `${file}: ${missing.length} ta fayl yo'q (masalan ${missing[0]}). ` +
+            `Ovoz: npm run content:audio, rasm: scripts/art.`
         );
       }
       const result = await loadCourse(drizzle(client), course, {

@@ -1,5 +1,6 @@
 import type { CourseContent } from '../src/server/content/format';
 
+import { withPictures } from './russian/pictures';
 import { week1 } from './russian/week-1';
 import { week2 } from './russian/week-2';
 import { week3 } from './russian/week-3';
@@ -26,7 +27,7 @@ export const course: CourseContent = {
   description:
     "Kundalik hayot va ish uchun rus tili. «Chinor» xostelida ishlayotgan Jasur bilan birga alifbodan boshlab, 16 haftada oddiy vaziyatlarda gaplashishni o'rganasiz.",
   status: 'published',
-  modules: [
+  modules: withPictures([
     week1,
     week2,
     week3,
@@ -43,5 +44,5 @@ export const course: CourseContent = {
     week14,
     week15,
     week16,
-  ],
+  ]),
 };

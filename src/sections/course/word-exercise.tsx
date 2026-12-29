@@ -13,6 +13,7 @@ import Typography from '@mui/material/Typography';
 
 import { normalize } from 'src/server/content/check-answer';
 
+import { Picture } from './picture';
 import { play } from './audio/player';
 import { AudioButton, PlayAllButton } from './audio/audio-button';
 
@@ -131,7 +132,12 @@ function Listen({ word, options, canEase, onAnswer }: Props & { options: string[
 
       <Stack spacing={1} alignItems="center" justifyContent="center" sx={{ minHeight: 112 }}>
         {answered ? (
-          <Answer word={word} />
+          <Stack direction="row" spacing={2} alignItems="center">
+            {word.image && <Picture src={word.image} size={96} />}
+            <Stack alignItems="center">
+              <Answer word={word} />
+            </Stack>
+          </Stack>
         ) : (
           <>
             <PlayAllButton id={getAudioId(word)} sources={[word.audio!]} label={t('listen')} />
@@ -198,8 +204,10 @@ function Recall({ word, canEase, onAnswer }: Props) {
         alignItems="center"
         justifyContent="center"
         aria-live="polite"
-        sx={{ mb: 2, minHeight: 176 }}
+        // Javob ochilganda tugmalar siljimasin
+        sx={{ mb: 2, minHeight: word.image ? 280 : 176 }}
       >
+        {word.image && <Picture src={word.image} size={112} />}
         <Typography variant="h5" component="p">
           {word.uz}
         </Typography>
@@ -279,6 +287,8 @@ function Type({
   return (
     <form onSubmit={handleSubmit}>
       <Task>{t('typeTask')}</Task>
+
+      {word.image && <Picture src={word.image} size={96} />}
 
       <Typography variant="h5" component="p">
         {word.uz}

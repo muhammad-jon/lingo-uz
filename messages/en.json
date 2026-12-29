@@ -116,7 +116,8 @@
     "retry": "Try again",
     "correctAnswer": "Correct answer: {answer}.",
     "repeat": "Review these:",
-    "repeatDay": "Day {day}. {title} (mistakes: {count})"
+    "repeatDay": "Day {day}. {title} (mistakes: {count})",
+    "picture": "Picture for the question"
   },
   "error": {
     "title": "Something went wrong",
