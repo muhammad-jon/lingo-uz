@@ -271,6 +271,7 @@
     "note": "Comment (optional)",
     "send": "Send",
     "cancel": "Cancel",
-    "preview": "This is a preview: your comment was not saved."
+    "preview": "This is a preview: your comment was not saved.",
+    "close": "Close"
   }
 }

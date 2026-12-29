@@ -41,7 +41,7 @@ const ICONS = {
 type Props = {
   item: DayItem;
   week?: { title: string; href: string }[];
-  /** Bo'lim tagida "Xato yoki taklif" */
+  /** Burchakda "Xato yoki taklif" belgisi */
   feedback: boolean;
   done: boolean;
   open: boolean;
@@ -88,6 +88,7 @@ export function DayItemCard({
       component="section"
       sx={{
         p: { xs: 2.5, md: 3 },
+        position: 'relative',
         scrollMarginTop: 'calc(var(--layout-header-mobile-height) + 8px)',
       }}
     >
@@ -119,10 +120,16 @@ export function DayItemCard({
           />
         </Box>
 
-        <Typography variant="h6" component="h2" sx={{ mt: 1 }}>
+        <Typography variant="h6" component="h2" sx={{ mt: 1, ...(feedback && open && { pr: 5 }) }}>
           {item.title}
         </Typography>
       </ButtonBase>
+
+      {feedback && open && (
+        <Box sx={{ position: 'absolute', top: { xs: 44, md: 48 }, right: { xs: 12, md: 16 } }}>
+          <ItemFeedback title={item.title} />
+        </Box>
+      )}
 
       {/* Yig'ilganda ham o'chmaydi: test javoblari saqlanib qoladi */}
       <div id={contentId} hidden={!open}>
@@ -188,7 +195,6 @@ export function DayItemCard({
               {t('unmarkItem')}
             </Button>
           )}
-          {feedback && <ItemFeedback />}
         </Stack>
       </div>
     </Card>
