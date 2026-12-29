@@ -269,6 +269,8 @@ export const wordReviews = pgTable(
     word: text('word').notNull(),
     // Ketma-ket necha marta bilgan
     level: integer('level').notNull(),
+    // Jami necha marta bilmagan: "Qiyin so'zlar" shu bo'yicha tanlanadi
+    misses: integer('misses').notNull().default(0),
     dueOn: date('due_on').notNull(),
     reviewedAt: timestamp('reviewed_at', { withTimezone: true }).notNull().defaultNow(),
   },

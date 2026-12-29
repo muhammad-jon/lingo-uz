@@ -29,11 +29,13 @@ import { AudioButton } from '../audio/audio-button';
 
 type Props = {
   courseSlug: string;
-  courseTitle: string;
-  /** Muddati kelganlarning hammasi, eng keraklisi birinchi */
+  title?: string;
+  /** Rejadan tashqari mashq: bilgani keyingi takror kunini o'zgartirmaydi */
+  practice: boolean;
+  /** Hammasi, so'raladigan tartibda */
   words: DueWord[];
-  /** Bugungi me'yordan qolgani */
-  todayCount: number;
+  /** Birinchi o'tirishda nechtasi: bugungi me'yor yoki bir bo'lak */
+  firstCount: number;
   progress: { total: number; strong: number; learned: number };
 };
 
@@ -41,9 +43,10 @@ type Answer = { word: string; grade: Grade };
 
 export function WordReviewView({
   courseSlug,
-  courseTitle,
+  title,
+  practice,
   words: initial,
-  todayCount,
+  firstCount,
   progress,
 }: Props) {
   const t = useTranslations('wordReview');
@@ -53,9 +56,9 @@ export function WordReviewView({
   // Sahifa yangilanmaguncha navbat o'zgarmasin
   const [words] = useState(initial);
 
-  const [range, setRange] = useState({ start: 0, end: todayCount });
+  const [range, setRange] = useState({ start: 0, end: firstCount });
 
-  const [queue, setQueue] = useState(() => words.slice(0, todayCount));
+  const [queue, setQueue] = useState(() => words.slice(0, firstCount));
 
   /** Birinchi javoblar: natija va keyingi takror shunga qarab belgilanadi */
   const [answers, setAnswers] = useState<Record<string, boolean>>({});
@@ -116,28 +119,26 @@ export function WordReviewView({
     <DashboardContent maxWidth="sm">
       <Link
         component={RouterLink}
-        href={paths.dashboard.course(courseSlug)}
+        href={paths.dashboard.words(courseSlug)}
         variant="body2"
         sx={{ mb: 2 }}
       >
-        ← {courseTitle}
+        ← {t('title')}
       </Link>
 
-      <Typography variant="h4">{t('title')}</Typography>
-
-      {progress.total > 0 && (
-        <Typography variant="body2" sx={{ mt: 1 }}>
-          {t('progress', progress)}
-        </Typography>
-      )}
+      <Typography variant="h4">{title ?? t('today')}</Typography>
 
       {!words.length && (
-        <Typography sx={{ mt: 1, color: 'text.secondary' }}>{t('empty')}</Typography>
+        <Typography sx={{ mt: 1, color: 'text.secondary' }}>
+          {t(practice ? 'practiceEmpty' : 'empty')}
+        </Typography>
       )}
 
       {word && (
         <>
-          <Typography sx={{ mt: 1, mb: 3, color: 'text.secondary' }}>{t('hint')}</Typography>
+          <Typography sx={{ mt: 1, mb: 3, color: 'text.secondary' }}>
+            {t(practice ? 'practiceHint' : 'hint')}
+          </Typography>
 
           <Typography variant="subtitle2" sx={{ mb: 1 }}>
             {t('left', { count: queue.length })}
@@ -195,15 +196,17 @@ export function WordReviewView({
                 >
                   {t('known')}
                 </Button>
-                <Button
-                  fullWidth
-                  size="large"
-                  color="inherit"
-                  variant="soft"
-                  onClick={() => handleAnswer('easy')}
-                >
-                  {t('easy')}
-                </Button>
+                {!practice && (
+                  <Button
+                    fullWidth
+                    size="large"
+                    color="inherit"
+                    variant="soft"
+                    onClick={() => handleAnswer('easy')}
+                  >
+                    {t('easy')}
+                  </Button>
+                )}
               </Stack>
             ) : (
               <Button fullWidth size="large" variant="contained" onClick={handleOpen}>
@@ -224,8 +227,13 @@ export function WordReviewView({
           <Typography sx={{ mt: 1, mb: 3, color: 'text.secondary' }}>
             {t(
               (!session.length && 'goalDoneHint') ||
-                (knownCount === session.length ? 'resultAll' : 'resultHint')
+                (knownCount < session.length && (practice ? 'practiceResult' : 'resultHint')) ||
+                (practice ? 'practiceAll' : 'resultAll')
             )}
+          </Typography>
+
+          <Typography variant="body2" sx={{ mb: 3 }}>
+            {t('progress', progress)}
           </Typography>
 
           <Stack spacing={1.5}>
@@ -238,9 +246,9 @@ export function WordReviewView({
               size="large"
               variant="contained"
               component={RouterLink}
-              href={paths.dashboard.course(courseSlug)}
+              href={paths.dashboard[practice ? 'words' : 'course'](courseSlug)}
             >
-              {t('back')}
+              {t(practice ? 'backToWords' : 'back')}
             </Button>
           </Stack>
         </Card>

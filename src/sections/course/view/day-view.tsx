@@ -1,6 +1,7 @@
 'use client';
 
 import type { Goal } from 'src/server/current-user';
+import type { Words } from 'src/server/content/format';
 import type { DayItem, RoadmapDay } from 'src/server/queries/courses';
 
 import { useTranslations } from 'next-intl';
@@ -23,6 +24,8 @@ import { setGoal } from 'src/server/actions/goal';
 import { DashboardContent } from 'src/layouts/dashboard';
 import { setDayDone } from 'src/server/actions/progress';
 import { setItemDone } from 'src/server/actions/item-mark';
+
+import { Iconify } from 'src/components/iconify';
 
 import { stop } from '../audio/player';
 import { GoalSwitch } from '../goal-switch';
@@ -128,6 +131,10 @@ export function DayView({
     title,
     href: paths.dashboard.day(courseSlug, slug),
   }));
+
+  const hasWords = items.some(
+    (item) => item.type === 'words' && (item.data as Words | null)?.vocab
+  );
 
   const firstGoalItem = items.find((item) => item.goal);
 
@@ -249,6 +256,18 @@ export function DayView({
             href={paths.dashboard.day(courseSlug, nextDay.slug)}
           >
             {t('nextDay')}
+          </Button>
+        )}
+
+        {day.done && hasWords && (
+          <Button
+            size="large"
+            color="inherit"
+            component={RouterLink}
+            href={paths.dashboard.wordReview(courseSlug, 'day', day.slug)}
+            startIcon={<Iconify icon="solar:notebook-bold" />}
+          >
+            {t('dayWords')}
           </Button>
         )}
       </Stack>

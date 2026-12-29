@@ -1,0 +1,1 @@
+ALTER TABLE "word_reviews" ADD COLUMN "misses" integer DEFAULT 0 NOT NULL;

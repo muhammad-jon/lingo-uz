@@ -78,7 +78,8 @@
     "itemsProgress": "Bajarildi: {done} / {total}",
     "markError": "Belgi saqlanmadi. Internetni tekshiring.",
     "continue": "Davom etish",
-    "build": "Gap tuzish"
+    "build": "Gap tuzish",
+    "dayWords": "Shu kun so'zlarini takrorlash"
   },
   "goal": {
     "title": "Rus tili sizga nima uchun kerak?",
@@ -211,7 +212,27 @@
     "easy": "Oson",
     "progress": "O'tilgan {total} ta so'zdan {strong} tasi mustahkam, {learned} tasi butunlay o'rganildi.",
     "goalDone": "Bugungi so'zlar bajarildi",
-    "goalDoneHint": "Qolganlari keyingi kunlarga bo'lingan. Xohlasangiz, hozir davom eting."
+    "goalDoneHint": "Qolganlari keyingi kunlarga bo'lingan. Xohlasangiz, hozir davom eting.",
+    "today": "Bugungi takrorlash",
+    "todayHint": "Unutilay deb turgan so'zlar. Har kuni shuni qilsangiz, yetarli.",
+    "todayDone": "Bugunga yetarli, ertaga davom etamiz. Xohlasangiz, pastdan mashq tanlang.",
+    "start": "Boshlash: {count} ta so'z",
+    "practice": "Qo'shimcha mashq",
+    "hard": "Qiyin so'zlar",
+    "hardHint": "Ko'p adashgan so'zlaringiz",
+    "hardEmpty": "Hozircha yo'q: «Bilmadim» desangiz, shu yerga tushadi",
+    "day": "Kun bo'yicha",
+    "dayHint": "Tugatgan kuningizni tanlaysiz",
+    "all": "Hamma so'zlar",
+    "allHint": "O'tilganlarning hammasi aralash, 20 tadan",
+    "chooseDay": "Qaysi kunning so'zlarini takrorlaysiz?",
+    "dayCount": "{total} ta so'z, {strong} tasi mustahkam",
+    "noWords": "Hali so'z yo'q. Birinchi darsni tugating, uning so'zlari shu yerga qo'shiladi.",
+    "practiceHint": "Ruschasini ovoz chiqarib ayting, keyin javobni oching.",
+    "practiceEmpty": "Bu yerda so'z yo'q.",
+    "practiceAll": "Zo'r, hammasini bildingiz!",
+    "practiceResult": "Bilmaganlaringiz ertangi takrorlashga qo'shildi.",
+    "backToWords": "So'zlarga qaytish"
   },
   "notebook": {
     "letters": "Har harfni 3 martadan yozing",

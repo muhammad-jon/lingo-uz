@@ -78,7 +78,8 @@
     "itemsProgress": "Done: {done} / {total}",
     "markError": "The mark wasn't saved. Check your connection.",
     "continue": "Continue",
-    "build": "Build a sentence"
+    "build": "Build a sentence",
+    "dayWords": "Review this day's words"
   },
   "goal": {
     "title": "Why do you need Russian?",
@@ -211,7 +212,27 @@
     "easy": "Easy",
     "progress": "Of {total} words studied, {strong} are solid and {learned} are fully learned.",
     "goalDone": "Today's words are done",
-    "goalDoneHint": "The rest are spread over the coming days. You can keep going now if you like."
+    "goalDoneHint": "The rest are spread over the coming days. You can keep going now if you like.",
+    "today": "Today's review",
+    "todayHint": "Words you are about to forget. Doing this every day is enough.",
+    "todayDone": "All done for today, see you tomorrow. Pick extra practice below if you like.",
+    "start": "Start: {count} words",
+    "practice": "Extra practice",
+    "hard": "Difficult words",
+    "hardHint": "Words you often miss",
+    "hardEmpty": "None yet: the words you miss appear here",
+    "day": "By day",
+    "dayHint": "Pick a day you finished",
+    "all": "All words",
+    "allHint": "Everything you studied, mixed, 20 at a time",
+    "chooseDay": "Which day's words do you want to review?",
+    "dayCount": "{total} words, {strong} solid",
+    "noWords": "No words yet. Finish the first lesson and its words will appear here.",
+    "practiceHint": "Say it in Russian out loud, then reveal the answer.",
+    "practiceEmpty": "No words here.",
+    "practiceAll": "Great, you knew them all!",
+    "practiceResult": "The ones you missed were added to tomorrow's review.",
+    "backToWords": "Back to words"
   },
   "notebook": {
     "letters": "Write each letter 3 times",

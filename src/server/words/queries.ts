@@ -16,7 +16,7 @@ type Word = Words['words'][number];
 
 export type DueWord = Pick<Word, 'ru' | 'uz' | 'example' | 'audio'> & { key: string };
 
-/** O'quvchi tugatgan kunlardagi lug'at: takrorlanadigan so'zlar, bugungi me'yor va natija. */
+/** O'quvchi tugatgan kunlardagi lug'at: hammasi, bugungi va qiyin so'zlar, me'yor va natija. */
 export async function getWordPlan(courseSlug: string) {
   const { id: userId, goal } = await requireUser();
   const db = getDb();
@@ -25,6 +25,7 @@ export async function getWordPlan(courseSlug: string) {
     db
       .select({
         data: dayItems.data,
+        daySlug: days.slug,
         learnedOn: sql<string>`to_char(${dayCompletions.completedAt} at time zone 'Asia/Tashkent', 'YYYY-MM-DD')`,
       })
       .from(dayItems)
@@ -49,6 +50,7 @@ export async function getWordPlan(courseSlug: string) {
       .select({
         word: wordReviews.word,
         level: wordReviews.level,
+        misses: wordReviews.misses,
         dueOn: wordReviews.dueOn,
         reviewedOn: sql<string>`to_char(${wordReviews.reviewedAt} at time zone 'Asia/Tashkent', 'YYYY-MM-DD')`,
       })
@@ -56,9 +58,14 @@ export async function getWordPlan(courseSlug: string) {
       .where(eq(wordReviews.userId, userId)),
   ]);
 
-  const words = items.flatMap(({ data, learnedOn }) =>
+  const words = items.flatMap(({ data, daySlug, learnedOn }) =>
     (data as Words).words.map(
-      (word): Learned<Word> => ({ ...word, learnedOn, key: getWordKey(word.ru) })
+      (word): Learned<Word & { daySlug: string }> => ({
+        ...word,
+        daySlug,
+        learnedOn,
+        key: getWordKey(word.ru),
+      })
     )
   );
 

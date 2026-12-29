@@ -2,7 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { course } from '../../../content/russian';
-import { addDays, gradeWord, getWordKey, getReviewPlan, LEARNED_LEVEL } from './schedule';
+import {
+  addDays,
+  gradeWord,
+  getWordKey,
+  shouldSave,
+  getReviewPlan,
+  LEARNED_LEVEL,
+} from './schedule';
 
 // ----------------------------------------------------------------------
 
@@ -60,12 +67,18 @@ test("navbat: kecha bilmagani birinchi, keyin oralig'iga nisbatan ko'p kechikkan
     word('tayyor', '2026-01-01'),
   ];
   const states = [
-    { word: 'uzoq', level: 4, dueOn: '2027-01-05', reviewedOn: '2026-12-01' },
-    { word: 'kutadi', level: 1, dueOn: '2027-01-11', reviewedOn: '2027-01-08' },
-    { word: 'qisqa', level: 1, dueOn: '2027-01-07', reviewedOn: '2027-01-04' },
+    { word: 'uzoq', level: 4, dueOn: '2027-01-05', misses: 0, reviewedOn: '2026-12-01' },
+    { word: 'kutadi', level: 1, dueOn: '2027-01-11', misses: 0, reviewedOn: '2027-01-08' },
+    { word: 'qisqa', level: 1, dueOn: '2027-01-07', misses: 0, reviewedOn: '2027-01-04' },
     // Pog'onasi baland, lekin kecha unutgan: mustahkam emas
-    { word: 'bilmadi', level: 3, dueOn: TODAY, reviewedOn: YESTERDAY },
-    { word: 'tayyor', level: LEARNED_LEVEL, dueOn: '2026-12-01', reviewedOn: '2026-09-01' },
+    { word: 'bilmadi', level: 3, dueOn: TODAY, misses: 1, reviewedOn: YESTERDAY },
+    {
+      word: 'tayyor',
+      level: LEARNED_LEVEL,
+      dueOn: '2026-12-01',
+      misses: 0,
+      reviewedOn: '2026-09-01',
+    },
   ];
 
   const plan = getReviewPlan(words, states, TODAY);
@@ -85,6 +98,7 @@ test("kunlik me'yor: 20, ko'p yig'ilsa 30 yoki 40; bugun qilingani ayriladi", ()
         word: `${index}`,
         level: 1,
         dueOn: addDays(TODAY, 3),
+        misses: 0,
         reviewedOn: TODAY,
       })),
       TODAY
@@ -92,6 +106,43 @@ test("kunlik me'yor: 20, ko'p yig'ilsa 30 yoki 40; bugun qilingani ayriladi", ()
 
   assert.deepEqual([plan(5, 0), plan(40, 0), plan(100, 0), plan(500, 0)], [5, 20, 30, 40]);
   assert.deepEqual([plan(20, 20), plan(80, 20), plan(70, 30)], [0, 10, 0]);
+});
+
+test("qiyin so'zlar: ko'p xato qilingani birinchi, mustahkam bo'lgach chiqib ketadi", () => {
+  const state = (name: string, level: number, misses: number) => ({
+    word: name,
+    level,
+    misses,
+    dueOn: '2027-02-01',
+    reviewedOn: '2027-01-05',
+  });
+  const plan = getReviewPlan(
+    ['yangi', 'bir', 'uch', 'yengdi'].map((key) => word(key, '2027-01-01')),
+    [state('bir', 1, 1), state('uch', 2, 3), state('yengdi', 3, 5)],
+    TODAY
+  );
+
+  assert.deepEqual(
+    plan.hard.map(({ key }) => key),
+    ['uch', 'bir']
+  );
+});
+
+test("rejadan tashqari mashq: bilgani o'zgartirmaydi, bilmagani kuniga bir marta yoziladi", () => {
+  const early = { failed: false, level: 2, dueOn: '2027-01-15', lastSeen: '2027-01-08' };
+
+  assert.equal(shouldSave(early, 'known', TODAY), false);
+  assert.equal(shouldSave(early, 'easy', TODAY), false);
+  assert.equal(shouldSave(early, 'unknown', TODAY), true);
+  assert.equal(
+    shouldSave({ ...early, failed: true, lastSeen: TODAY, dueOn: '2027-01-11' }, 'unknown', TODAY),
+    false
+  );
+  assert.equal(shouldSave({ ...early, dueOn: TODAY }, 'known', TODAY), true);
+  // O'rganilgan so'z unutilgan bo'lsa, navbatga qaytadi
+  const learned = { ...early, level: LEARNED_LEVEL, dueOn: '2026-12-01' };
+  assert.equal(shouldSave(learned, 'known', TODAY), false);
+  assert.equal(shouldSave(learned, 'unknown', TODAY), true);
 });
 
 test("ikki so'zning tarjimasi bir xil emas: o'quvchi qaysi biri so'ralganini biladi", () => {

@@ -47,13 +47,31 @@ export function gradeWord(level: number, grade: Grade, lastSeen: string, today: 
 
 // ----------------------------------------------------------------------
 
+/**
+ * Rejadan tashqari mashqda (kun bo'yicha, qiyin, hammasi) bilgani hech narsani o'zgartirmaydi: ketma-ket
+ * takrorlash so'zni "o'rganildi" qilib qo'ymasin. Bilmagani esa ertangi navbatga tushadi, kuniga bir marta.
+ */
+export const shouldSave = (
+  word: { failed: boolean; level: number; dueOn: string; lastSeen: string },
+  grade: Grade,
+  today: string
+) =>
+  (word.level < LEARNED_LEVEL && word.dueOn <= today) ||
+  (grade === 'unknown' && !(word.failed && word.lastSeen === today));
+
 export type Learned<T> = T & {
   key: string;
   /** So'z o'tilgan kun */
   learnedOn: string;
 };
 
-export type WordState = { word: string; level: number; dueOn: string; reviewedOn: string };
+export type WordState = {
+  word: string;
+  level: number;
+  misses: number;
+  dueOn: string;
+  reviewedOn: string;
+};
 
 /** Navbat qancha uzun bo'lsa, kunlik me'yor shuncha katta, lekin 40 tadan oshmaydi */
 const getDailyGoal = (total: number) => (total > 120 && 40) || (total > 40 && 30) || 20;
@@ -72,13 +90,16 @@ export function getReviewPlan<T>(words: Learned<T>[], states: WordState[], today
       const state = known.get(word.key);
       const level = state?.level ?? 0;
       const lastSeen = state?.reviewedOn ?? word.learnedOn;
+      // Birinchi oraliqdan boshqa 1 kunlik muddat faqat bilmagan so'zda bo'ladi
+      const failed = !!state && state.dueOn <= addDays(state.reviewedOn, 1);
       return {
         ...word,
         level,
+        misses: state?.misses ?? 0,
         lastSeen,
         dueOn: state?.dueOn ?? addDays(word.learnedOn, INTERVALS[0]),
-        // Birinchi oraliqdan boshqa 1 kunlik muddat faqat bilmagan so'zda bo'ladi
-        failed: !!state && state.dueOn <= addDays(state.reviewedOn, 1),
+        failed,
+        strong: level >= STRONG_LEVEL && !failed,
         lateness: daysBetween(lastSeen, today) / (INTERVALS[level] ?? Infinity),
       };
     });
@@ -89,12 +110,19 @@ export function getReviewPlan<T>(words: Learned<T>[], states: WordState[], today
 
   const doneToday = states.filter(({ reviewedOn }) => reviewedOn === today).length;
 
+  // Qiynalgan so'z mustahkam bo'lguncha shu ro'yxatda turadi
+  const hard = all
+    .filter(({ level, misses, failed }) => failed || (misses > 0 && level < STRONG_LEVEL))
+    .sort((a, b) => b.misses - a.misses || a.level - b.level);
+
   return {
+    all,
     due,
+    hard,
     /** Bugungi me'yordan qolgani */
     todayCount: Math.max(0, Math.min(due.length, getDailyGoal(due.length + doneToday) - doneToday)),
     total: all.length,
-    strong: all.filter(({ level, failed }) => level >= STRONG_LEVEL && !failed).length,
+    strong: all.filter(({ strong }) => strong).length,
     learned: all.filter(({ level }) => level >= LEARNED_LEVEL).length,
   };
 }
