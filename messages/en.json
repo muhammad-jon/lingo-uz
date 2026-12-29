@@ -32,6 +32,7 @@
   },
   "course": {
     "words": "Review words: {count}",
+    "wordsDone": "Words: all done for today",
     "mistakes": "Review my mistakes: {count}",
     "grammar": "Grammar",
     "grammarHint": "All rules and tables of the course in one place. Tap a rule to open it.",
@@ -194,7 +195,7 @@
   },
   "wordReview": {
     "title": "Word review",
-    "hint": "Say it in Russian out loud, then reveal the answer.",
+    "hint": "Say it in Russian out loud, then reveal the answer. If it came instantly, press Easy: the word will return much later.",
     "empty": "No words to review today. Words from a finished lesson appear here the next day.",
     "left": "Left: {count}",
     "show": "Show answer",
@@ -206,7 +207,11 @@
     "more": "Keep going: {count} more",
     "back": "Back to the course",
     "saveError": "Answers not saved: {count}. Check your connection.",
-    "saveAgain": "Save again"
+    "saveAgain": "Save again",
+    "easy": "Easy",
+    "progress": "Of {total} words studied, {strong} are solid and {learned} are fully learned.",
+    "goalDone": "Today's words are done",
+    "goalDoneHint": "The rest are spread over the coming days. You can keep going now if you like."
   },
   "notebook": {
     "letters": "Write each letter 3 times",

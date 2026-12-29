@@ -121,7 +121,10 @@ export const week9: CourseContent['modules'][number] = {
                 example: 'Позавчера́ я был до́ма.',
               }),
               word('давно́', 'ancha oldin', { hint: 'davno', example: 'Э́то бы́ло давно́.' }),
-              word('неда́вно', 'yaqinda', { hint: 'nidavna', example: 'Я был там неда́вно.' }),
+              word('неда́вно', 'yaqinda (vaqt haqida)', {
+                hint: 'nidavna',
+                example: 'Я был там неда́вно.',
+              }),
               word('ра́ньше', 'ilgari', { hint: 'ranshe', example: 'Ра́ньше здесь был ры́нок.' }),
               word('год', 'yil', { hint: 'got', example: 'оди́н год' }),
               word('наза́д', '…oldin', { hint: 'nazat', example: 'неде́лю наза́д — bir hafta oldin' }),
@@ -374,7 +377,7 @@ Hozirgi zamonda 6 ta oxir bor edi, bu yerda 4 ta. O'tgan zamon — **osonroq**!
           data: {
             vocab: true,
             words: [
-              word('ви́деть', "ko'rmoq", {
+              word('ви́деть', "ko'rmoq (ko'zi tushmoq)", {
                 hint: 'vidit',
                 example: "Я ви́жу. Я ви́дел кота́. — Mushukni ko'rdim.",
               }),

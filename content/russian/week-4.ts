@@ -132,7 +132,7 @@ export const week4: CourseContent['modules'][number] = {
                 hint: 'rabotat',
                 example: 'Я рабо́таю. — Men ishlayman.',
               }),
-              word('знать', 'bilmoq', { hint: 'znat', example: 'Я зна́ю. — Bilaman.' }),
+              word('знать', "bilmoq (ma'lumotni)", { hint: 'znat', example: 'Я зна́ю. — Bilaman.' }),
               word('понима́ть', 'tushunmoq', { hint: 'panimat', example: 'Я не понима́ю.' }),
               word('де́лать', 'qilmoq', { hint: 'dyelat', example: 'Что вы де́лаете?' }),
               word('мы', 'biz', { hint: 'mi', example: 'Мы рабо́таем здесь.' }),
@@ -143,7 +143,7 @@ export const week4: CourseContent['modules'][number] = {
               }),
               word('мно́го', "ko'p", { hint: 'mnoga', example: 'Он мно́го рабо́тает.' }),
               word('ма́ло', 'kam', { hint: 'mala', example: 'Я ма́ло зна́ю.' }),
-              word('немно́го', 'ozgina', { hint: 'nimnoga', example: 'Я немно́го понима́ю.' }),
+              word('немно́го', 'ozgina, bir oz', { hint: 'nimnoga', example: 'Я немно́го понима́ю.' }),
             ],
           },
         },
@@ -1281,7 +1281,7 @@ Tekshiring: har fe'l «я» bilan **-ю** ga tugaydimi? «потому что» 
                 hint: 'panyatna',
                 example: 'Поня́тно? — Да, поня́тно.',
               }),
-              word('коне́чно', 'albatta', {
+              word('коне́чно', 'albatta, ha-da', {
                 hint: 'kanyeshna',
                 example: 'Да, коне́чно! («ч» bu yerda "sh")',
               }),

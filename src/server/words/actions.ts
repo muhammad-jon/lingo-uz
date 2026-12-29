@@ -1,42 +1,38 @@
 'use server';
 
 import { z } from 'zod';
-import { eq, and, sql } from 'drizzle-orm';
+import { sql } from 'drizzle-orm';
 
 import { getDb } from '../db';
-import { gradeWord } from './schedule';
-import { getReviewQueue } from './queries';
+import { getWordPlan } from './queries';
 import { wordReviews } from '../db/schema';
 import { requireUser } from '../current-user';
+import { GRADES, gradeWord } from './schedule';
 import { getTashkentTime } from '../reminders/schedule';
+
+import type { Grade } from './schedule';
 
 // ----------------------------------------------------------------------
 
 const inputSchema = z.object({
   courseSlug: z.string().max(100),
   word: z.string().max(200),
-  known: z.boolean(),
+  grade: z.enum(GRADES),
 });
 
 /** Bugun navbatda bo'lmagan so'z o'zgarmaydi: qayta yuborilgan javob oraliqni ikki marta uzaytirmaydi. */
-export async function saveWordReview(courseSlug: string, word: string, known: boolean) {
+export async function saveWordReview(courseSlug: string, word: string, grade: Grade) {
   const { id: userId } = await requireUser();
-  const input = inputSchema.parse({ courseSlug, word, known });
+  const input = inputSchema.parse({ courseSlug, word, grade });
   const { today } = getTashkentTime(new Date());
 
-  const queue = await getReviewQueue(input.courseSlug);
-  if (!queue.some(({ key }) => key === input.word)) return;
+  const { due } = await getWordPlan(input.courseSlug);
+  const current = due.find(({ key }) => key === input.word);
+  if (!current) return;
 
-  const db = getDb();
+  const next = gradeWord(current.level, input.grade, current.lastSeen, today);
 
-  const [state] = await db
-    .select({ level: wordReviews.level })
-    .from(wordReviews)
-    .where(and(eq(wordReviews.userId, userId), eq(wordReviews.word, input.word)));
-
-  const next = gradeWord(state?.level ?? 0, input.known, today);
-
-  await db
+  await getDb()
     .insert(wordReviews)
     .values({ userId, word: input.word, ...next })
     .onConflictDoUpdate({

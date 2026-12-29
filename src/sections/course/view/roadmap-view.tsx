@@ -31,10 +31,11 @@ type Props = {
   streak: number;
   hasGrammar: boolean;
   mistakeCount: number;
-  wordCount: number;
+  /** Bugungi me'yordan qolgani va o'tilgan so'zlar */
+  words: { today: number; total: number };
 };
 
-export function RoadmapView({ roadmap, streak, hasGrammar, mistakeCount, wordCount }: Props) {
+export function RoadmapView({ roadmap, streak, hasGrammar, mistakeCount, words }: Props) {
   const t = useTranslations('course');
 
   const { slug, title, description, modules, days, completedDays, currentDay } = roadmap;
@@ -76,7 +77,7 @@ export function RoadmapView({ roadmap, streak, hasGrammar, mistakeCount, wordCou
         )}
       </Card>
 
-      {wordCount > 0 && (
+      {words.total > 0 && (
         <Button
           fullWidth
           size="large"
@@ -84,10 +85,12 @@ export function RoadmapView({ roadmap, streak, hasGrammar, mistakeCount, wordCou
           variant="soft"
           component={RouterLink}
           href={paths.dashboard.words(slug)}
-          startIcon={<Iconify icon="solar:notebook-bold" />}
+          startIcon={
+            <Iconify icon={words.today ? 'solar:notebook-bold' : 'solar:check-circle-bold'} />
+          }
           sx={{ mb: 2 }}
         >
-          {t('words', { count: wordCount })}
+          {words.today ? t('words', { count: words.today }) : t('wordsDone')}
         </Button>
       )}
 

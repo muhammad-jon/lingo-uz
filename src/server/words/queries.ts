@@ -3,7 +3,7 @@ import { eq, or, and, asc, sql, isNull } from 'drizzle-orm';
 
 import { getDb } from '../db';
 import { requireUser } from '../current-user';
-import { getWordKey, getDueWords } from './schedule';
+import { getWordKey, getReviewPlan } from './schedule';
 import { getTashkentTime } from '../reminders/schedule';
 import { days, courses, modules, dayItems, wordReviews, dayCompletions } from '../db/schema';
 
@@ -16,8 +16,8 @@ type Word = Words['words'][number];
 
 export type DueWord = Pick<Word, 'ru' | 'uz' | 'example' | 'audio'> & { key: string };
 
-/** O'quvchi tugatgan kunlardagi lug'atdan bugun takrorlanadigan so'zlar. */
-export async function getReviewQueue(courseSlug: string): Promise<DueWord[]> {
+/** O'quvchi tugatgan kunlardagi lug'at: takrorlanadigan so'zlar, bugungi me'yor va natija. */
+export async function getWordPlan(courseSlug: string) {
   const { id: userId, goal } = await requireUser();
   const db = getDb();
 
@@ -46,7 +46,12 @@ export async function getReviewQueue(courseSlug: string): Promise<DueWord[]> {
       )
       .orderBy(asc(modules.position), asc(days.position), asc(dayItems.position)),
     db
-      .select({ word: wordReviews.word, level: wordReviews.level, dueOn: wordReviews.dueOn })
+      .select({
+        word: wordReviews.word,
+        level: wordReviews.level,
+        dueOn: wordReviews.dueOn,
+        reviewedOn: sql<string>`to_char(${wordReviews.reviewedAt} at time zone 'Asia/Tashkent', 'YYYY-MM-DD')`,
+      })
       .from(wordReviews)
       .where(eq(wordReviews.userId, userId)),
   ]);
@@ -57,7 +62,5 @@ export async function getReviewQueue(courseSlug: string): Promise<DueWord[]> {
     )
   );
 
-  return getDueWords(words, states, getTashkentTime(new Date()).today).map(
-    ({ key, ru, uz, example, audio }) => ({ key, ru, uz, example, audio })
-  );
+  return getReviewPlan(words, states, getTashkentTime(new Date()).today);
 }

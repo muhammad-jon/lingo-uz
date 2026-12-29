@@ -16,7 +16,7 @@ Har bir kurs bitta `.ts` fayl va `course` ni eksport qiladi (`CourseContent`, qa
 
 ## Lug'at
 
-Yangi so'zlar ro'yxatida `data: { vocab: true, words: [...] }` yozing: kun tugatilgach, so'zlar «So'zlarni takrorlash» navbatiga tushadi. Harf, talaffuz va gap mashqlariga qo'ymang.
+Yangi so'zlar ro'yxatida `data: { vocab: true, words: [...] }` yozing: kun tugatilgach, so'zlar «So'zlarni takrorlash» navbatiga tushadi. Harf, talaffuz va gap mashqlariga qo'ymang. Tarjimasi boshqa so'zniki bilan bir xil bo'lmasin, farqini qavsda yozing: «yaxshi (qanaqa?)» — takrorlashda faqat tarjima ko'rinadi.
 
 ## Yozma javobli savol
 

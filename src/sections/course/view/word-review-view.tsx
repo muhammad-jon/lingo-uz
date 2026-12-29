@@ -1,5 +1,6 @@
 'use client';
 
+import type { Grade } from 'src/server/words/schedule';
 import type { DueWord } from 'src/server/words/queries';
 
 import { useRef, useState } from 'react';
@@ -14,6 +15,7 @@ import Typography from '@mui/material/Typography';
 import LinearProgress from '@mui/material/LinearProgress';
 
 import { paths } from 'src/routes/paths';
+import { useRouter } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
 
 import { DashboardContent } from 'src/layouts/dashboard';
@@ -28,20 +30,32 @@ import { AudioButton } from '../audio/audio-button';
 type Props = {
   courseSlug: string;
   courseTitle: string;
+  /** Muddati kelganlarning hammasi, eng keraklisi birinchi */
   words: DueWord[];
+  /** Bugungi me'yordan qolgani */
+  todayCount: number;
+  progress: { total: number; strong: number; learned: number };
 };
 
-type Answer = { word: string; known: boolean };
+type Answer = { word: string; grade: Grade };
 
-export function WordReviewView({ courseSlug, courseTitle, words: initial }: Props) {
+export function WordReviewView({
+  courseSlug,
+  courseTitle,
+  words: initial,
+  todayCount,
+  progress,
+}: Props) {
   const t = useTranslations('wordReview');
+
+  const router = useRouter();
 
   // Sahifa yangilanmaguncha navbat o'zgarmasin
   const [words] = useState(initial);
 
-  const [start, setStart] = useState(0);
+  const [range, setRange] = useState({ start: 0, end: todayCount });
 
-  const [queue, setQueue] = useState(() => words.slice(0, SESSION_SIZE));
+  const [queue, setQueue] = useState(() => words.slice(0, todayCount));
 
   /** Birinchi javoblar: natija va keyingi takror shunga qarab belgilanadi */
   const [answers, setAnswers] = useState<Record<string, boolean>>({});
@@ -52,8 +66,8 @@ export function WordReviewView({ courseSlug, courseTitle, words: initial }: Prop
 
   const saving = useRef<Promise<unknown>>(Promise.resolve());
 
-  const session = words.slice(start, start + SESSION_SIZE);
-  const rest = words.length - start - session.length;
+  const session = words.slice(range.start, range.end);
+  const rest = words.length - range.end;
   const knownCount = session.filter(({ key }) => answers[key]).length;
 
   const word = queue[0];
@@ -61,7 +75,7 @@ export function WordReviewView({ courseSlug, courseTitle, words: initial }: Prop
   const save = (answer: Answer) => {
     saving.current = saving.current.then(async () => {
       try {
-        await saveWordReview(courseSlug, answer.word, answer.known);
+        await saveWordReview(courseSlug, answer.word, answer.grade);
       } catch {
         setUnsaved((current) => [...current, answer]);
       }
@@ -78,20 +92,24 @@ export function WordReviewView({ courseSlug, courseTitle, words: initial }: Prop
     if (word.audio) play(`word-${word.key}`, [word.audio]);
   };
 
-  const handleAnswer = (known: boolean) => {
+  const handleAnswer = (grade: Grade) => {
+    const known = grade !== 'unknown';
     if (!(word.key in answers)) {
       setAnswers({ ...answers, [word.key]: known });
-      save({ word: word.key, known });
+      save({ word: word.key, grade });
     }
     // Bilmagan so'z shu o'tirishning o'zida oxirida yana chiqadi
     setQueue(known ? queue.slice(1) : [...queue.slice(1), word]);
     setOpen(false);
+
+    // Oxirgi so'z: yuqoridagi natija yangilansin
+    if (known && queue.length === 1) saving.current.then(() => router.refresh());
   };
 
   const handleMore = () => {
-    const next = start + SESSION_SIZE;
-    setStart(next);
-    setQueue(words.slice(next, next + SESSION_SIZE));
+    const end = range.end + SESSION_SIZE;
+    setRange({ start: range.end, end });
+    setQueue(words.slice(range.end, end));
   };
 
   return (
@@ -106,6 +124,12 @@ export function WordReviewView({ courseSlug, courseTitle, words: initial }: Prop
       </Link>
 
       <Typography variant="h4">{t('title')}</Typography>
+
+      {progress.total > 0 && (
+        <Typography variant="body2" sx={{ mt: 1 }}>
+          {t('progress', progress)}
+        </Typography>
+      )}
 
       {!words.length && (
         <Typography sx={{ mt: 1, color: 'text.secondary' }}>{t('empty')}</Typography>
@@ -152,13 +176,13 @@ export function WordReviewView({ courseSlug, courseTitle, words: initial }: Prop
             </Stack>
 
             {open ? (
-              <Stack direction="row" spacing={2}>
+              <Stack direction="row" spacing={1}>
                 <Button
                   fullWidth
                   size="large"
                   color="error"
                   variant="soft"
-                  onClick={() => handleAnswer(false)}
+                  onClick={() => handleAnswer('unknown')}
                 >
                   {t('unknown')}
                 </Button>
@@ -167,9 +191,18 @@ export function WordReviewView({ courseSlug, courseTitle, words: initial }: Prop
                   size="large"
                   color="success"
                   variant="contained"
-                  onClick={() => handleAnswer(true)}
+                  onClick={() => handleAnswer('known')}
                 >
                   {t('known')}
+                </Button>
+                <Button
+                  fullWidth
+                  size="large"
+                  color="inherit"
+                  variant="soft"
+                  onClick={() => handleAnswer('easy')}
+                >
+                  {t('easy')}
                 </Button>
               </Stack>
             ) : (
@@ -184,10 +217,15 @@ export function WordReviewView({ courseSlug, courseTitle, words: initial }: Prop
       {!!words.length && !word && (
         <Card sx={{ p: 3, mt: 3, textAlign: 'center' }}>
           <Typography variant="h5" component="p">
-            {t('result', { known: knownCount, total: session.length })}
+            {session.length
+              ? t('result', { known: knownCount, total: session.length })
+              : t('goalDone')}
           </Typography>
           <Typography sx={{ mt: 1, mb: 3, color: 'text.secondary' }}>
-            {t(knownCount === session.length ? 'resultAll' : 'resultHint')}
+            {t(
+              (!session.length && 'goalDoneHint') ||
+                (knownCount === session.length ? 'resultAll' : 'resultHint')
+            )}
           </Typography>
 
           <Stack spacing={1.5}>

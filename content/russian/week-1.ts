@@ -1160,7 +1160,7 @@ O'qituvchi faqat ruscha, juda sekin gapiradi va rasm chizadi. Siz allaqachon bil
                 audio: say('вы'),
               },
               { ru: 'ты', uz: 'sen', hint: 'ti (qattiq i)', example: 'Ты тут!', audio: say('ты') },
-              { ru: 'э́то', uz: 'bu', hint: 'eta', example: 'Э́то кот.', audio: say('э́то') },
+              { ru: 'э́то', uz: 'bu (bu — …)', hint: 'eta', example: 'Э́то кот.', audio: say('э́то') },
               {
                 ru: 'спаси́бо',
                 uz: 'rahmat',
@@ -1170,7 +1170,7 @@ O'qituvchi faqat ruscha, juda sekin gapiradi va rasm chizadi. Siz allaqachon bil
               },
               {
                 ru: 'хорошо́',
-                uz: 'yaxshi',
+                uz: 'yaxshi (qanday?)',
                 hint: 'xarasho',
                 example: 'Как дела́? — Хорошо́!',
                 audio: say('хорошо́'),
@@ -1735,7 +1735,7 @@ O'qing: **ЧАЙ · ЧТО · КЛЮЧ · КОФЕ · ЦЕНТР · ЕЩЁ · Т
               },
               {
                 ru: 'ещё',
-                uz: 'yana',
+                uz: "yana, qo'shimcha",
                 hint: 'yishshyo',
                 example: 'Ещё ко́фе? — Нет, спаси́бо.',
                 audio: say('ещё'),
@@ -1895,7 +1895,7 @@ Demak, kechagi savolga javob: «Спаси́бо!» ga **«Пожа́луйст�
               { ru: 'чай', uz: 'choy', audio: say('чай') },
               { ru: 'ключ', uz: 'kalit', audio: say('ключ') },
               { ru: 'центр', uz: 'markaz', audio: say('центр') },
-              { ru: 'ещё', uz: 'yana', audio: say('ещё') },
+              { ru: 'ещё', uz: "yana, qo'shimcha", audio: say('ещё') },
             ],
             dictation: [
               { ru: 'Что э́то?', uz: 'Bu nima?', audio: say('Что э́то?') },

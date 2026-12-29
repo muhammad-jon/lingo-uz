@@ -124,9 +124,12 @@ export const week15: CourseContent['modules'][number] = {
             vocab: true,
             words: [
               word('пого́да', 'ob-havo', { hint: 'pagoda', example: 'Кака́я сего́дня пого́да?' }),
-              word('хо́лодно', 'sovuq', { hint: 'xoladna', example: 'Сего́дня хо́лодно.' }),
+              word('хо́лодно', 'sovuq (havo haqida)', {
+                hint: 'xoladna',
+                example: 'Сего́дня хо́лодно.',
+              }),
               word('жа́рко', 'issiq (jazirama)', { hint: 'jarka', example: 'Мне жа́рко.' }),
-              word('тепло́', 'iliq', { hint: 'tiplo', example: 'До́ма тепло́.' }),
+              word('тепло́', 'iliq (havo haqida)', { hint: 'tiplo', example: 'До́ма тепло́.' }),
               word('дождь', "yomg'ir", { hint: 'dosht', example: 'Идёт дождь.' }),
               word('снег', 'qor', { hint: 'snyek', example: 'Идёт снег.' }),
               word('ве́тер', 'shamol', {

@@ -32,6 +32,7 @@
   },
   "course": {
     "words": "So'zlarni takrorlash: {count} ta",
+    "wordsDone": "So'zlar: bugunga yetarli",
     "mistakes": "Xatolarimni takrorlash: {count} ta savol",
     "grammar": "Grammatika",
     "grammarHint": "Kursning barcha qoidalari va jadvallari bir joyda. Kerakli qoidani bosing.",
@@ -194,7 +195,7 @@
   },
   "wordReview": {
     "title": "So'zlarni takrorlash",
-    "hint": "Ruschasini ovoz chiqarib ayting, keyin javobni oching.",
+    "hint": "Ruschasini ovoz chiqarib ayting, keyin javobni oching. O'ylamasdan ayta olsangiz, «Oson» ni bosing: so'z ancha kech qaytadi.",
     "empty": "Bugun takrorlaydigan so'z yo'q. Dars tugatilgach, uning so'zlari ertasiga shu yerda chiqadi.",
     "left": "Qoldi: {count}",
     "show": "Javobni ochish",
@@ -202,11 +203,15 @@
     "unknown": "Bilmadim",
     "result": "{total} tadan {known} tasini bildingiz",
     "resultAll": "Zo'r! Bu so'zlar endi kechroq qaytadi.",
-    "resultHint": "Bilmaganlaringiz ertaga yana chiqadi, qolganlari kechroq qaytadi.",
+    "resultHint": "Bilmaganlaringiz ertaga birinchi bo'lib chiqadi, qolganlari kechroq qaytadi.",
     "more": "Davom etish: yana {count} ta bor",
     "back": "Kursga qaytish",
     "saveError": "{count} ta javob saqlanmadi. Internetni tekshiring.",
-    "saveAgain": "Qayta saqlash"
+    "saveAgain": "Qayta saqlash",
+    "easy": "Oson",
+    "progress": "O'tilgan {total} ta so'zdan {strong} tasi mustahkam, {learned} tasi butunlay o'rganildi.",
+    "goalDone": "Bugungi so'zlar bajarildi",
+    "goalDoneHint": "Qolganlari keyingi kunlarga bo'lingan. Xohlasangiz, hozir davom eting."
   },
   "notebook": {
     "letters": "Har harfni 3 martadan yozing",

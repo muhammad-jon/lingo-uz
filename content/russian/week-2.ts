@@ -1040,7 +1040,7 @@ Ro'yxatda shahringiz bo'lmasa, «Я из Узбекиста́на» deng.`,
               word('А у вас?', 'Sizda-chi?', { hint: 'a u vas', example: 'Хорошо́. А у вас?' }),
               word('А у тебя́?', 'Senda-chi?', { hint: 'a u tibya', example: 'Отли́чно! А у тебя́?' }),
               word('отли́чно', "a'lo", { hint: 'atlichna', example: 'Как дела́? — Отли́чно!' }),
-              word('пло́хо', 'yomon', { hint: 'ploxa', example: 'Э́то пло́хо.' }),
+              word('пло́хо', 'yomon (qanday?)', { hint: 'ploxa', example: 'Э́то пло́хо.' }),
               word('так себе́', "o'rtacha, unchalik emas", {
                 hint: 'tak sibye',
                 example: 'Как дела́? — Так себе́.',
