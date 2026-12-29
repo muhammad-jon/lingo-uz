@@ -342,16 +342,6 @@ Kechqurun. «Chinor» xostelidagi kichkina xona. Jasur charchagan. Birdan… esh
           },
         },
         {
-          type: 'exercise',
-          title: "Qo'lda yozing",
-          minutes: 4,
-          body: `Daftar oling. Bosma harflar bilan (kitobdagidek) yozing — "yozma" chiroyli harflar hozir kerak emas.
-
-1. Har harfni 3 martadan: **А К М О Т Н Р С Е**
-2. So'zlarni ko'chiring: **кот, сок, торт, нет, кто, мама, касса, метро**
-3. Qarab turmasdan yozing: "mushuk", "yo'q", "kim". Keyin tekshiring: кот, нет, кто.`,
-        },
-        {
           type: 'words',
           title: "Urg'u: so'zning yuragi",
           minutes: 3,
@@ -422,6 +412,31 @@ Ko'chadagi yozuvlar, kitob va xabarlarda urg'u belgisi **qo'yilmaydi**. U faqat 
                 explanation: "КАССА — chipta va to'lov joyi.",
               },
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 5,
+          body: "Daftar va ruchka oling. **Bosma harflar** bilan, kitobdagidek yozing: qo'shib yoziladigan chiroyli harflar hozir kerak emas.",
+          data: {
+            letters: 'Аа Кк Мм Оо Тт Нн Рр Сс Ее',
+            copy: [
+              { ru: 'кот', uz: 'mushuk', audio: say('кот') },
+              { ru: 'кто', uz: 'kim', audio: say('кто') },
+              { ru: 'нет', uz: "yo'q", audio: say('нет') },
+              { ru: 'метро́', uz: 'metro', audio: say('метро́') },
+              { ru: 'ка́сса', uz: 'kassa', audio: say('ка́сса') },
+            ],
+            dictation: [
+              { ru: 'кот', uz: 'mushuk', audio: say('кот') },
+              { ru: 'нет', uz: "yo'q", audio: say('нет') },
+              { ru: 'Кто там?', uz: 'Kim u yerda?', audio: say('Кто там?') },
+            ],
+            own: {
+              task: "Ko'chada nimalarni ko'rasiz? Bugungi so'zlardan uchtasini qarab turmasdan yozing.",
+              sample: 'метро́, рестора́н, теа́тр',
+            },
           },
         },
         {
@@ -773,16 +788,6 @@ Yozilishi «о», aytilishi "a"ga yaqin. Nega? Chunki bu «о» larga urg'u tush
           },
         },
         {
-          type: 'exercise',
-          title: "Qo'lda yozing",
-          minutes: 3,
-          body: `1. Har harfni 3 martadan: **В У Х И Й П Л Д**
-2. Ko'chiring: **да, парк, вода, пока, такси, привет, паспорт, аптека, хостел**
-3. Qarab turmasdan: "ha", "suv", "salom". Tekshiring: да, вода, привет.
-
-Diqqat: **и** harfini lotincha **u** kabi emas, ikki tik chiziq va oradagi qiyshiq chiziq bilan yozing.`,
-        },
-        {
           type: 'quiz',
           title: 'Yakuniy test',
           minutes: 5,
@@ -834,6 +839,31 @@ Diqqat: **и** harfini lotincha **u** kabi emas, ikki tik chiziq va oradagi qiys
                 explanation: 'Urg\'u oxirida: во-ДА́. Urg\'usiz «о» "a"ga yaqin eshitiladi.',
               },
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 5,
+          body: 'Diqqat: **и** harfini lotincha **u** kabi emas, ikki tik chiziq va oradagi qiyshiq chiziq bilan yozing.',
+          data: {
+            letters: 'Вв Уу Хх Ии Йй Пп Лл Дд',
+            copy: [
+              { ru: 'да', uz: 'ha', audio: say('да') },
+              { ru: 'вода́', uz: 'suv', audio: say('вода́') },
+              { ru: 'приве́т', uz: 'salom', audio: say('приве́т') },
+              { ru: 'па́спорт', uz: 'pasport', audio: say('па́спорт') },
+              { ru: 'апте́ка', uz: 'dorixona', audio: say('апте́ка') },
+            ],
+            dictation: [
+              { ru: 'Вот па́спорт.', uz: 'Mana pasport.', audio: say('Вот па́спорт.') },
+              { ru: 'Вот вода́.', uz: 'Mana suv.', audio: say('Вот вода́.') },
+              { ru: 'Пока́!', uz: 'Xayr!', audio: say('Пока́!') },
+            ],
+            own: {
+              task: "Tanishingizga xabar yozing: salom bering va ishlarini so'rang.",
+              sample: 'Приве́т! Как дела́?',
+            },
           },
         },
         {
@@ -1308,6 +1338,30 @@ Misollar: Jasur — Жасу́р · Zarina — Зари́на · Shahlo — Ша
           },
         },
         {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 5,
+          data: {
+            letters: 'Бб Гг Зз Ээ Ыы Яя Шш Жж',
+            copy: [
+              { ru: 'я', uz: 'men', audio: say('я') },
+              { ru: 'вы', uz: 'siz', audio: say('вы') },
+              { ru: 'спаси́бо', uz: 'rahmat', audio: say('спаси́бо') },
+              { ru: 'рабо́та', uz: 'ish', audio: say('рабо́та') },
+              { ru: 'магази́н', uz: "do'kon", audio: say('магази́н') },
+            ],
+            dictation: [
+              { ru: 'Спаси́бо!', uz: 'Rahmat!', audio: say('Спаси́бо!') },
+              { ru: 'Э́то магази́н.', uz: "Bu — do'kon.", audio: say('Э́то магази́н.') },
+              { ru: 'Как вас зову́т?', uz: 'Ismingiz nima?', audio: say('Как вас зову́т?') },
+            ],
+            own: {
+              task: 'Mehmonga yozing: rasmiy salom bering va ismingizni ayting. Ismingizni yuqoridagi jadval yordamida yozing.',
+              sample: 'Здра́вствуйте! Меня́ зову́т Жасу́р.',
+            },
+          },
+        },
+        {
           type: 'exercise',
           title: 'Bugun men…',
           minutes: 1,
@@ -1734,10 +1788,8 @@ Demak, kechagi savolga javob: «Спаси́бо!» ga **«Пожа́луйст�
         {
           type: 'words',
           title: "O'qish mashqi: shahar yozuvlari",
-          minutes: 3,
-          body: `Tarjimani yopib o'qing, keyin tekshiring. Yodlash shart emas.
-
-Oxirida qo'lda yozing: **Ч Ц Щ Ю Ё Ф** — har birini 2 martadan; so'zlar: **чай, что, ключ, кофе, центр, ещё**.`,
+          minutes: 2,
+          body: `Tarjimani yopib o'qing, keyin tekshiring. Yodlash shart emas.`,
           data: {
             hide: 'uz',
             words: [
@@ -1819,6 +1871,30 @@ Oxirida qo'lda yozing: **Ч Ц Щ Ю Ё Ф** — har birini 2 martadan; so'zlar:
                 explanation: "«До свида́ния!» — hurmat bilan xayrlashuv. «Пока́!» — do'stlarga.",
               },
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 5,
+          data: {
+            letters: 'Чч Цц Щщ Юю Ёё Фф',
+            copy: [
+              { ru: 'что', uz: 'nima', audio: say('что') },
+              { ru: 'чай', uz: 'choy', audio: say('чай') },
+              { ru: 'ключ', uz: 'kalit', audio: say('ключ') },
+              { ru: 'центр', uz: 'markaz', audio: say('центр') },
+              { ru: 'ещё', uz: 'yana', audio: say('ещё') },
+            ],
+            dictation: [
+              { ru: 'Что э́то?', uz: 'Bu nima?', audio: say('Что э́то?') },
+              { ru: 'Э́то ключ.', uz: 'Bu — kalit.', audio: say('Э́то ключ.') },
+              { ru: 'Нет, спаси́бо.', uz: "Yo'q, rahmat.", audio: say('Нет, спаси́бо.') },
+            ],
+            own: {
+              task: "Kafedasiz. Bitta ichimlik so'rang, «iltimos»ni unutmang.",
+              sample: 'Ко́фе, пожа́луйста.',
+            },
           },
         },
         {
@@ -2285,6 +2361,35 @@ Eslatma: «ё» harfi ko'p telefonlarda «е» ni bosib turganda chiqadi; «ъ»
           },
         },
         {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 5,
+          body: "**Ь** va **ъ** so'z boshida kelmaydi, shuning uchun faqat kichigini yozib mashq qilamiz.",
+          data: {
+            letters: 'ь ъ',
+            copy: [
+              { ru: 'день', uz: 'kun', audio: say('день') },
+              { ru: 'гость', uz: 'mehmon', audio: say('гость') },
+              { ru: 'подъе́зд', uz: "yo'lak", audio: say('подъе́зд') },
+              { ru: 'извини́те', uz: 'kechirasiz', audio: say('извини́те') },
+              { ru: 'норма́льно', uz: 'yomon emas', audio: say('норма́льно') },
+            ],
+            dictation: [
+              { ru: 'До́брый день!', uz: 'Xayrli kun!', audio: say('До́брый день!') },
+              { ru: 'Извини́те!', uz: 'Kechirasiz!', audio: say('Извини́те!') },
+              {
+                ru: 'Па́спорт, пожа́луйста.',
+                uz: 'Pasportingizni bering, iltimos.',
+                audio: say('Па́спорт, пожа́луйста.'),
+              },
+            ],
+            own: {
+              task: 'Ertalab. Xostelga yangi mehmon keldi. Unga salom bering va ismingizni ayting.',
+              sample: 'До́брое у́тро! Меня́ зову́т Жасу́р.',
+            },
+          },
+        },
+        {
           type: 'exercise',
           title: 'Bugun men…',
           minutes: 1,
@@ -2512,6 +2617,38 @@ Javob: ПОЧТА · ВОКЗАЛ · ЗАКРЫТО`,
           },
         },
         {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 5,
+          data: {
+            copy: [
+              { ru: 'вход', uz: 'kirish', audio: say('вход') },
+              { ru: 'вы́ход', uz: 'chiqish', audio: say('вы́ход') },
+              { ru: 'откры́то', uz: 'ochiq', audio: say('откры́то') },
+              { ru: 'закры́то', uz: 'yopiq', audio: say('закры́то') },
+              { ru: 'вокза́л', uz: 'vokzal', audio: say('вокза́л') },
+            ],
+            dictation: [
+              {
+                ru: 'Тут Ди́ма. Ди́ма — тури́ст.',
+                uz: 'Dima shu yerda. Dima — turist.',
+                audio: say('Тут Ди́ма. Ди́ма — тури́ст.'),
+              },
+              {
+                ru: 'Тут Жасу́р. Хо́стел — э́то рабо́та.',
+                uz: 'Jasur shu yerda. Xostel — bu ish.',
+                audio: say('Тут Жасу́р. Хо́стел — э́то рабо́та.'),
+              },
+              {
+                ru: 'До́брый ве́чер, Жасу́р!',
+                uz: 'Xayrli kech, Jasur!',
+                audio: say('До́брый ве́чер, Жасу́р!', 'anna'),
+              },
+            ],
+            own: { task: 'Barsik kim? Hikoyadagidek bitta gap yozing.', sample: 'Э́то кот Ба́рсик.' },
+          },
+        },
+        {
           type: 'exercise',
           title: 'Ertaga nazorat',
           minutes: 2,
@@ -2672,28 +2809,23 @@ Bu rasmiy sertifikat emas.`,
           },
         },
         {
-          type: 'words',
+          type: 'notebook',
           title: 'Yozish',
           minutes: 6,
-          body: `1. Ismingiz va familiyangizni bosma kirill harflari bilan yozing (3-kundagi jadval yordam beradi).
-2. Quyidagilarni ruscha yozing (daftarga yoki telefonda), keyin tekshiring. Javoblar ataylab urg'u belgisisiz — hayotda shunday yoziladi.`,
           data: {
-            hide: 'ru',
-            words: [
+            dictation: [
               {
-                ru: 'Привет! Как дела?',
+                ru: 'Приве́т! Как дела́?',
                 uz: 'Salom! Ishlar qalay?',
                 audio: say('Приве́т! Как дела́?'),
               },
-              { ru: 'Меня зовут …', uz: 'Mening ismim …', audio: say('Меня́ зову́т') },
-              { ru: 'Это ключ.', uz: 'Bu — kalit.', audio: say('Э́то ключ.') },
-              { ru: 'Чай, пожалуйста.', uz: 'Choy, iltimos.', audio: say('Чай, пожа́луйста.') },
-              {
-                ru: 'Спасибо! До свидания!',
-                uz: 'Rahmat! Xayr! (rasmiy)',
-                audio: say('Спаси́бо! До свида́ния!'),
-              },
+              { ru: 'Э́то ключ.', uz: 'Bu — kalit.', audio: say('Э́то ключ.') },
+              { ru: 'Чай, пожа́луйста.', uz: 'Choy, iltimos.', audio: say('Чай, пожа́луйста.') },
             ],
+            own: {
+              task: 'Yangi mehmonga xat qoldiring: salom, ism va familiyangiz, «Mana kalit», xayr. Ism uchun 3-kundagi jadval yordam beradi.',
+              sample: 'Здра́вствуйте! Меня́ зову́т Жасу́р Кари́мов. Вот ключ. До свида́ния!',
+            },
           },
         },
         {

@@ -64,3 +64,21 @@ test("ruschasi yo'q matn chiqmaydi, savolda to'g'ri javob belgilanadi", () => {
   );
   assert.deepEqual(entries[1].options, [{ text: 'кот', correct: true }]);
 });
+
+test("daftar: so'z, eshitib yoziladigan gap va namuna tekshiruvga chiqadi", () => {
+  const entries = getEntries({
+    type: 'notebook',
+    title: 'Bugungi yozuv',
+    body: '',
+    data: {
+      copy: [KOT],
+      dictation: [{ ru: 'Кто там?', uz: 'Kim?', audio: KOT.audio }],
+      own: { task: 'Salom bering', sample: 'Приве́т!' },
+    },
+  });
+
+  assert.deepEqual(
+    entries.map(({ ru }) => ru),
+    ['кот', 'Кто там?', 'Приве́т!']
+  );
+});

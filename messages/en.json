@@ -42,6 +42,7 @@
     "next": "Up next"
   },
   "day": {
+    "notebook": "Notebook",
     "grammar": "Grammar",
     "finish": "Mark day complete",
     "undo": "Mark as not completed",
@@ -183,5 +184,17 @@
     "back": "Back to the course",
     "saveError": "Answers not saved: {count}. Check your connection.",
     "saveAgain": "Save again"
+  },
+  "notebook": {
+    "letters": "Write each letter 3 times",
+    "copy": "Copy the words with stress marks",
+    "dictation": "Listen and write",
+    "dictationHint": "Listen, write it in your notebook, then check. You can listen several times, and stress marks are optional.",
+    "sentence": "Recording {number}",
+    "check": "Check",
+    "own": "Write your own",
+    "sample": "Show an example",
+    "done": "Written in my notebook",
+    "error": "Couldn't save. Please try again."
   }
 }

@@ -1,5 +1,5 @@
 import type { DayItem } from 'src/server/queries/courses';
-import type { Words, Dialog } from 'src/server/content/format';
+import type { Words, Dialog, Notebook } from 'src/server/content/format';
 
 import { useTranslations } from 'next-intl';
 
@@ -13,6 +13,7 @@ import { Iconify } from 'src/components/iconify';
 import { DayQuiz } from './day-quiz';
 import { DayWords } from './day-words';
 import { DayDialog } from './day-dialog';
+import { DayNotebook } from './day-notebook';
 import { ItemMarkdown } from './item-markdown';
 import { getYoutubeEmbedUrl } from './youtube';
 
@@ -26,9 +27,12 @@ const ICONS = {
   words: 'solar:notebook-bold',
   dialog: 'solar:chat-round-dots-bold',
   grammar: 'solar:notes-bold',
+  notebook: 'solar:pen-bold',
 };
 
-export function DayItemCard({ item }: { item: DayItem }) {
+type Props = { item: DayItem; notebookDone: boolean };
+
+export function DayItemCard({ item, notebookDone }: Props) {
   const t = useTranslations('day');
 
   const tCourse = useTranslations('course');
@@ -73,6 +77,10 @@ export function DayItemCard({ item }: { item: DayItem }) {
 
       {(item.type === 'words' || item.type === 'grammar') && item.data !== null && (
         <DayWords data={item.data as Words} />
+      )}
+
+      {item.type === 'notebook' && (
+        <DayNotebook dayId={item.dayId} data={item.data as Notebook} done={notebookDone} />
       )}
 
       {item.type === 'dialog' && (

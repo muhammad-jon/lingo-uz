@@ -22,6 +22,10 @@ Yangi so'zlar ro'yxatida `data: { vocab: true, words: [...] }` yozing: kun tugat
 
 Testda `options`/`answer` o'rniga `accept: ['де́вять', '9']` yozilsa, o'quvchi javobni o'zi yozadi. Birinchisi namuna sifatida ko'rsatiladi. Katta harf, urg'u, ё/е va tinish belgisi farq qilmaydi. Tayyor yordamchilar: `content/russian/helpers.ts`.
 
+## Daftar
+
+`type: 'notebook'`: o'quvchi daftarga bosma harflar bilan yozadi. `letters` (yangi harflar), `copy` (5 ta so'z), `dictation` (3 ta gap, ovozi majburiy) va `own` (topshiriq va namuna). Faqat shu kungacha o'tilgan harf va so'zlarni ishlating. Kun oxirida, yakuniy testdan keyin turadi.
+
 ## Grammatika
 
 Qoida `type: 'grammar'` bilan yoziladi: darsda ham, kursning «Grammatika» sahifasida ham chiqadi. Sarlavha sahifada ro'yxat bo'lib turadi, shuning uchun qoida nomini yozing («O'ylab ko'ring» emas). `data` (misollar) ixtiyoriy, shakli `words` bilan bir xil.

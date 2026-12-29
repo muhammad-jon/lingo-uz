@@ -31,6 +31,7 @@ type Props = {
   day: RoadmapDay;
   nextDay: RoadmapDay | null;
   items: DayItem[];
+  notebookDone: boolean;
   goal: Goal;
 };
 
@@ -40,6 +41,7 @@ export function DayView({
   day,
   nextDay,
   items: allItems,
+  notebookDone,
   goal: savedGoal,
 }: Props) {
   const t = useTranslations('day');
@@ -118,7 +120,7 @@ export function DayView({
             {item === firstGoalItem && (
               <GoalSwitch goal={goal} disabled={pending} onChange={handleGoal} />
             )}
-            <DayItemCard item={item} />
+            <DayItemCard item={item} notebookDone={notebookDone} />
           </Fragment>
         ))}
       </Stack>

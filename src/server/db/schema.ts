@@ -26,6 +26,7 @@ export const itemType = pgEnum('item_type', [
   'words',
   'dialog',
   'grammar',
+  'notebook',
 ]);
 
 const createdAt = timestamp('created_at', { withTimezone: true }).notNull().defaultNow();
@@ -168,6 +169,21 @@ export const enrollments = pgTable(
 );
 
 /** Qator borligi kun tugatilganini bildiradi. */
+/** «Daftarga yozdim» belgisi */
+export const notebookMarks = pgTable(
+  'notebook_marks',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    dayId: uuid('day_id')
+      .notNull()
+      .references(() => days.id, { onDelete: 'cascade' }),
+    createdAt,
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.dayId] })]
+);
+
 export const dayCompletions = pgTable(
   'day_completions',
   {

@@ -45,26 +45,36 @@ const questionSchema = z.union([choiceSchema, typedSchema]);
 
 export const quizSchema = z.object({ questions: z.array(questionSchema).min(1) }).strict();
 
+const wordSchema = z
+  .object({
+    ru: text,
+    uz: text,
+    /** Taxminiy o'qilishi, faqat dastlabki haftalarda */
+    hint: text.optional(),
+    example: text.optional(),
+    audio: audio.optional(),
+  })
+  .strict();
+
 export const wordsSchema = z
   .object({
     /** Boshida yashiriladigan tomon: "avval o'zingiz ayting" mashqida `ru` */
     hide: z.enum(['none', 'ru', 'uz']).default('none'),
     /** Lug'at: so'zlar «So'zlarni takrorlash» navbatiga tushadi. Harf va talaffuz mashqiga qo'yilmaydi. */
     vocab: z.boolean().default(false),
-    words: z
-      .array(
-        z
-          .object({
-            ru: text,
-            uz: text,
-            /** Taxminiy o'qilishi, faqat dastlabki haftalarda */
-            hint: text.optional(),
-            example: text.optional(),
-            audio: audio.optional(),
-          })
-          .strict()
-      )
-      .min(1),
+    words: z.array(wordSchema).min(1),
+  })
+  .strict();
+
+/** Daftarga yoziladigan mashq (bosma harflar bilan) */
+export const notebookSchema = z
+  .object({
+    /** Bugungi yangi harflar, bo'shliq bilan: "Аа Кк" */
+    letters: text.optional(),
+    copy: z.array(wordSchema).min(1).optional(),
+    /** Eshitib yozish: matn o'quvchi ochguncha yashirin turadi */
+    dictation: z.array(z.object({ ru: text, uz: text, audio }).strict()).min(1),
+    own: z.object({ task: text, sample: text }).strict(),
   })
   .strict();
 
@@ -94,6 +104,7 @@ export const dialogSchema = z
 export type Question = z.infer<typeof questionSchema>;
 export type Quiz = z.infer<typeof quizSchema>;
 export type Words = z.infer<typeof wordsSchema>;
+export type Notebook = z.infer<typeof notebookSchema>;
 export type Dialog = z.infer<typeof dialogSchema>;
 
 const itemSchema = z.discriminatedUnion('type', [
@@ -102,6 +113,7 @@ const itemSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('exercise'), ...base, body: text }).strict(),
   z.object({ type: z.literal('quiz'), data: quizSchema, ...base }).strict(),
   z.object({ type: z.literal('words'), data: wordsSchema, ...base }).strict(),
+  z.object({ type: z.literal('notebook'), data: notebookSchema, ...base }).strict(),
   z.object({ type: z.literal('dialog'), data: dialogSchema, ...base }).strict(),
   /** Qoida: darsda ham, kursning «Grammatika» sahifasida ham chiqadi */
   z

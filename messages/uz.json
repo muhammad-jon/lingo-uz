@@ -42,6 +42,7 @@
     "next": "Navbatdagi"
   },
   "day": {
+    "notebook": "Daftar",
     "grammar": "Grammatika",
     "finish": "Kunni tugatdim",
     "undo": "Tugatilmagan deb belgilash",
@@ -183,5 +184,17 @@
     "back": "Kursga qaytish",
     "saveError": "{count} ta javob saqlanmadi. Internetni tekshiring.",
     "saveAgain": "Qayta saqlash"
+  },
+  "notebook": {
+    "letters": "Har harfni 3 martadan yozing",
+    "copy": "So'zlarni urg'usi bilan ko'chiring",
+    "dictation": "Eshitib yozing",
+    "dictationHint": "Tinglang, daftarga yozing, keyin tekshiring. Bir necha marta tinglash mumkin, urg'u qo'yish shart emas.",
+    "sentence": "{number}-yozuv",
+    "check": "Tekshirish",
+    "own": "O'zingiz yozing",
+    "sample": "Namunani ko'rish",
+    "done": "Daftarga yozdim",
+    "error": "Saqlab bo'lmadi. Qayta urinib ko'ring."
   }
 }

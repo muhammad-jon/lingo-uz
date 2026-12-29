@@ -6,7 +6,7 @@ import { getDb } from '../db';
 import { calcStreak } from '../streak';
 import { requireUser } from '../current-user';
 import { getQuestions } from '../answers/questions';
-import { days, courses, modules, dayItems, dayCompletions } from '../db/schema';
+import { days, courses, modules, dayItems, notebookMarks, dayCompletions } from '../db/schema';
 
 import type { KeyedQuestion } from '../answers/questions';
 
@@ -135,6 +135,18 @@ export async function getDayItems(dayId: string): Promise<DayItem[]> {
     .orderBy(asc(dayItems.position));
 
   return items.map((item) => ({ ...item, questions: getQuestions(item) }));
+}
+
+/** O'quvchi shu kunning daftar mashqini yozdim deb belgilaganmi */
+export async function getNotebookDone(dayId: string) {
+  const { id: userId } = await requireUser();
+
+  const marks = await getDb()
+    .select({ dayId: notebookMarks.dayId })
+    .from(notebookMarks)
+    .where(and(eq(notebookMarks.userId, userId), eq(notebookMarks.dayId, dayId)));
+
+  return marks.length > 0;
 }
 
 export type GrammarRule = {

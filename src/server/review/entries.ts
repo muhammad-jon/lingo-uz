@@ -1,6 +1,6 @@
 import { createHash } from 'crypto';
 
-import type { Quiz, Words, Dialog, Question } from '../content/format';
+import type { Quiz, Words, Dialog, Notebook, Question } from '../content/format';
 
 // ----------------------------------------------------------------------
 
@@ -67,6 +67,9 @@ export function getEntries({ type, body, data }: SourceItem): ReviewEntry[] {
       entries.push(...scenes.flatMap((scene) => scene.lines.map(entry)));
       if (choice) entries.push(question(choice));
       entries.push(...text(after));
+    } else if (type === 'notebook') {
+      const { copy = [], dictation, own } = data as Notebook;
+      entries.push(...[...copy, ...dictation].map(entry), entry({ ru: own.sample, uz: own.task }));
     } else if (type === 'quiz') {
       entries.push(...(data as Quiz).questions.map(question));
     }
