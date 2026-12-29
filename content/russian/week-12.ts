@@ -133,6 +133,7 @@ export const week12: CourseContent['modules'][number] = {
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('мне', 'menga', { hint: 'mnye', example: 'Да́йте мне во́ду.' }),
               word('тебе́', 'senga', { hint: 'tibye', example: 'Э́то тебе́!' }),
@@ -307,6 +308,7 @@ Solishtiring: **там** (qattiq) — **тебе́** (yumshoq).`,
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('Алло́!', 'Allo!', { hint: 'allo' }),
               word('Слу́шаю вас.', 'Eshitaman.', { hint: 'slushayu vas' }),
@@ -672,6 +674,7 @@ Bitta ism, uch xil oxir!
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('нра́виться', 'yoqmoq', { hint: 'nravitsa', example: 'Мне нра́вится чай.' }),
               word('на́до', "kerak (+ fe'l)", { hint: 'nada', example: 'Нам на́до идти́.' }),
@@ -893,6 +896,7 @@ Bitta ism, uch xil oxir!
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('сообще́ние', 'xabar', { hint: 'saapshyeniye', example: 'Вам сообще́ние.' }),
               word('отве́тить', 'javob bermoq', {
@@ -1158,6 +1162,7 @@ Bitta ism, uch xil oxir!
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('мочь', 'qila olmoq', { hint: 'moch', example: 'Я не могу́ говори́ть.' }),
               word('Вы не могли́ бы…?', '…a olmaysizmi? (juda muloyim)', {
@@ -1605,6 +1610,7 @@ Bu rasmiy sertifikat emas.`,
           goal: 'life',
           body: "Bu 8 ta so'z faqat missiya uchun. Keyingi kunlarda so'ralmaydi.",
           data: {
+            vocab: true,
             words: [
               word('записа́ться', 'yozilmoq (qabulga)', {
                 hint: 'zapisatsa',
@@ -1730,6 +1736,7 @@ Uchalasini **ovozga yozing**, keyin tinglang.
           goal: 'work',
           body: "Bu 8 ta so'z faqat missiya uchun. Keyingi kunlarda so'ralmaydi.",
           data: {
+            vocab: true,
             words: [
               word('по по́воду зака́за', 'buyurtma yuzasidan', { hint: 'pa povadu zakaza' }),
               word('соедини́ть', "bog'lamoq (telefonda)", {

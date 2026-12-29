@@ -222,3 +222,20 @@ export const quizAnswers = pgTable(
     index('quiz_answers_day_idx').on(t.dayId),
   ]
 );
+
+/** O'quvchining so'z takrorlash navbati (words/schedule.ts). Hali takrorlanmagan so'zda qator yo'q. */
+export const wordReviews = pgTable(
+  'word_reviews',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    // Urg'u va tinish belgisisiz ruscha so'z
+    word: text('word').notNull(),
+    // Ketma-ket necha marta bilgan
+    level: integer('level').notNull(),
+    dueOn: date('due_on').notNull(),
+    reviewedAt: timestamp('reviewed_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.word] })]
+);

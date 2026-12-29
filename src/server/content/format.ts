@@ -49,6 +49,8 @@ export const wordsSchema = z
   .object({
     /** Boshida yashiriladigan tomon: "avval o'zingiz ayting" mashqida `ru` */
     hide: z.enum(['none', 'ru', 'uz']).default('none'),
+    /** Lug'at: so'zlar «So'zlarni takrorlash» navbatiga tushadi. Harf va talaffuz mashqiga qo'yilmaydi. */
+    vocab: z.boolean().default(false),
     words: z
       .array(
         z

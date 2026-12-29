@@ -1,0 +1,63 @@
+import 'server-only';
+import { eq, or, and, asc, sql, isNull } from 'drizzle-orm';
+
+import { getDb } from '../db';
+import { requireUser } from '../current-user';
+import { getWordKey, getDueWords } from './schedule';
+import { getTashkentTime } from '../reminders/schedule';
+import { days, courses, modules, dayItems, wordReviews, dayCompletions } from '../db/schema';
+
+import type { Learned } from './schedule';
+import type { Words } from '../content/format';
+
+// ----------------------------------------------------------------------
+
+type Word = Words['words'][number];
+
+export type DueWord = Pick<Word, 'ru' | 'uz' | 'example' | 'audio'> & { key: string };
+
+/** O'quvchi tugatgan kunlardagi lug'atdan bugun takrorlanadigan so'zlar. */
+export async function getReviewQueue(courseSlug: string): Promise<DueWord[]> {
+  const { id: userId, goal } = await requireUser();
+  const db = getDb();
+
+  const [items, states] = await Promise.all([
+    db
+      .select({
+        data: dayItems.data,
+        learnedOn: sql<string>`to_char(${dayCompletions.completedAt} at time zone 'Asia/Tashkent', 'YYYY-MM-DD')`,
+      })
+      .from(dayItems)
+      .innerJoin(days, eq(days.id, dayItems.dayId))
+      .innerJoin(modules, eq(modules.id, days.moduleId))
+      .innerJoin(courses, eq(courses.id, modules.courseId))
+      .innerJoin(
+        dayCompletions,
+        and(eq(dayCompletions.dayId, days.id), eq(dayCompletions.userId, userId))
+      )
+      .where(
+        and(
+          eq(courses.slug, courseSlug),
+          eq(courses.status, 'published'),
+          eq(dayItems.type, 'words'),
+          sql`(${dayItems.data} ->> 'vocab')::boolean`,
+          or(isNull(dayItems.goal), eq(dayItems.goal, goal))
+        )
+      )
+      .orderBy(asc(modules.position), asc(days.position), asc(dayItems.position)),
+    db
+      .select({ word: wordReviews.word, level: wordReviews.level, dueOn: wordReviews.dueOn })
+      .from(wordReviews)
+      .where(eq(wordReviews.userId, userId)),
+  ]);
+
+  const words = items.flatMap(({ data, learnedOn }) =>
+    (data as Words).words.map(
+      (word): Learned<Word> => ({ ...word, learnedOn, key: getWordKey(word.ru) })
+    )
+  );
+
+  return getDueWords(words, states, getTashkentTime(new Date()).today).map(
+    ({ key, ru, uz, example, audio }) => ({ key, ru, uz, example, audio })
+  );
+}

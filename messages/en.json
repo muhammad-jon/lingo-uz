@@ -21,6 +21,7 @@
     "errorNetwork": "Couldn't reach Telegram. Please try again shortly."
   },
   "course": {
+    "words": "Review words: {count}",
     "mistakes": "Review my mistakes: {count}",
     "grammar": "Grammar",
     "grammarHint": "All rules and tables of the course in one place. Tap a rule to open it.",
@@ -166,5 +167,21 @@
     "startBot": "The bot can't message you yet. Open it, press Start, then choose the time again.",
     "openBot": "Open the bot",
     "error": "Couldn't save. Please try again."
+  },
+  "wordReview": {
+    "title": "Word review",
+    "hint": "Say it in Russian out loud, then reveal the answer.",
+    "empty": "No words to review today. Words from a finished lesson appear here the next day.",
+    "left": "Left: {count}",
+    "show": "Show answer",
+    "known": "I knew it",
+    "unknown": "I didn't",
+    "result": "You knew {known} of {total}",
+    "resultAll": "Great! These words will come back later.",
+    "resultHint": "The ones you missed return tomorrow, the rest come back later.",
+    "more": "Keep going: {count} more",
+    "back": "Back to the course",
+    "saveError": "Answers not saved: {count}. Check your connection.",
+    "saveAgain": "Save again"
   }
 }

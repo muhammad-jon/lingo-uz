@@ -123,6 +123,7 @@ export const week3: CourseContent['modules'][number] = {
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('семья́', 'oila', {
                 hint: 'simya',
@@ -368,6 +369,7 @@ Kasbini ham qo'shing: «Он…», «Она́…». Kamida 4 kishi. Bu rasm 7-ku
           minutes: 5,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('мой', 'mening, meniki', { hint: 'moy', example: 'мой стол, моя́ су́мка' }),
               word('твой', 'sening, seniki', { hint: 'tvoy', example: 'Э́то твой телефо́н?' }),
@@ -642,6 +644,7 @@ O'zbekchadagi "sumka**m**, sumka**ng**" qo'shimchasi kerak emas: «моя́ су
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('У меня́ есть…', 'Menda … bor', {
                 hint: 'u minya yest',
@@ -887,6 +890,7 @@ O'zbekchadagi "sumka**m**, sumka**ng**" qo'shimchasi kerak emas: «моя́ су
 
 «-дцать» "tsat" deb aytiladi: «д» eshitilmaydi.`,
           data: {
+            vocab: true,
             words: [
               word('оди́ннадцать', '11', { hint: 'adinnatsat' }),
               word('двена́дцать', '12', { hint: 'dvinatsat' }),
@@ -1207,6 +1211,7 @@ Birinchi urinishdagi vaqtingizni yozib qo'ying, 7-kunda solishtirasiz.`,
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('где', 'qayerda, qani', { hint: 'gdye', example: 'Где мой телефо́н?' }),
               word('здесь', 'bu yerda, shu yerda', {

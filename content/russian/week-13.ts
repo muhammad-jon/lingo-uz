@@ -128,6 +128,7 @@ export const week13: CourseContent['modules'][number] = {
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('голова́', 'bosh', { hint: 'galava', example: 'Голова́ боли́т.' }),
               word('го́рло', 'tomoq', { hint: 'gorla', example: 'У меня́ боли́т го́рло.' }),
@@ -383,6 +384,7 @@ Urg'usiz «о» — "a": **г(а)л(а)ва́**.`,
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('Скажи́те!', 'Ayting!', { hint: 'skajiti', example: 'Скажи́те «а-а-а».' }),
               word('Покажи́те!', "Ko'rsating!", { hint: 'pakajiti', example: 'Покажи́те го́рло.' }),
@@ -595,6 +597,7 @@ Urg'usiz «о» — "a": **г(а)л(а)ва́**.`,
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('медсестра́', 'hamshira', {
                 hint: 'mitsistra',
@@ -892,6 +895,7 @@ Urg'usiz «о» — "a": **г(а)л(а)ва́**.`,
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('лека́рство', 'dori', { hint: 'likarstva', example: 'Э́то хоро́шее лека́рство?' }),
               word('табле́тка', 'tabletka', {
@@ -1197,6 +1201,7 @@ Har safar oxirida: «**Пра́вильно?**»
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('бу́ду', "bo'laman, …aman (kelasi zamon)", {
                 hint: 'budu',
@@ -1628,6 +1633,7 @@ Bu rasmiy sertifikat emas.`,
           goal: 'life',
           body: "Bu 8 ta so'z faqat missiya uchun. Keyingi kunlarda so'ralmaydi. O'zbekistonda tez yordam raqami — **103**.",
           data: {
+            vocab: true,
             words: [
               word('ско́рая по́мощь', 'tez yordam', { hint: 'skoraya pomash' }),
               word('на́сморк', 'tumov', { hint: 'nasmark' }),
@@ -1759,6 +1765,7 @@ Bu rasmiy sertifikat emas.`,
           goal: 'work',
           body: "Bu 8 ta so'z faqat missiya uchun. Keyingi kunlarda so'ralmaydi. O'zbekistonda tez yordam raqami — **103**.",
           data: {
+            vocab: true,
             words: [
               word('тра́вма', 'jarohat', { hint: 'travma' }),
               word('апте́чка', 'dori qutisi', { hint: 'aptyechka', example: 'Где апте́чка?' }),

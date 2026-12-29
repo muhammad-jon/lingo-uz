@@ -131,6 +131,7 @@ export const week11: CourseContent['modules'][number] = {
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('ничего́', 'hech narsa', { hint: 'nichivo', example: 'Здесь ничего́ нет.' }),
               word('никого́', 'hech kim', { hint: 'nikavo', example: 'До́ма никого́ нет.' }),
@@ -379,6 +380,7 @@ Siz bularni bilardingiz: **из** Ташке́нта, **по́сле** рабо�
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('от', '…dan (kimdan)', { hint: 'at', example: 'Письмо́ от бра́та.' }),
               word('до', '…gacha', { hint: 'do', example: 'Мы рабо́таем до ве́чера.' }),
@@ -576,6 +578,7 @@ Siz bularni bilardingiz: **из** Ташке́нта, **по́сле** рабо�
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('во́зраст', 'yosh (necha yoshdaligi)', {
                 hint: 'vozrast',
@@ -889,6 +892,7 @@ Lekin **11, 12, 13, 14** — doim uchinchi guruh: оди́ннадцать ле�
           core: true,
           body: "Oy nomlari sizga tanish. Faqat talaffuz va urg'uga e'tibor bering. Ruschada oylar kichik harf bilan yoziladi.",
           data: {
+            vocab: true,
             words: [
               word('янва́рь, февра́ль', 'yanvar, fevral', { hint: 'yanvar, fivral' }),
               word('март, апре́ль', 'mart, aprel', { hint: 'mart, apryel' }),
@@ -1142,6 +1146,7 @@ Urg'u **oxirida**: январ**я́**, феврал**я́**, сентябр**я�
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('ви́за', 'viza', { hint: 'viza', example: 'У меня́ нет ви́зы.' }),
               word('регистра́ция', "ro'yxatga olish", {
@@ -1604,6 +1609,7 @@ Bu rasmiy sertifikat emas.`,
           goal: 'life',
           body: "Bu 8 ta so'z faqat missiya uchun. Keyingi kunlarda so'ralmaydi.",
           data: {
+            vocab: true,
             words: [
               word('отправи́тель', "jo'natuvchi", { hint: 'atpravityel' }),
               word('получа́тель', 'oluvchi', { hint: 'paluchatyel' }),
@@ -1726,6 +1732,7 @@ Bu rasmiy sertifikat emas.`,
           goal: 'work',
           body: "Bu 8 ta so'z faqat missiya uchun. Keyingi kunlarda so'ralmaydi.",
           data: {
+            vocab: true,
             words: [
               word('отде́л ка́дров', "kadrlar bo'limi", { hint: 'addyel kadraf' }),
               word('оригина́л', 'asl nusxa', { hint: 'ariginal' }),

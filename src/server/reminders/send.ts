@@ -6,7 +6,16 @@ import { getDb } from '../db';
 import { reminderMessage } from './messages';
 import { callTelegram, isUnreachable } from '../telegram/api';
 import { LATE_HOURS, planReminder, getTashkentTime } from './schedule';
-import { days, users, courses, modules, dayItems, quizAnswers, dayCompletions } from '../db/schema';
+import {
+  days,
+  users,
+  courses,
+  modules,
+  dayItems,
+  quizAnswers,
+  wordReviews,
+  dayCompletions,
+} from '../db/schema';
 
 // ----------------------------------------------------------------------
 
@@ -59,7 +68,7 @@ export async function sendDueReminders(appUrl: string, now = new Date()) {
   let sent = 0;
 
   for (const user of due) {
-    const [[completed], [answered]] = await Promise.all([
+    const [[completed], [answered], [reviewed]] = await Promise.all([
       db
         .select({ on: toDate(dayCompletions.completedAt) })
         .from(dayCompletions)
@@ -68,13 +77,17 @@ export async function sendDueReminders(appUrl: string, now = new Date()) {
         .select({ on: toDate(quizAnswers.createdAt) })
         .from(quizAnswers)
         .where(eq(quizAnswers.userId, user.id)),
+      db
+        .select({ on: toDate(wordReviews.reviewedAt) })
+        .from(wordReviews)
+        .where(eq(wordReviews.userId, user.id)),
     ]);
 
     const plan = planReminder({
       today,
       remindedOn: user.remindedOn,
       misses: user.reminderMisses,
-      activeOn: [completed.on, answered.on].filter(Boolean).sort().pop() ?? null,
+      activeOn: [completed.on, answered.on, reviewed.on].filter(Boolean).sort().pop() ?? null,
       doneToday: completed.on === today,
     });
 

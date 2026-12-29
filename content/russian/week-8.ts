@@ -130,6 +130,7 @@ export const week8: CourseContent['modules'][number] = {
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('понеде́льник', 'dushanba', {
                 hint: 'panidyelnik',
@@ -346,6 +347,7 @@ Bu tanish qoida: 7-haftadagi kabi **-а → -у** (ры́ба → ры́бу).
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('час', 'soat (1 soat)', { hint: 'chas', example: 'оди́н час' }),
               word('мину́та', 'daqiqa', { hint: 'minuta', example: 'пять мину́т' }),
@@ -718,6 +720,7 @@ Bu «ты́сяча, ты́сячи, ты́сяч» bilan bir xil naqsh!
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('расписа́ние', 'jadval', {
                 hint: 'raspisaniye',
@@ -934,6 +937,7 @@ Bu «ты́сяча, ты́сячи, ты́сяч» bilan bir xil naqsh!
           minutes: 5,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('уже́', 'allaqachon, endi', { hint: 'uje', example: 'Уже́ де́сять часо́в!' }),
               word('то́лько', 'faqat', { hint: 'tolka', example: 'Я говорю́ то́лько по-узбе́кски.' }),
@@ -1173,6 +1177,7 @@ ${SELF_TEST}`,
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('объявле́ние', "e'lon", {
                 hint: 'abyavlyeniye',
@@ -1707,6 +1712,7 @@ Bu baho o'zingiz uchun. Ona tilida gapiradigan tanishingiz bo'lsa, yozuvni unga 
           goal: 'life',
           body: "Bu 6 ta so'z faqat missiya uchun. Keyingi kunlarda so'ralmaydi.",
           data: {
+            vocab: true,
             words: [
               word('Во ско́лько?', 'Soat nechada?', { hint: 'va skolka' }),
               word('Дава́й встре́тимся!', 'Uchrashaylik!', { hint: 'davay fstryetimsa' }),
@@ -1780,6 +1786,7 @@ Bu baho o'zingiz uchun. Ona tilida gapiradigan tanishingiz bo'lsa, yozuvni unga 
           goal: 'work',
           body: "Bu 6 ta so'z faqat missiya uchun. Keyingi kunlarda so'ralmaydi.",
           data: {
+            vocab: true,
             words: [
               word('Во ско́лько?', 'Soat nechada?', { hint: 'va skolka' }),
               word('Договори́лись!', 'Kelishdik!', { hint: 'dagavarilis' }),

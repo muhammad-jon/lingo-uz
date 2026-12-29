@@ -148,6 +148,7 @@ export const week5: CourseContent['modules'][number] = {
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('жить', 'yashamoq', {
                 hint: 'jit',
@@ -442,6 +443,7 @@ Qoidani hali o'qimang. Avval javob bering.`,
           core: true,
           body: "Har so'z misolda «qayerda?» shaklida ham bor. Ikkalasini birga ayting.",
           data: {
+            vocab: true,
             words: [
               word('остано́вка', 'bekat', { hint: 'astanofka', example: 'Я на остано́вке.' }),
               word('ста́нция', 'stansiya (metro)', { hint: 'stantsiya', example: 'Он на ста́нции.' }),
@@ -707,6 +709,7 @@ Qoidani hali o'qimang. Avval javob bering.`,
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('бли́зко', 'yaqin', { hint: 'bliska', example: 'Ры́нок бли́зко.' }),
               word('напро́тив', "ro'parada", { hint: 'naprotif', example: 'Банк напро́тив.' }),
@@ -931,6 +934,7 @@ O'zbekchada ham shunga o'xshash: "kitob" deb yozamiz, "kitop" deb aytamiz.`,
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('а́дрес', 'manzil', { hint: 'adris', example: 'Вот мой а́дрес.' }),
               word('дом', 'uy, bino', { hint: 'dom', example: 'Дом два́дцать.' }),
@@ -1219,6 +1223,7 @@ Farqi bitta: ruschada **so'z oldin, raqam keyin**. "12-uy" emas, «дом две
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('учи́ться', "o'qimoq (o'quv yurtida)", {
                 hint: 'uchitsa',
@@ -1654,6 +1659,7 @@ Bu rasmiy sertifikat emas.`,
           goal: 'life',
           body: "Bu 8 ta so'z faqat missiya uchun. Keyingi kunlarda so'ralmaydi.",
           data: {
+            vocab: true,
             words: [
               word('доста́вка', 'yetkazib berish', { hint: 'dastafka' }),
               word('курье́р', 'kuryer', { hint: 'kuryer' }),
@@ -1779,6 +1785,7 @@ Bu rasmiy sertifikat emas.`,
           goal: 'work',
           body: "Bu 8 ta so'z faqat missiya uchun. Keyingi kunlarda so'ralmaydi.",
           data: {
+            vocab: true,
             words: [
               word('коридо́р', "yo'lak", { hint: 'karidor', example: 'Туале́т в коридо́ре.' }),
               word('ле́стница', 'zina', { hint: 'lyesnitsa', example: '«т» aytilmaydi' }),

@@ -64,6 +64,13 @@
       "when": 1798523478637,
       "tag": "0008_reminders",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798523826693,
+      "tag": "0009_word_reviews",
+      "breakpoints": true
     }
   ]
 }

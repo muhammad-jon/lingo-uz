@@ -124,6 +124,7 @@ export const week6: CourseContent['modules'][number] = {
           core: true,
           body: "Lug'atda sifat **он** shaklida turadi. Juft-juft yodlang: yangi — eski, katta — kichik.",
           data: {
+            vocab: true,
             words: [
               word('како́й', 'qanday, qaysi', { hint: 'kakoy', example: 'Како́й э́то дом?' }),
               word('но́вый', 'yangi', { hint: 'noviy', example: 'но́вый телефо́н' }),
@@ -293,6 +294,7 @@ Sifat gap oxirida ham turadi: «Ко́мната **но́вая**» — Xona yan
           core: true,
           body: "Har so'zni o'rganganda uyingizdagi shu narsaga **qarang yoki qo'l tekkizing**.",
           data: {
+            vocab: true,
             words: [
               word('крова́ть', 'karavot (она́)', { hint: 'kravat', example: 'больша́я крова́ть' }),
               word('стул', 'stul', { hint: 'stul', example: 'но́вый стул' }),
@@ -651,6 +653,7 @@ Sifat gap oxirida ham turadi: «Ко́мната **но́вая**» — Xona yan
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('э́тот', 'bu', { hint: 'etat', example: 'э́тот дом' }),
               word('тот', 'anavi', { hint: 'tot', example: 'тот дом' }),
@@ -884,6 +887,7 @@ Sifat gap oxirida ham turadi: «Ко́мната **но́вая**» — Xona yan
           core: true,
           body: `Naqshni toping: **пять** + деся́т, **шесть** + деся́т… Faqat 40 va 90 boshqacha.`,
           data: {
+            vocab: true,
             words: [
               word('три́дцать', '30', { hint: 'tritsat' }),
               word('со́рок', '40 (alohida yodlang)', { hint: 'sorak' }),
@@ -1167,6 +1171,7 @@ Javob: buvisi! 60 + 40 = 100.`,
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('хозя́ин', 'uy egasi (erkak)', { hint: 'xazyain', example: 'Кто здесь хозя́ин?' }),
               word('хозя́йка', 'uy egasi (ayol)', {
@@ -1413,6 +1418,7 @@ Suhbatni ovozga yozib oling.`,
           core: true,
           body: "Rang ham sifat: **кра́сная** су́мка, **кра́сное** окно́. Ko'k uchun oxiri sal boshqacha: си́н**ий**, си́н**яя**, си́н**ее**.",
           data: {
+            vocab: true,
             words: [
               word('кра́сный', 'qizil', { hint: 'krasniy', example: 'кра́сная маши́на' }),
               word('си́ний', "ko'k", { hint: 'siniy', example: 'си́няя су́мка' }),
@@ -1575,6 +1581,7 @@ Bu rasmiy sertifikat emas.`,
           goal: 'life',
           body: "Bu 8 ta so'z faqat missiya uchun. Keyingi kunlarda so'ralmaydi.",
           data: {
+            vocab: true,
             words: [
               word('объявле́ние', "e'lon", { hint: 'abyavlyeniye' }),
               word('сдаётся', 'ijaraga beriladi', {
@@ -1694,6 +1701,7 @@ E'lon topolmasangiz, yuqoridagi testdagisini oling.
           goal: 'work',
           body: "Bu 8 ta so'z faqat missiya uchun. Keyingi kunlarda so'ralmaydi.",
           data: {
+            vocab: true,
             words: [
               word('кондиционе́р', 'konditsioner', { hint: 'kanditsianer' }),
               word('ла́мпа', 'lampa', { hint: 'lampa' }),

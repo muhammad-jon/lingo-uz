@@ -126,6 +126,7 @@ export const week4: CourseContent['modules'][number] = {
           core: true,
           body: "Lug'atda fe'l **-ть** bilan turadi: рабо́тать — ishla**moq**.",
           data: {
+            vocab: true,
             words: [
               word('рабо́тать', 'ishlamoq', {
                 hint: 'rabotat',
@@ -407,6 +408,7 @@ Birinchi gapi **juda tez**. Tushunmasangiz, xavotir olmang: Jasur ham tushunmadi
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('говори́ть', 'gapirmoq', { hint: 'gavarit', example: 'Вы говори́те по-ру́сски?' }),
               word('по-ру́сски', 'ruscha', {
@@ -529,6 +531,7 @@ Lekin "rus tili" (ot) — **ру́сский язы́к**. "Rus tilida gapiraman
           minutes: 4,
           body: "Bularni o'ylamasdan aytadigan bo'ling. Har birini 5 martadan, ovoz chiqarib. Telefoningizga ham yozib qo'ying.",
           data: {
+            vocab: true,
             hide: 'uz',
             words: [
               word('Извини́те, я не понима́ю.', 'Kechirasiz, tushunmadim.'),
@@ -645,6 +648,7 @@ Lekin "rus tili" (ot) — **ру́сский язы́к**. "Rus tilida gapiraman
           core: true,
           body: "Har so'zni harakat bilan ayting: читать — kitob ushlagandek, слушать — quloqqa qo'l. Harakat bilan aytilgan so'z yaxshiroq esda qoladi.",
           data: {
+            vocab: true,
             words: [
               word('чита́ть', "o'qimoq (kitob)", {
                 hint: 'chitat',
@@ -956,6 +960,7 @@ Bilmasangiz: «Я не зна́ю, что он де́лает.»`,
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('когда́', 'qachon', { hint: 'kagda', example: 'Когда́ вы рабо́таете?' }),
               word('почему́', 'nega', { hint: 'pachimu', example: 'Почему́ он не рабо́тает?' }),
@@ -1258,6 +1263,7 @@ Tekshiring: har fe'l «я» bilan **-ю** ga tugaydimi? «потому что» 
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('колле́га', 'hamkasb (erkak ham, ayol ham)', {
                 hint: 'kalyega',

@@ -114,6 +114,7 @@ export const week9: CourseContent['modules'][number] = {
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('позавчера́', "avvalgi kun, o'tgan kuni", {
                 hint: 'pazafchira',
@@ -371,6 +372,7 @@ Hozirgi zamonda 6 ta oxir bor edi, bu yerda 4 ta. O'tgan zamon — **osonroq**!
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('ви́деть', "ko'rmoq", {
                 hint: 'vidit',
@@ -589,6 +591,7 @@ Hozirgi zamonda 6 ta oxir bor edi, bu yerda 4 ta. O'tgan zamon — **osonroq**!
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('буди́льник', 'budilnik', { hint: 'budilnik', example: 'Где мой буди́льник?' }),
               word('просыпа́ться', "uyg'onmoq", {
@@ -895,6 +898,7 @@ Hozirgi zamonda 6 ta oxir bor edi, bu yerda 4 ta. O'tgan zamon — **osonroq**!
           core: true,
           body: "Oxirgi olti so'z — tayyor o'tgan zamon shakllari. Ayollar **-а** qo'shadi: уста́л → уста́л**а**.",
           data: {
+            vocab: true,
             words: [
               word('Что случи́лось?', "Nima bo'ldi?", { hint: 'shto sluchilas' }),
               word('снача́ла', 'avval', { hint: 'snachala', example: 'Снача́ла чай, пото́м рабо́та.' }),
@@ -1170,6 +1174,7 @@ Hozirgi zamonda 6 ta oxir bor edi, bu yerda 4 ta. O'tgan zamon — **osonroq**!
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('интере́сно', 'qiziqarli', {
                 hint: 'intiryesna',
@@ -1590,6 +1595,7 @@ Bu rasmiy sertifikat emas.`,
           goal: 'life',
           body: "Bu 8 ta so'z faqat missiya uchun. Keyingi kunlarda so'ralmaydi.",
           data: {
+            vocab: true,
             words: [
               word('на выходны́х', 'dam olish kunlari', { hint: 'na vixadnix' }),
               word('в гостя́х', 'mehmonda', { hint: 'v gastyax', example: 'Мы бы́ли в гостя́х.' }),
@@ -1711,6 +1717,7 @@ Bu rasmiy sertifikat emas.`,
           goal: 'work',
           body: "Bu 8 ta so'z faqat missiya uchun. Keyingi kunlarda so'ralmaydi.",
           data: {
+            vocab: true,
             words: [
               word('отчёт', 'hisobot', { hint: 'atchot' }),
               word('пробле́ма', 'muammo', { hint: 'prablema', example: 'Была́ пробле́ма.' }),

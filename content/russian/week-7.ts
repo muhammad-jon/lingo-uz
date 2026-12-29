@@ -133,6 +133,7 @@ export const week7: CourseContent['modules'][number] = {
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('хлеб', 'non', { hint: 'xlep', example: 'чёрный хлеб — qora non' }),
               word('молоко́', 'sut', { hint: 'malako', example: 'холо́дное молоко́' }),
@@ -377,6 +378,7 @@ Bu sizga tanish: он говор**и́т**, они́ говор**я́т**.
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('хоте́ть', 'xohlamoq', { hint: 'xatyet', example: 'Я хочу́ чай.' }),
               word('да́йте', 'bering', { hint: 'dayti', example: 'Да́йте, пожа́луйста, рис.' }),
@@ -624,6 +626,7 @@ Bu sizga tanish: он говор**и́т**, они́ говор**я́т**.
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('две́сти', '200', { hint: 'dvyesti' }),
               word('три́ста', '300', { hint: 'trista' }),
@@ -820,6 +823,7 @@ Endi mahsulot va narxni o'zgartirib, yana ikki marta: **ку́рица**, **я́
           core: true,
           body: '**Плов** va **шашлы́к** ham menyuda: ularni tarjima qilish shart emas!',
           data: {
+            vocab: true,
             words: [
               word('есть', 'yemoq', { hint: 'yest', example: "Я ем суп. — Sho'rva yeyapman." }),
               word('пить', 'ichmoq', { hint: 'pit', example: 'Я пью чай. — Choy ichyapman.' }),
@@ -1086,6 +1090,7 @@ Hisobni ruscha ayting. Masalan: плов + салат = **пятьдеся́т �
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('килогра́мм', 'kilogramm (qisqasi: кило́)', {
                 hint: 'kilagram',
@@ -1501,6 +1506,7 @@ Bu rasmiy sertifikat emas.`,
           goal: 'life',
           body: "Bu 8 ta so'z faqat missiya uchun. Keyingi kunlarda so'ralmaydi.",
           data: {
+            vocab: true,
             words: [
               word('виногра́д', 'uzum', { hint: 'vinagrat' }),
               word('арбу́з', 'tarvuz', { hint: 'arbus' }),
@@ -1632,6 +1638,7 @@ Bu rasmiy sertifikat emas.`,
           goal: 'work',
           body: "Bu 8 ta so'z faqat missiya uchun. Keyingi kunlarda so'ralmaydi.",
           data: {
+            vocab: true,
             words: [
               word('меню́', "menyu (o'zgarmaydi)", {
                 hint: 'minyu',

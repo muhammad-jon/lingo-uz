@@ -141,6 +141,7 @@ export const week2: CourseContent['modules'][number] = {
           minutes: 7,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('он', 'u (erkak kishi)', { hint: 'on', example: 'Он гость. — U mehmon.' }),
               word('она́', 'u (ayol kishi)', { hint: 'ana', example: 'Она́ студе́нтка. — U talaba.' }),
@@ -399,6 +400,7 @@ Javob: 1) Нет, не. 2) Нет, не.`,
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('отку́да', 'qayerdan', { hint: 'atkuda', example: 'Отку́да вы? — Qayerdansiz?' }),
               word('из', '-dan (shahar, davlatdan)', { hint: 'iz', example: 'Я из Кока́нда.' }),
@@ -630,6 +632,7 @@ Ro'yxatda shahringiz bo'lmasa, «Я из Узбекиста́на» deng.`,
           core: true,
           body: "Uchtadan o'rganing: tinglang → takrorlang → yashirib ayting. Barmoq bilan sanash yordam beradi.",
           data: {
+            vocab: true,
             words: [
               word('ноль', '0', { hint: 'nol' }),
               word('оди́н', '1', { hint: 'adin' }),
@@ -910,6 +913,7 @@ Bilib qo'ying: hozircha har raqamni **bittadan** aytasiz. Ruslar odatda juftlab 
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('Как тебя́ зову́т?', "Isming nima? (do'stona)", {
                 hint: 'kak tibya zavut',
@@ -977,6 +981,7 @@ Eslatma: rasmiy hujjatda ism va familiyangiz pasportdagidek yoziladi.`,
           minutes: 4,
           body: 'Eng yaxshisidan yomonigacha. Har birini tinglang, ohangiga taqlid qiling. Bugungi holatingiz qaysi biri?',
           data: {
+            vocab: true,
             words: [
               word('Отли́чно!', "A'lo! 😄"),
               word('Хорошо́.', 'Yaxshi. 🙂'),
@@ -1177,6 +1182,7 @@ Eslatma: rasmiy hujjatda ism va familiyangiz pasportdagidek yoziladi.`,
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('врач', 'shifokor', { hint: 'vrach', example: 'Ви́ктор — врач.' }),
               word('учи́тель', "o'qituvchi", {

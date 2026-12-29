@@ -21,6 +21,7 @@
     "errorNetwork": "Telegram bilan bog'lanib bo'lmadi. Birozdan keyin qayta urinib ko'ring."
   },
   "course": {
+    "words": "So'zlarni takrorlash: {count} ta",
     "mistakes": "Xatolarimni takrorlash: {count} ta savol",
     "grammar": "Grammatika",
     "grammarHint": "Kursning barcha qoidalari va jadvallari bir joyda. Kerakli qoidani bosing.",
@@ -166,5 +167,21 @@
     "startBot": "Bot sizga hali yoza olmaydi. Botni ochib, Start bosing, keyin vaqtni qayta tanlang.",
     "openBot": "Botni ochish",
     "error": "Saqlab bo'lmadi. Qayta urinib ko'ring."
+  },
+  "wordReview": {
+    "title": "So'zlarni takrorlash",
+    "hint": "Ruschasini ovoz chiqarib ayting, keyin javobni oching.",
+    "empty": "Bugun takrorlaydigan so'z yo'q. Dars tugatilgach, uning so'zlari ertasiga shu yerda chiqadi.",
+    "left": "Qoldi: {count}",
+    "show": "Javobni ochish",
+    "known": "Bildim",
+    "unknown": "Bilmadim",
+    "result": "{total} tadan {known} tasini bildingiz",
+    "resultAll": "Zo'r! Bu so'zlar endi kechroq qaytadi.",
+    "resultHint": "Bilmaganlaringiz ertaga yana chiqadi, qolganlari kechroq qaytadi.",
+    "more": "Davom etish: yana {count} ta bor",
+    "back": "Kursga qaytish",
+    "saveError": "{count} ta javob saqlanmadi. Internetni tekshiring.",
+    "saveAgain": "Qayta saqlash"
   }
 }

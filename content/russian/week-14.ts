@@ -126,6 +126,7 @@ export const week14: CourseContent['modules'][number] = {
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('стать', "bo'lmoq (kimdir bo'lib yetishmoq)", {
                 hint: 'stat',
@@ -311,6 +312,7 @@ Urg'u qo'shimchaga tushsa, aniq eshitiladi: врач**о́м** → "vrach**om**"
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('с', 'bilan', { hint: 's', example: 'чай с лимо́ном', audio: 'с лимо́ном' }),
               word('кома́нда', 'jamoa', { hint: 'kamanda', example: 'У нас хоро́шая кома́нда.' }),
@@ -661,6 +663,7 @@ Ko'pincha old qo'shimcha qo'shiladi, ba'zan esa so'zning o'zi o'zgaradi. Juftni 
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('сде́лать', "qilib bo'lmoq", { hint: 'zdelat', example: 'Я всё сде́лал.' }),
               word('прочита́ть', "o'qib chiqmoq", {
@@ -887,6 +890,7 @@ Ko'pincha old qo'shimcha qo'shiladi, ba'zan esa so'zning o'zi o'zgaradi. Juftni 
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('Я сде́лаю.', 'Qilaman (va tugataman).', {
                 hint: 'ya zdelayu',
@@ -1180,6 +1184,7 @@ Qo'shimchalar tanish: сде́ла**ю**, сде́ла**ешь**, сде́ла**
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('уме́ть', "bilmoq, qo'lidan kelmoq", {
                 hint: 'umet',
@@ -1625,6 +1630,7 @@ Bu rasmiy sertifikat emas.`,
           goal: 'life',
           body: "Bu 8 ta so'z faqat missiya uchun. Keyingi kunlarda so'ralmaydi.",
           data: {
+            vocab: true,
             words: [
               word('ма́стер', 'usta', { hint: 'mastir' }),
               word('сле́сарь', 'santexnik', { hint: 'slyesar' }),
@@ -1764,6 +1770,7 @@ Bu rasmiy sertifikat emas.`,
           goal: 'work',
           body: "Bu 8 ta so'z faqat missiya uchun. Keyingi kunlarda so'ralmaydi.",
           data: {
+            vocab: true,
             words: [
               word('трудово́й догово́р', 'mehnat shartnomasi', { hint: 'trudavoy dagavor' }),
               word('официа́льно', 'rasman', {

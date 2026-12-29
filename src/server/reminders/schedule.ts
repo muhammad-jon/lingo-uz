@@ -22,7 +22,7 @@ type State = {
   remindedOn: string | null;
   /** Javobsiz qolgan eslatmalar soni */
   misses: number;
-  /** Oxirgi marta dars tugatilgan yoki test yechilgan kun */
+  /** Oxirgi marta dars tugatilgan, test yechilgan yoki so'z takrorlangan kun */
   activeOn: string | null;
   doneToday: boolean;
 };

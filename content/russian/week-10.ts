@@ -123,6 +123,7 @@ export const week10: CourseContent['modules'][number] = {
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('идти́', 'bormoq, ketmoq (piyoda)', { hint: 'itti', example: 'Я иду́ в банк.' }),
               word('иска́ть', 'qidirmoq', { hint: 'iskat', example: 'Я ищу́ ключ.' }),
@@ -321,6 +322,7 @@ export const week10: CourseContent['modules'][number] = {
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('е́хать', 'bormoq, ketmoq (transportda)', {
                 hint: 'yexat',
@@ -713,6 +715,7 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('ходи́ть', 'borib turmoq (piyoda)', { hint: 'xadit', example: 'Я хожу́ в парк.' }),
               word('е́здить', 'borib turmoq (transportda)', {
@@ -912,6 +915,7 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('пря́мо', "to'g'riga", { hint: 'pryama', example: 'Иди́те пря́мо.' }),
               word('нале́во', 'chapga', {
@@ -1225,6 +1229,7 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
           core: true,
           body: "Oxirgi to'rtta fe'l — tayyor shakllar: bitta natijali harakat. Qoidasi 14- va 15-haftalarda.",
           data: {
+            vocab: true,
             words: [
               word('Мне ну́жно в центр.', 'Menga markazga (borish) kerak.', {
                 hint: 'mnye nujna f tsentr',
@@ -1678,6 +1683,7 @@ Bu rasmiy sertifikat emas.`,
           goal: 'life',
           body: "Bu 8 ta so'z faqat missiya uchun. Keyingi kunlarda so'ralmaydi.",
           data: {
+            vocab: true,
             words: [
               word('про́бка', 'tirbandlik', { hint: 'propka' }),
               word('бага́жник', 'yukxona (mashinada)', { hint: 'bagajnik' }),
@@ -1805,6 +1811,7 @@ Bu rasmiy sertifikat emas.`,
           goal: 'work',
           body: "Bu 8 ta so'z faqat missiya uchun. Keyingi kunlarda so'ralmaydi.",
           data: {
+            vocab: true,
             words: [
               word('командиро́вка', 'ish safari', { hint: 'kamandirofka' }),
               word('груз', 'yuk (tashiladigan)', { hint: 'grus' }),

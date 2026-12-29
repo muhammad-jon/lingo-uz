@@ -269,6 +269,7 @@ Kechqurun. «Chinor» xostelidagi kichkina xona. Jasur charchagan. Birdan… esh
           core: true,
           body: `"Mitro", "ristaran" — nega "metro", "restoran" emas? Rus tilida urg'u tushmagan unli kuchsiz aytiladi. Buni hozircha qoida sifatida yodlamang — ovozga quloq soling va takrorlang.`,
           data: {
+            vocab: true,
             words: [
               {
                 ru: 'метро́',
@@ -644,6 +645,7 @@ Jasur bitta so'z bilan gapiryapti: «Па́спорт?», «Вода́?» — ho
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               { ru: 'да', uz: 'ha', hint: 'da', example: 'Тури́ст? — Да.', audio: say('да') },
               {
@@ -1072,6 +1074,7 @@ O'qituvchi faqat ruscha, juda sekin gapiradi va rasm chizadi. Siz allaqachon bil
 - «Как дела́?» ga yangi javob: «Хорошо́!» (yaxshi).
 - «магази́н» — do'kon. O'zbekchadagi "magazin" (do'kon) bilan bir xil ildiz.`,
           data: {
+            vocab: true,
             words: [
               { ru: 'я', uz: 'men', hint: 'ya', example: 'Я Жасу́р.', audio: say('я') },
               {
@@ -1583,6 +1586,7 @@ O'qing: **ЧАЙ · ЧТО · КЛЮЧ · КОФЕ · ЦЕНТР · ЕЩЁ · Т
           body: `- «что» yozilishi "chto", aytilishi **"shto"**.
 - «пожа́луйста» da «уй» deyarli eshitilmaydi: **"pa-JA-lus-ta"**.`,
           data: {
+            vocab: true,
             words: [
               { ru: 'что', uz: 'nima', hint: 'shto', example: 'Что э́то?', audio: say('что') },
               {
@@ -2080,6 +2084,7 @@ Tabriklaymiz — siz endi har qanday ruscha so'zni harfma-harf o'qiy olasiz.`,
           core: true,
           body: `Endi «Как дела́?» ga uchta javobingiz bor: **Су́пер!** (zo'r) → **Хорошо́.** (yaxshi) → **Норма́льно.** (yomon emas). «Здра́вствуйте» — kunning istalgan vaqtida to'g'ri keladi.`,
           data: {
+            vocab: true,
             words: [
               {
                 ru: 'До́брое у́тро!',

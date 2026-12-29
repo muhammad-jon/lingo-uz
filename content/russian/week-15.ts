@@ -121,6 +121,7 @@ export const week15: CourseContent['modules'][number] = {
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('пого́да', 'ob-havo', { hint: 'pagoda', example: 'Кака́я сего́дня пого́да?' }),
               word('хо́лодно', 'sovuq', { hint: 'xoladna', example: 'Сего́дня хо́лодно.' }),
@@ -374,6 +375,7 @@ Ruschada yomg'ir va qor "**yuradi**": **идёт** дождь, **идёт** сн
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('дава́й, дава́йте', 'kel, keling (…aylik)', {
                 hint: 'davay, davayti',
@@ -600,6 +602,7 @@ Ruschada yomg'ir va qor "**yuradi**": **идёт** дождь, **идёт** сн
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('спорт', 'sport', { hint: 'sport', example: 'Я люблю́ спорт.' }),
               word('футбо́л', 'futbol', { hint: 'fudbol', example: 'Мы игра́ем в футбо́л.' }),
@@ -890,6 +893,7 @@ Ruschada yomg'ir va qor "**yuradi**": **идёт** дождь, **идёт** сн
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('е́сли', 'agar', { hint: 'yesli', example: 'Е́сли хо́чешь, пойдём.' }),
               word('что', "…ki, …ligini (bog'lovchi)", {
@@ -1143,6 +1147,7 @@ O'zbekcha "-sa" bitta qo'shimcha, ruschada esa alohida so'z + kelasi zamon.
           minutes: 6,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('приходи́ть', 'kelmoq (piyoda)', {
                 hint: 'prixadit',
@@ -1577,6 +1582,7 @@ Bu rasmiy sertifikat emas.`,
           goal: 'life',
           body: "Bu 8 ta so'z faqat missiya uchun. Keyingi kunlarda so'ralmaydi.",
           data: {
+            vocab: true,
             words: [
               word('пикни́к', 'piknik', { hint: 'piknik' }),
               word('шашлы́к', 'shashlik', { hint: 'shashlik' }),
@@ -1701,6 +1707,7 @@ Bu rasmiy sertifikat emas.`,
           goal: 'work',
           body: "Bu 8 ta so'z faqat missiya uchun. Keyingi kunlarda so'ralmaydi.",
           data: {
+            vocab: true,
             words: [
               word('совеща́ние', "yig'ilish, majlis", { hint: 'savishaniye' }),
               word('перенести́', "ko'chirmoq (boshqa kunga)", {

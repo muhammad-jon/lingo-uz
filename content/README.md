@@ -14,6 +14,10 @@ Har bir kurs bitta `.ts` fayl va `course` ni eksport qiladi (`CourseContent`, qa
 - Bor fayl qayta yozilmaydi. Jonli ovoz yozilsa, shu nom bilan ustiga qo'ying. Qayta yaratish uchun faylni o'chiring.
 - Sintezator xato o'qiydigan so'zlar: `scripts/audio/generate.py` dagi `FIXES`.
 
+## Lug'at
+
+Yangi so'zlar ro'yxatida `data: { vocab: true, words: [...] }` yozing: kun tugatilgach, so'zlar «So'zlarni takrorlash» navbatiga tushadi. Harf, talaffuz va gap mashqlariga qo'ymang.
+
 ## Yozma javobli savol
 
 Testda `options`/`answer` o'rniga `accept: ['де́вять', '9']` yozilsa, o'quvchi javobni o'zi yozadi. Birinchisi namuna sifatida ko'rsatiladi. Katta harf, urg'u, ё/е va tinish belgisi farq qilmaydi. Tayyor yordamchilar: `content/russian/helpers.ts`.

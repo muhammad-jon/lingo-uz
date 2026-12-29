@@ -51,6 +51,7 @@ export const week16: CourseContent['modules'][number] = {
           core: true,
           body: "Rasmiy sinovda ko'rsatmalar ruscha yoziladi. Shu beshta so'zni bilsangiz, vazifani tushunasiz.",
           data: {
+            vocab: true,
             words: [
               word('зада́ние', 'topshiriq, mashq', {
                 hint: 'zadaniye',
@@ -328,6 +329,7 @@ Ovozga yozing. Keyin tinglab, faqat **bitta** narsani tuzating va qayta ayting.
           minutes: 3,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('Напиши́те!', 'Yozing!', {
                 hint: 'napishiti',
@@ -634,6 +636,7 @@ Ovozga yozing.
           minutes: 3,
           core: true,
           data: {
+            vocab: true,
             words: [
               word('экза́мен', 'imtihon', { hint: 'ekzamin', example: 'За́втра экза́мен.' }),
               word('у́ровень', 'daraja', {

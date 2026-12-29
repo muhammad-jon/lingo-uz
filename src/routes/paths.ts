@@ -7,6 +7,7 @@ export const paths = {
     results: '/dashboard/results',
     course: (slug: string) => `/dashboard/courses/${slug}`,
     grammar: (slug: string) => `/dashboard/courses/${slug}/grammar`,
+    words: (slug: string) => `/dashboard/courses/${slug}/words`,
     mistakes: (slug: string) => `/dashboard/courses/${slug}/mistakes`,
     day: (slug: string, day: string) => `/dashboard/courses/${slug}/${day}`,
   },
