@@ -28,6 +28,7 @@ export const itemType = pgEnum('item_type', [
   'grammar',
   'notebook',
   'drill',
+  'build',
 ]);
 
 const createdAt = timestamp('created_at', { withTimezone: true }).notNull().defaultNow();

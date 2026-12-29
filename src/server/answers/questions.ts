@@ -4,8 +4,8 @@ import type { Quiz, Dialog, Question } from '../content/format';
 
 // ----------------------------------------------------------------------
 
-/** Izohdan tashqari hammasi: izoh tuzatilsa natijalar saqlanadi, savol o'zgarsa yangi savol. */
-export function getQuestionKey({ explanation, ...question }: Question) {
+/** Izoh va bezakdan tashqari hammasi: izoh tuzatilsa natijalar saqlanadi, savol o'zgarsa yangi savol. */
+export function getQuestionKey({ explanation, sign, ...question }: Question) {
   const sorted = Object.entries(question)
     .filter(([, value]) => value !== undefined)
     // jsonb kalitlar tartibini o'zgartirishi mumkin

@@ -75,7 +75,8 @@
     "unmarkItem": "Remove the mark",
     "itemsProgress": "Done: {done} / {total}",
     "markError": "The mark wasn't saved. Check your connection.",
-    "continue": "Continue"
+    "continue": "Continue",
+    "build": "Build a sentence"
   },
   "goal": {
     "title": "Why do you need Russian?",
@@ -99,7 +100,8 @@
     "listen": "1. Listen",
     "text": "2. Text",
     "translation": "3. Translation",
-    "choice": "What does Jasur say?"
+    "choice": "What does Jasur say?",
+    "role": "Play a role"
   },
   "quiz": {
     "saveError": "Your result wasn't saved. Check your connection.",
@@ -109,7 +111,9 @@
     "check": "Check answers",
     "result": "Score: {correct} / {total}",
     "retry": "Try again",
-    "correctAnswer": "Correct answer: {answer}."
+    "correctAnswer": "Correct answer: {answer}.",
+    "repeat": "Review these:",
+    "repeatDay": "Day {day}. {title} (mistakes: {count})"
   },
   "error": {
     "title": "Something went wrong",
@@ -224,5 +228,35 @@
     "next": "Next",
     "result": "First try: {correct} / {total}",
     "retry": "Start over"
+  },
+  "build": {
+    "answer": "Your sentence",
+    "words": "Words",
+    "check": "Check",
+    "show": "Show the answer",
+    "right": "Correct!",
+    "wrong": "Not yet. Tap a word to put it back.",
+    "next": "Next",
+    "result": "First try: {correct} / {total}",
+    "retry": "Start over"
+  },
+  "recorder": {
+    "start": "Record my voice",
+    "stop": "Stop",
+    "again": "Record again",
+    "mine": "My voice",
+    "compare": "Compare",
+    "download": "Download",
+    "error": "The microphone didn't open. Allow microphone access in your browser or use your phone's recorder."
+  },
+  "role": {
+    "choose": "Whose lines will you say?",
+    "start": "Start",
+    "close": "Back to the dialogue",
+    "you": "You ({name})",
+    "check": "I said it, check",
+    "next": "Continue",
+    "finished": "That's the end. Try another role too.",
+    "again": "Once more"
   }
 }

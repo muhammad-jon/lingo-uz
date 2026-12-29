@@ -26,6 +26,13 @@ Testda `options`/`answer` o'rniga `accept: ['де́вять', '9']` yozilsa, o'q
 
 `type: 'drill', data: drill('ша ща', [['ща', 'Ш Щ']])` (`content/russian/drill.ts`): bo'g'inlarni o'qib tekshirish, keyin eshitib harfni topish. To'g'ri javob aytilgan bo'g'indan topiladi, shuning uchun variantlardan faqat bittasi unda bo'lsin.
 
+## Gap tuzish, ko'cha yozuvi, ovoz yozish
+
+- `type: 'build', data: build([['Bu — mushuk.', 'Э́то кот.', { extra: 'я' }]])` (`content/russian/build.ts`). Boshqa tartib ham to'g'ri bo'lsa, `also` ga yozing.
+- So'zlar ro'yxatida `look: 'signs'` va har so'zda `sign: 'red'`: peshtaxta ko'rinishi. Savolda: `sign: { text: 'МЕТРО', tone: 'red' }`.
+- `record: true`: har gap tagida ovoz yozish tugmasi.
+- Hafta nazoratida izoh oxiriga `(3-kun)` deb yozing: xato qilgan o'quvchiga shu kun takrorga tavsiya qilinadi.
+
 ## Bajarildi belgisi
 
 Har mashg'ulotning belgisi uning turi va sarlavhasiga bog'langan: sarlavha o'zgarsa, belgi yo'qoladi. Bir kunda ikkita bir xil tur va sarlavha bo'lmasin. `minutes` yozilmagan mashg'ulot ixtiyoriy hisoblanadi va yig'ilgan holda chiqadi.

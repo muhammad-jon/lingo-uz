@@ -2,6 +2,7 @@ import type { CourseContent } from '../../src/server/content/format';
 
 import { say } from './voice';
 import { drill } from './drill';
+import { build } from './build';
 
 // ----------------------------------------------------------------------
 
@@ -84,26 +85,30 @@ export const week1: CourseContent['modules'][number] = {
           data: {
             questions: [
               {
-                question: "Ko'chada yozuv: МЕТРО. Bu nima?",
+                question: "Ko'chada shu yozuv. Bu nima?",
+                sign: { text: 'МЕТРО', tone: 'red' },
                 options: ['Metro', 'Maktab', 'Bozor'],
                 answer: 0,
                 explanation: 'М-Е-Т-Р-О. Faqat bitta ayyor harf bor: Р — bu "r".',
               },
               {
-                question: 'Yozuv: РЕСТОРАН. Bu nima?',
+                question: 'Bu yozuv-chi?',
+                sign: { text: 'РЕСТОРАН', tone: 'dark' },
                 options: ['Dorixona', 'Restoran', '"Pektopah" degan joy'],
                 answer: 1,
                 explanation:
                   'Lotincha o\'qisangiz "PECTOPAH" chiqadi — bu eng mashhur xato. Ruschada Р = r, С = s, Н = n.',
               },
               {
-                question: 'Yozuv: КАССА. Bu nima?',
+                question: 'Vokzalda shu yozuv. Bu nima?',
+                sign: { text: 'КАССА', tone: 'white' },
                 options: ['Kafe', 'Kassa', 'Kacha'],
                 answer: 1,
                 explanation: 'С — bu "s".',
               },
               {
-                question: 'Yozuv: ТЕАТР. Bu nima?',
+                question: 'Bu qaysi joy?',
+                sign: { text: 'ТЕАТР', tone: 'blue' },
                 options: ['Traktor', 'Tort', 'Teatr'],
                 answer: 2,
                 explanation: "Ko'rdingizmi? Siz allaqachon ruscha o'qiyapsiz.",
@@ -668,7 +673,7 @@ Administrator Lena hali kelmagan. Jasur yolg'iz. U kecha Lenadan uchta so'z o'rg
               explanation:
                 '«Как дела́?» — "Ishlar qalay?". Javob: «Су́пер!» (zo\'r). «Пока́» — xayrlashuv.',
             },
-            after: `**Rol almashing.** Dialogni ikkinchi marta tinglaganda Jasur o'rnida o'zingiz ayting. Uchinchi marta — Dima o'rnida.
+            after: `**Rol almashing.** «Rolda gapirish» ni bosing: Jasur o'rnida o'zingiz ayting. Keyin Dima o'rnida.
 
 Jasur bitta so'z bilan gapiryapti: «Па́спорт?», «Вода́?» — hozircha shu ham yetadi, uni tushunishdi. Lekin diqqat: «Приве́т» faqat do'stlar va tengdoshlar orasida aytiladi. Mehmonga shunday deyish to'g'rimi? Buni Jasur shu hafta oxirida biladi.`,
           },
@@ -1236,7 +1241,7 @@ Tuzib bo'lgach, xulosani o'qing:
         {
           type: 'words',
           title: "Avval o'zingiz ayting",
-          minutes: 3,
+          minutes: 1,
           body: `O'zbekchasini o'qing → **ovoz chiqarib** ruschasini ayting → keyin tekshiring.`,
           data: {
             hide: 'ru',
@@ -1246,29 +1251,42 @@ Tuzib bo'lgach, xulosani o'qing:
                 uz: 'Assalomu alaykum! (rasmiy)',
                 audio: say('Здра́вствуйте!'),
               },
-              { ru: 'Меня́ зову́т …', uz: "Mening ismim … (o'z ismingiz)", audio: say('Меня́ зову́т') },
-              { ru: 'Как вас зову́т?', uz: 'Ismingiz nima?', audio: say('Как вас зову́т?') },
               { ru: 'Спаси́бо!', uz: 'Rahmat!', audio: say('Спаси́бо!') },
               { ru: 'Хорошо́.', uz: 'Yaxshi.', audio: say('Хорошо́.') },
-              { ru: 'Э́то кот.', uz: 'Bu — mushuk.', audio: say('Э́то кот.') },
               { ru: 'Э́то магази́н.', uz: "Bu — do'kon.", audio: say('Э́то магази́н.') },
-              { ru: 'Вы тури́ст?', uz: 'Siz turistmisiz?', audio: say('Вы тури́ст?') },
             ],
           },
+        },
+        {
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 2,
+          body: "So'zlarni to'g'ri tartibda bosing. Diqqat: ortiqcha so'z ham bor.",
+          data: build([
+            ['Bu — mushuk.', 'Э́то кот.', { extra: 'я' }],
+            ['Mening ismim Jasur.', 'Меня́ зову́т Жасу́р.', { extra: 'вас' }],
+            ['Ismingiz nima?', 'Как вас зову́т?', { extra: 'ты' }],
+            [
+              'Jasur, siz turistmisiz?',
+              'Жасу́р, вы тури́ст?',
+              { extra: 'ты', also: ['Вы тури́ст, Жасу́р?'] },
+            ],
+          ]),
         },
         {
           type: 'words',
           title: 'Birinchi ovoz yozuvingiz',
           minutes: 2,
-          body: `Telefoningiz diktofonini (yoki Telegramdagi "Saqlangan xabarlar"ga ovozli xabarni) oching va namunadagi gapni **o'z ismingiz bilan** ayting. Keyin namunani tinglab, solishtiring:
+          body: `«Ovozimni yozish» ni bosing va namunadagi gapni **o'z ismingiz bilan** ayting. Keyin «Solishtirish» ni bosing: avval namuna, keyin siz eshitilasiz.
 
 - «Здра́вствуйте» da birinchi «в» ni aytmadim.
 - «Меня́» da urg'u oxirida: mi-NYA.
 - «зову́т» da urg'u oxirida: za-VUT.
 - «Как вас зову́т?» savolida ovozim gap oxirida ko'tarilib ketmadi.
 
-Bu yozuvni saqlab qo'ying — 16-haftada qayta tinglaysiz.`,
+Yozuv faqat shu sahifada turadi, bizga yuborilmaydi. Yuklab olib, saqlab qo'ying: 16-haftada qayta tinglaysiz. Mikrofon ochilmasa, telefon diktofonidan foydalaning.`,
           data: {
+            record: true,
             words: [
               {
                 ru: 'Здра́вствуйте! Меня́ зову́т Жасу́р. А вы? Как вас зову́т?',
@@ -1757,25 +1775,22 @@ Dialogda «пожа́луйста» uch xil ma'noda keldi:
 Demak, kechagi savolga javob: «Спаси́бо!» ga **«Пожа́луйста!»** deyiladi. Ertaga to'rtinchi vazifasini ham ko'rasiz.`,
         },
         {
-          type: 'words',
+          type: 'build',
           title: 'Gap tuzing',
-          minutes: 2,
-          body: `So'zlar aralashib ketgan. Ularni to'g'ri tartibda ayting yoki daftarga yozing, keyin javobni oching.`,
-          data: {
-            hide: 'ru',
-            words: [
-              { ru: 'Что э́то?', uz: 'э́то / что / ?', audio: say('Что э́то?') },
-              { ru: 'Э́то ключ.', uz: 'ключ / э́то / .', audio: say('Э́то ключ.') },
-              {
-                ru: 'Ко́фе, пожа́луйста.',
-                uz: 'пожа́луйста / ко́фе / ,',
-                audio: say('Ко́фе, пожа́луйста.'),
-              },
-              { ru: 'Нет, спаси́бо.', uz: 'спаси́бо / нет / ,', audio: say('Нет, спаси́бо.') },
-              { ru: 'Ещё ко́фе?', uz: 'ко́фе / ещё / ?', audio: say('Ещё ко́фе?') },
-              { ru: 'Кто э́то?', uz: 'э́то / кто / ?', audio: say('Кто э́то?') },
+          minutes: 3,
+          body: "So'zlarni to'g'ri tartibda bosing. Diqqat: ortiqcha so'z ham bor.",
+          data: build([
+            ['Bu nima?', 'Что э́то?', { extra: 'кто' }],
+            ['Bu kim?', 'Кто э́то?', { extra: 'что' }],
+            [
+              'Kofe, iltimos.',
+              'Ко́фе, пожа́луйста.',
+              { extra: 'спаси́бо', also: ['Пожа́луйста, ко́фе.'] },
             ],
-          },
+            ["Yo'q, rahmat.", 'Нет, спаси́бо.', { extra: 'да' }],
+            ['Yana kofe?', 'Ещё ко́фе?', { extra: 'нет', also: ['Ко́фе ещё?'] }],
+            ['Jasur, bu nima?', 'Жасу́р, что э́то?', { extra: 'кто', also: ['Что э́то, Жасу́р?'] }],
+          ]),
         },
         {
           type: 'words',
@@ -2289,7 +2304,7 @@ Bu videoda o'qituvchi salomlashuv iboralarini o'zbek tilida tushuntiradi. Biz o'
         {
           type: 'words',
           title: "Avval o'zingiz ayting",
-          minutes: 3,
+          minutes: 1,
           data: {
             hide: 'ru',
             words: [
@@ -2297,15 +2312,36 @@ Bu videoda o'qituvchi salomlashuv iboralarini o'zbek tilida tushuntiradi. Biz o'
               { ru: 'До́брый день!', uz: 'Xayrli kun!', audio: say('До́брый день!') },
               { ru: 'До́брый ве́чер!', uz: 'Xayrli kech!', audio: say('До́брый ве́чер!') },
               { ru: 'Извини́те!', uz: 'Kechirasiz!', audio: say('Извини́те!') },
-              {
-                ru: 'Па́спорт, пожа́луйста.',
-                uz: 'Pasportingizni bering, iltimos.',
-                audio: say('Па́спорт, пожа́луйста.'),
-              },
-              { ru: 'Вот, пожа́луйста.', uz: 'Mana, marhamat.', audio: say('Вот, пожа́луйста.') },
-              { ru: 'Норма́льно.', uz: '(Ishlar qalay?) — Yomon emas.', audio: say('Норма́льно.') },
             ],
           },
+        },
+        {
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 2,
+          body: "So'zlarni to'g'ri tartibda bosing. Diqqat: ortiqcha so'z ham bor.",
+          data: build([
+            [
+              'Pasportingizni bering, iltimos.',
+              'Па́спорт, пожа́луйста.',
+              { extra: 'спаси́бо', also: ['Пожа́луйста, па́спорт.'] },
+            ],
+            [
+              'Kechirasiz, bu nima?',
+              'Извини́те, что э́то?',
+              { extra: 'кто', also: ['Что э́то, извини́те?'] },
+            ],
+            [
+              'Yaxshi, rahmat. Ishlar qalay?',
+              'Хорошо́, спаси́бо. Как дела́?',
+              { extra: 'что', also: ['Спаси́бо, хорошо́. Как дела́?'] },
+            ],
+            [
+              'Xayrli tong! Mening ismim Olga.',
+              'До́брое у́тро! Меня́ зову́т О́льга.',
+              { extra: 'до́брый' },
+            ],
+          ]),
         },
         {
           type: 'quiz',
@@ -2546,29 +2582,29 @@ Bu videoda o'qituvchi salomlashuv iboralarini o'zbek tilida tushuntiradi. Biz o'
           title: "Ko'cha yozuvlari: 15 ta",
           minutes: 4,
           core: true,
-          body: `Bularni siz allaqachon o'qiy olasiz. Avval o'zingiz o'qing, keyin tarjimasini oching.
+          body: `Bularni siz allaqachon o'qiy olasiz. Avval o'zingiz o'qing, keyin peshtaxtani bosing: ma'nosi va ovozi ochiladi.
 
 Kichik vazifa — qaysi yozuv kerak? 1) Xat jo'natmoqchisiz. 2) Poyezdga chiqasiz. 3) Do'kon eshigida shu yozuv tursa, kirib bo'lmaydi.
 
 Javob: ПОЧТА · ВОКЗАЛ · ЗАКРЫТО`,
           data: {
-            hide: 'uz',
+            look: 'signs',
             words: [
-              { ru: 'АПТЕКА', uz: 'dorixona', audio: say('апте́ка') },
-              { ru: 'БАНК', uz: 'bank', audio: say('банк') },
-              { ru: 'КАССА', uz: 'kassa', audio: say('ка́сса') },
-              { ru: 'МЕТРО', uz: 'metro', audio: say('метро́') },
-              { ru: 'ТАКСИ', uz: 'taksi', audio: say('такси́') },
-              { ru: 'ХОСТЕЛ', uz: 'xostel', audio: say('хо́стел') },
-              { ru: 'МАГАЗИН', uz: "do'kon", audio: say('магази́н') },
-              { ru: 'КАФЕ', uz: 'kafe', audio: say('кафе́') },
-              { ru: 'ПОЧТА', uz: 'pochta', audio: say('по́чта') },
-              { ru: 'ВОКЗАЛ', uz: 'vokzal', audio: say('вокза́л') },
-              { ru: 'ВХОД', uz: 'kirish', audio: say('вход') },
-              { ru: 'ВЫХОД', uz: 'chiqish', audio: say('вы́ход') },
-              { ru: 'ТУАЛЕТ', uz: 'hojatxona', audio: say('туале́т') },
-              { ru: 'ОТКРЫТО', uz: 'ochiq', audio: say('откры́то') },
-              { ru: 'ЗАКРЫТО', uz: 'yopiq', audio: say('закры́то') },
+              { ru: 'АПТЕКА', sign: 'green', uz: 'dorixona', audio: say('апте́ка') },
+              { ru: 'БАНК', sign: 'blue', uz: 'bank', audio: say('банк') },
+              { ru: 'КАССА', sign: 'white', uz: 'kassa', audio: say('ка́сса') },
+              { ru: 'МЕТРО', sign: 'red', uz: 'metro', audio: say('метро́') },
+              { ru: 'ТАКСИ', sign: 'yellow', uz: 'taksi', audio: say('такси́') },
+              { ru: 'ХОСТЕЛ', sign: 'dark', uz: 'xostel', audio: say('хо́стел') },
+              { ru: 'МАГАЗИН', sign: 'red', uz: "do'kon", audio: say('магази́н') },
+              { ru: 'КАФЕ', sign: 'dark', uz: 'kafe', audio: say('кафе́') },
+              { ru: 'ПОЧТА', sign: 'blue', uz: 'pochta', audio: say('по́чта') },
+              { ru: 'ВОКЗАЛ', sign: 'blue', uz: 'vokzal', audio: say('вокза́л') },
+              { ru: 'ВХОД', sign: 'green', uz: 'kirish', audio: say('вход') },
+              { ru: 'ВЫХОД', sign: 'green', uz: 'chiqish', audio: say('вы́ход') },
+              { ru: 'ТУАЛЕТ', sign: 'blue', uz: 'hojatxona', audio: say('туале́т') },
+              { ru: 'ОТКРЫТО', sign: 'green', uz: 'ochiq', audio: say('откры́то') },
+              { ru: 'ЗАКРЫТО', sign: 'red', uz: 'yopiq', audio: say('закры́то') },
             ],
           },
         },
@@ -2578,7 +2614,7 @@ Javob: ПОЧТА · ВОКЗАЛ · ЗАКРЫТО`,
           minutes: 4,
           body: `1. 2-kunni oching va «Привет!» dialogini matnga qarab tinglang.
 2. Ikkinchi marta — ovoz bilan **bir vaqtda**, yarim qadam orqada ayting. Tushunish emas, ohang va tezlik muhim.
-3. Xuddi shunday: 3-kun dialogi va 5-kun dialogining 1-sahnasi.
+3. Xuddi shunday: 3-kun dialogi. 5-kunda esa «Rolda gapirish» ni bosib, Jasur o'rnida gapiring.
 4. Qiynalgan joyingizni 3 marta alohida takrorlang.`,
         },
         {
@@ -2693,7 +2729,8 @@ Bu rasmiy sertifikat emas.`,
           data: {
             questions: [
               {
-                question: 'Yozuv: ХОСТЕЛ. Bu nima?',
+                question: 'Bu yozuv nima deydi?',
+                sign: { text: 'ХОСТЕЛ', tone: 'dark' },
                 options: ['kasalxona', 'xostel', '"xoctel"'],
                 answer: 1,
                 explanation: 'Х — "x", С — "s". (1–2-kun)',
@@ -2790,7 +2827,7 @@ Bu rasmiy sertifikat emas.`,
           type: 'words',
           title: 'Gapirish: mehmonni kutib oling',
           minutes: 6,
-          body: `Tasavvur qiling: siz «Чино́р» xostelidasiz va yangi mehmonni kutib olyapsiz. Quyidagi o'zbekcha gaplarni **ruscha ayting** va ovozingizni yozib oling (diktofon yoki Telegramdagi "Saqlangan xabarlar"). Keyin namunani oching va solishtiring:
+          body: `Tasavvur qiling: siz «Чино́р» xostelidasiz va yangi mehmonni kutib olyapsiz. Quyidagi o'zbekcha gaplarni **ruscha ayting** va ovozingizni yozing. Keyin namunani ochib, solishtiring:
 
 - «Здра́вствуйте» ni birinchi «в» siz aytdim.
 - «Меня́ зову́т» da ikkala urg'u ham oxirida.
@@ -2798,6 +2835,7 @@ Bu rasmiy sertifikat emas.`,
 - «ключ» da «ч» aniq eshitildi.
 - To'xtagan joyimni 3 marta takrorladim.`,
           data: {
+            record: true,
             hide: 'ru',
             words: [
               {

@@ -10,6 +10,8 @@ import Typography from '@mui/material/Typography';
 import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 
+import { Recorder } from './audio/recorder';
+import { StreetSigns } from './street-sign';
 import { AudioButton } from './audio/audio-button';
 
 // ----------------------------------------------------------------------
@@ -26,6 +28,8 @@ export function DayWords({ data }: { data: Words }) {
     setHide(value);
     setRevealed([]);
   };
+
+  if (data.look === 'signs') return <StreetSigns words={data.words} />;
 
   return (
     <Box sx={{ mt: 2 }}>
@@ -56,11 +60,12 @@ export function DayWords({ data }: { data: Words }) {
                 gap: 1,
                 minHeight: 60,
                 display: 'flex',
+                flexWrap: data.record ? 'wrap' : 'nowrap',
                 alignItems: 'center',
                 borderBottom: (theme) => `1px dashed ${theme.vars.palette.divider}`,
               }}
             >
-              <Box sx={{ minWidth: 0, flexGrow: 1 }}>
+              <Box sx={{ minWidth: 0, flex: '1 1 0' }}>
                 {showRu && (
                   <Typography variant="subtitle1">
                     <span lang="ru">{word.ru}</span>
@@ -88,6 +93,12 @@ export function DayWords({ data }: { data: Words }) {
 
               {/* Ovoz javobni aytib qo'ymasin */}
               {word.audio && showRu && <AudioButton src={word.audio} label={word.ru} />}
+
+              {data.record && (
+                <Box sx={{ width: 1 }}>
+                  <Recorder sample={showRu ? word.audio : undefined} />
+                </Box>
+              )}
             </Box>
           );
         })}

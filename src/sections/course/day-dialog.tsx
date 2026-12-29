@@ -6,13 +6,17 @@ import { useTranslations } from 'next-intl';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
+import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 
+import { Iconify } from 'src/components/iconify';
+
 import { DayQuiz } from './day-quiz';
 import { usePlayer } from './audio/player';
 import { ItemMarkdown } from './item-markdown';
+import { DialogRole, getSpeakers } from './dialog-role';
 import { AudioButton, PlayAllButton } from './audio/audio-button';
 
 // ----------------------------------------------------------------------
@@ -32,6 +36,10 @@ export function DayDialog({ data, dayId, questions }: Props) {
 
   // Hikoya davomi javobni aytib qo'ymasin: tanlov tekshirilgandan keyin ochiladi
   const [afterOpen, setAfterOpen] = useState(!data.choice);
+
+  const [role, setRole] = useState(false);
+
+  if (role) return <DialogRole data={data} onClose={() => setRole(false)} />;
 
   return (
     <Box sx={{ mt: 2 }}>
@@ -104,6 +112,18 @@ export function DayDialog({ data, dayId, questions }: Props) {
           </Stack>
         );
       })}
+
+      {getSpeakers(data).length > 1 && (
+        <Button
+          fullWidth
+          variant="outlined"
+          startIcon={<Iconify icon="solar:microphone-bold" />}
+          onClick={() => setRole(true)}
+          sx={{ mt: 3 }}
+        >
+          {t('role')}
+        </Button>
+      )}
 
       {data.choice && (
         <Box sx={{ mt: 3 }}>

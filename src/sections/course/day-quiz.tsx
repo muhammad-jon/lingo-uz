@@ -4,6 +4,7 @@ import { useId, useState } from 'react';
 import { useTranslations } from 'next-intl';
 
 import Box from '@mui/material/Box';
+import Link from '@mui/material/Link';
 import Alert from '@mui/material/Alert';
 import Stack from '@mui/material/Stack';
 import Radio from '@mui/material/Radio';
@@ -15,16 +16,26 @@ import Typography from '@mui/material/Typography';
 import FormControl from '@mui/material/FormControl';
 import FormControlLabel from '@mui/material/FormControlLabel';
 
+import { RouterLink } from 'src/routes/components';
+
 import { saveAnswers } from 'src/server/answers/actions';
+import { getRepeatDays } from 'src/server/content/repeat';
 import { isCorrect, isAnswered, correctAnswer } from 'src/server/content/check-answer';
 
+import { StreetSign } from './street-sign';
 import { PlayAllButton } from './audio/audio-button';
 
 // ----------------------------------------------------------------------
 
-type Props = { dayId: string; questions: KeyedQuestion[]; onCheck?: () => void };
+type Props = {
+  dayId: string;
+  questions: KeyedQuestion[];
+  onCheck?: () => void;
+  /** Hafta nazoratida: shu haftaning kunlari, xatolarga qarab takror tavsiya qilinadi */
+  week?: { title: string; href: string }[];
+};
 
-export function DayQuiz({ dayId, questions: keyed, onCheck }: Props) {
+export function DayQuiz({ dayId, questions: keyed, onCheck, week = [] }: Props) {
   const t = useTranslations('quiz');
 
   const id = useId();
@@ -38,6 +49,10 @@ export function DayQuiz({ dayId, questions: keyed, onCheck }: Props) {
   const [saveFailed, setSaveFailed] = useState(false);
 
   const correct = questions.filter((q, index) => isCorrect(q, answers[index])).length;
+
+  const repeat = getRepeatDays(
+    questions.filter((q, index) => !isCorrect(q, answers[index])).map((q) => q.explanation)
+  ).filter(({ day }) => week[day - 1]);
 
   // Natija darrov ko'rinadi, saqlash orqa fonda: internet uzilsa ham o'quvchi kutib qolmaydi
   const save = async () => {
@@ -69,6 +84,12 @@ export function DayQuiz({ dayId, questions: keyed, onCheck }: Props) {
             {questions.length > 1 && `${index + 1}. `}
             {q.question}
           </FormLabel>
+
+          {q.sign && (
+            <Box sx={{ mt: 1.5, mb: 0.5 }}>
+              <StreetSign {...q.sign} />
+            </Box>
+          )}
 
           {q.audio && (
             <Box sx={{ mt: 1 }}>
@@ -130,6 +151,22 @@ export function DayQuiz({ dayId, questions: keyed, onCheck }: Props) {
           }
         >
           {t('saveError')}
+        </Alert>
+      )}
+
+      {checked && !!repeat.length && (
+        <Alert severity="info">
+          <Typography variant="subtitle2">{t('repeat')}</Typography>
+          {repeat.slice(0, 3).map(({ day, mistakes }) => (
+            <Link
+              key={day}
+              component={RouterLink}
+              href={week[day - 1].href}
+              sx={{ py: 0.5, display: 'block' }}
+            >
+              {t('repeatDay', { day, title: week[day - 1].title, count: mistakes })}
+            </Link>
+          ))}
         </Alert>
       )}
 

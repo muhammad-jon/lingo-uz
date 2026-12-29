@@ -1,5 +1,5 @@
 import type { DayItem } from 'src/server/queries/courses';
-import type { Drill, Words, Dialog, Notebook } from 'src/server/content/format';
+import type { Build, Drill, Words, Dialog, Notebook } from 'src/server/content/format';
 
 import { useRef, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
@@ -16,6 +16,7 @@ import { Iconify } from 'src/components/iconify';
 import { DayQuiz } from './day-quiz';
 import { DayWords } from './day-words';
 import { DayDrill } from './day-drill';
+import { DayBuild } from './day-build';
 import { DayDialog } from './day-dialog';
 import { DayNotebook } from './day-notebook';
 import { ItemMarkdown } from './item-markdown';
@@ -33,10 +34,12 @@ const ICONS = {
   grammar: 'solar:notes-bold',
   notebook: 'solar:pen-bold',
   drill: 'solar:volume-loud-bold',
+  build: 'solar:pen-bold',
 };
 
 type Props = {
   item: DayItem;
+  week?: { title: string; href: string }[];
   done: boolean;
   open: boolean;
   /** Oldingi bo'lim tugab, shu bo'lim ochildi */
@@ -51,6 +54,7 @@ type Props = {
 
 export function DayItemCard({
   item,
+  week,
   done,
   open,
   focused,
@@ -134,7 +138,7 @@ export function DayItemCard({
         {item.body && <ItemMarkdown>{item.body}</ItemMarkdown>}
 
         {item.type === 'quiz' && (
-          <DayQuiz dayId={item.dayId} questions={item.questions} onCheck={onDone} />
+          <DayQuiz dayId={item.dayId} questions={item.questions} onCheck={onDone} week={week} />
         )}
 
         {(item.type === 'words' || item.type === 'grammar') && item.data !== null && (
@@ -142,6 +146,8 @@ export function DayItemCard({
         )}
 
         {item.type === 'drill' && <DayDrill data={item.data as Drill} onFinish={onDone} />}
+
+        {item.type === 'build' && <DayBuild data={item.data as Build} onFinish={onDone} />}
 
         {item.type === 'notebook' && <DayNotebook data={item.data as Notebook} />}
 

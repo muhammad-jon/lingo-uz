@@ -20,10 +20,15 @@ const base = {
   goal: z.enum(['life', 'work']).optional(),
 };
 
+/** Ko'cha yozuvining rangi */
+const signTone = z.enum(['red', 'blue', 'green', 'yellow', 'dark', 'white']);
+
 const questionBase = {
   question: text,
   /** Savolda tinglanadigan ovoz */
   audio: audio.optional(),
+  /** Savol ustida ko'cha yozuvi ko'rinadi */
+  sign: z.object({ text, tone: signTone }).strict().optional(),
   explanation: text,
 };
 
@@ -53,6 +58,8 @@ const wordSchema = z
     hint: text.optional(),
     example: text.optional(),
     audio: audio.optional(),
+    /** `look: 'signs'` da peshtaxta rangi */
+    sign: signTone.optional(),
   })
   .strict();
 
@@ -62,6 +69,10 @@ export const wordsSchema = z
     hide: z.enum(['none', 'ru', 'uz']).default('none'),
     /** Lug'at: so'zlar «So'zlarni takrorlash» navbatiga tushadi. Harf va talaffuz mashqiga qo'yilmaydi. */
     vocab: z.boolean().default(false),
+    /** `signs`: ko'cha yozuvlari ko'rinishida */
+    look: z.enum(['list', 'signs']).default('list'),
+    /** Har gap tagida o'quvchi o'z ovozini yozib, namuna bilan solishtiradi */
+    record: z.boolean().default(false),
     words: z.array(wordSchema).min(1),
   })
   .strict();
@@ -88,6 +99,34 @@ export const drillSchema = z
         (rounds) => new Set(rounds.map((r) => r.text)).size === rounds.length,
         'Savol takrorlangan'
       ),
+  })
+  .strict();
+
+const isSameWords = (a: string[], b: string[]) =>
+  [...a].sort().join(' ') === [...b].sort().join(' ');
+
+/** So'zlarni bosib gap tuzish */
+export const buildSchema = z
+  .object({
+    sentences: z
+      .array(
+        z
+          .object({
+            uz: text,
+            ru: text,
+            audio,
+            /** Birinchisi asosiy, qolganlari ham to'g'ri tartib */
+            answers: z.array(z.array(text).min(2)).min(1),
+            /** Gapga kirmaydigan ortiqcha so'zlar */
+            extra: z.array(text).default([]),
+          })
+          .strict()
+          .refine(
+            ({ answers }) => answers.every((answer) => isSameWords(answer, answers[0])),
+            "Javoblar bir xil so'zlardan tuzilishi kerak"
+          )
+      )
+      .min(1),
   })
   .strict();
 
@@ -127,6 +166,8 @@ export const dialogSchema = z
   .strict();
 
 export type Question = z.infer<typeof questionSchema>;
+export type SignTone = z.infer<typeof signTone>;
+export type Build = z.infer<typeof buildSchema>;
 export type Drill = z.infer<typeof drillSchema>;
 export type Quiz = z.infer<typeof quizSchema>;
 export type Words = z.infer<typeof wordsSchema>;
@@ -140,6 +181,7 @@ const itemSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('quiz'), data: quizSchema, ...base }).strict(),
   z.object({ type: z.literal('words'), data: wordsSchema, ...base }).strict(),
   z.object({ type: z.literal('drill'), data: drillSchema, ...base }).strict(),
+  z.object({ type: z.literal('build'), data: buildSchema, ...base }).strict(),
   z.object({ type: z.literal('notebook'), data: notebookSchema, ...base }).strict(),
   z.object({ type: z.literal('dialog'), data: dialogSchema, ...base }).strict(),
   /** Qoida: darsda ham, kursning «Grammatika» sahifasida ham chiqadi */

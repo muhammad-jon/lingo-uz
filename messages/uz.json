@@ -75,7 +75,8 @@
     "unmarkItem": "Belgini olib tashlash",
     "itemsProgress": "Bajarildi: {done} / {total}",
     "markError": "Belgi saqlanmadi. Internetni tekshiring.",
-    "continue": "Davom etish"
+    "continue": "Davom etish",
+    "build": "Gap tuzish"
   },
   "goal": {
     "title": "Rus tili sizga nima uchun kerak?",
@@ -99,7 +100,8 @@
     "listen": "1. Tinglash",
     "text": "2. Matn",
     "translation": "3. Tarjima",
-    "choice": "Jasur nima deydi?"
+    "choice": "Jasur nima deydi?",
+    "role": "Rolda gapirish"
   },
   "quiz": {
     "saveError": "Natija saqlanmadi. Internetni tekshiring.",
@@ -109,7 +111,9 @@
     "check": "Tekshirish",
     "result": "Natija: {correct} / {total}",
     "retry": "Qayta ishlash",
-    "correctAnswer": "To'g'ri javob: {answer}."
+    "correctAnswer": "To'g'ri javob: {answer}.",
+    "repeat": "Shularni takrorlang:",
+    "repeatDay": "{day}-kun. {title} (xato: {count})"
   },
   "error": {
     "title": "Xatolik yuz berdi",
@@ -224,5 +228,35 @@
     "next": "Keyingisi",
     "result": "Birinchi urinishda: {correct} / {total}",
     "retry": "Qaytadan"
+  },
+  "build": {
+    "answer": "Sizning gapingiz",
+    "words": "So'zlar",
+    "check": "Tekshirish",
+    "show": "Javobni ko'rsatish",
+    "right": "To'g'ri!",
+    "wrong": "Hali to'g'ri emas. So'zni bossangiz, joyiga qaytadi.",
+    "next": "Keyingisi",
+    "result": "Birinchi urinishda: {correct} / {total}",
+    "retry": "Qaytadan"
+  },
+  "recorder": {
+    "start": "Ovozimni yozish",
+    "stop": "To'xtatish",
+    "again": "Qayta yozish",
+    "mine": "Mening ovozim",
+    "compare": "Solishtirish",
+    "download": "Yuklab olish",
+    "error": "Mikrofon ochilmadi. Brauzerda mikrofonga ruxsat bering yoki telefon diktofonidan foydalaning."
+  },
+  "role": {
+    "choose": "Kimning o'rnida gapirasiz?",
+    "start": "Boshlash",
+    "close": "Dialogga qaytish",
+    "you": "Siz ({name})",
+    "check": "Aytdim, tekshirish",
+    "next": "Davom etish",
+    "finished": "Dialog tugadi. Endi boshqa rolda ham urinib ko'ring.",
+    "again": "Yana bir marta"
   }
 }

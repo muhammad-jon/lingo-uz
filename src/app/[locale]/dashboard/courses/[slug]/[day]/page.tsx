@@ -37,6 +37,8 @@ export default async function Page({ params }: Props) {
   const { goal } = await requireUser();
   const [items, doneItems] = await Promise.all([getDayItems(day.id), getDoneItems(day.id)]);
 
+  const week = roadmap.modules.find((module) => module.days.at(-1)?.id === day.id)?.days;
+
   return (
     <DayView
       key={day.id}
@@ -46,6 +48,7 @@ export default async function Page({ params }: Props) {
       courseSlug={roadmap.slug}
       courseTitle={roadmap.title}
       items={items}
+      week={week}
       doneItems={doneItems}
     />
   );

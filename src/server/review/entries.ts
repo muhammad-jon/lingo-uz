@@ -1,6 +1,6 @@
 import { createHash } from 'crypto';
 
-import type { Quiz, Drill, Words, Dialog, Notebook, Question } from '../content/format';
+import type { Quiz, Build, Drill, Words, Dialog, Notebook, Question } from '../content/format';
 
 // ----------------------------------------------------------------------
 
@@ -61,7 +61,7 @@ export function getEntries({ type, body, data }: SourceItem): ReviewEntry[] {
 
   if (data) {
     if (type === 'words' || type === 'grammar') {
-      entries.push(...(data as Words).words.map(entry));
+      entries.push(...(data as Words).words.map(({ sign, ...word }) => entry(word)));
     } else if (type === 'dialog') {
       const { scenes, choice, after } = data as Dialog;
       entries.push(...scenes.flatMap((scene) => scene.lines.map(entry)));
@@ -71,6 +71,10 @@ export function getEntries({ type, body, data }: SourceItem): ReviewEntry[] {
       const { syllables, rounds } = data as Drill;
       entries.push(
         ...[...syllables, ...rounds.map((r) => ({ ru: r.text, audio: r.audio }))].map(entry)
+      );
+    } else if (type === 'build') {
+      entries.push(
+        ...(data as Build).sentences.map(({ ru, uz, audio }) => entry({ ru, uz, audio }))
       );
     } else if (type === 'notebook') {
       const { copy = [], dictation, own } = data as Notebook;

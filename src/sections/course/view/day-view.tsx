@@ -37,6 +37,8 @@ type Props = {
   nextDay: RoadmapDay | null;
   items: DayItem[];
   doneItems: string[];
+  /** Faqat haftaning oxirgi (nazorat) kunida */
+  week?: RoadmapDay[];
   goal: Goal;
 };
 
@@ -47,6 +49,7 @@ export function DayView({
   nextDay,
   items: allItems,
   doneItems: savedDoneItems,
+  week,
   goal: savedGoal,
 }: Props) {
   const t = useTranslations('day');
@@ -120,6 +123,11 @@ export function DayView({
     ]);
     setFocusedItem(next?.key);
   };
+
+  const weekLinks = week?.map(({ slug, title }) => ({
+    title,
+    href: paths.dashboard.day(courseSlug, slug),
+  }));
 
   const firstGoalItem = items.find((item) => item.goal);
 
@@ -196,6 +204,7 @@ export function DayView({
             )}
             <DayItemCard
               item={item}
+              week={weekLinks}
               done={doneItems.includes(item.key)}
               open={openItems.includes(item.key)}
               focused={focusedItem === item.key}
