@@ -9,14 +9,13 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import ButtonBase from '@mui/material/ButtonBase';
 
+import { getReviewMinutes } from 'src/server/words/schedule';
+
 import { Iconify } from 'src/components/iconify';
 
 import { WordQuestion, WordSaveError, useWordSession } from './word-session';
 
 // ----------------------------------------------------------------------
-
-/** Bir so'zga o'rtacha 15 soniya */
-const WORDS_PER_MINUTE = 4;
 
 const CONTENT_ID = 'day-review';
 
@@ -59,9 +58,7 @@ export function DayReviewCard({ courseSlug, words, open, onToggle, onNext }: Pro
           />
           <Typography variant="caption">
             {t('label')} ·{' '}
-            {active
-              ? tCourse('minutes', { count: Math.ceil(total / WORDS_PER_MINUTE) })
-              : t('done')}
+            {active ? tCourse('minutes', { count: getReviewMinutes(total) }) : t('done')}
           </Typography>
           <Iconify
             icon={open ? 'eva:arrow-ios-upward-fill' : 'eva:arrow-ios-downward-fill'}

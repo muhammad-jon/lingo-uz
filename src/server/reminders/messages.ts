@@ -1,3 +1,4 @@
+import { getReviewMinutes } from '../words/schedule';
 import { formatHour, REMINDER_HOURS } from './schedule';
 
 // ----------------------------------------------------------------------
@@ -32,7 +33,18 @@ type Lesson = {
   url: string;
 };
 
-export function reminderMessage({ number, title, minutes, coreMinutes, url }: Lesson) {
+type Review = {
+  /** Dars boshida chiqadigan eski so'zlar */
+  count: number;
+  url: string;
+};
+
+const settingsRow = [{ text: "⏰ Vaqtni o'zgartirish", callback_data: 'remind:menu' }];
+
+export function reminderMessage(
+  { number, title, minutes, coreMinutes, url }: Lesson,
+  review: Review
+) {
   const short = coreMinutes > 0 && coreMinutes < minutes;
 
   return {
@@ -41,12 +53,28 @@ export function reminderMessage({ number, title, minutes, coreMinutes, url }: Le
       `Vaqti: ${minutes} daqiqa.${
         short ? ` Vaqtingiz kammi? Faqat ★ qismlarini qiling: ${coreMinutes} daqiqa.` : ''
       }`,
+      ...(review.count
+        ? [
+            `🔁 Dars boshida ${review.count} ta eski so'z: ${getReviewMinutes(review.count)} daqiqa.`,
+          ]
+        : []),
     ].join('\n\n'),
     reply_markup: {
       inline_keyboard: [
         [{ text: 'Darsni ochish', web_app: { url } }],
-        [{ text: "⏰ Vaqtni o'zgartirish", callback_data: 'remind:menu' }],
+        ...(review.count
+          ? [[{ text: `Faqat so'zlar: ${review.count} ta`, web_app: { url: review.url } }]]
+          : []),
+        settingsRow,
       ],
     },
   };
 }
+
+/** Kursni tugatganlarga: dars qolmagan, lekin so'zlar unutilmasin */
+export const reviewMessage = ({ count, url }: Review) => ({
+  text: `🔁 Bugun takrorlanadigan so'zlar: ${count} ta, ${getReviewMinutes(count)} daqiqa. Kursni tugatdingiz, endi so'zlar unutilmasin!`,
+  reply_markup: {
+    inline_keyboard: [[{ text: "So'zlarni takrorlash", web_app: { url } }], settingsRow],
+  },
+});

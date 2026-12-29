@@ -3,7 +3,8 @@ import 'server-only';
 import { eq, or, lt, and, asc, sql, gte, lte, isNull, isNotNull } from 'drizzle-orm';
 
 import { getDb } from '../db';
-import { reminderMessage } from './messages';
+import { loadWordPlan } from '../words/plan';
+import { reviewMessage, reminderMessage } from './messages';
 import { callTelegram, isUnreachable } from '../telegram/api';
 import { LATE_HOURS, planReminder, getTashkentTime } from './schedule';
 import {
@@ -22,7 +23,9 @@ import {
 const toDate = (column: unknown) =>
   sql<string | null>`to_char(max(${column}) at time zone 'Asia/Tashkent', 'YYYY-MM-DD')`;
 
-async function getNextLesson(userId: string, goal: 'life' | 'work') {
+type User = typeof users.$inferSelect;
+
+async function getNextLesson(userId: string, goal: User['goal']) {
   const forGoal = sql`(${dayItems.goal} is null or ${dayItems.goal} = ${goal})`;
 
   const rows = await getDb()
@@ -45,7 +48,28 @@ async function getNextLesson(userId: string, goal: 'life' | 'work') {
     .where(eq(courses.status, 'published'))
     .orderBy(asc(courses.createdAt), asc(modules.position), asc(days.position));
 
-  return rows.find((row) => !row.doneAt) ?? null;
+  return { lesson: rows.find((row) => !row.doneAt) ?? null, lastCourse: rows.at(-1)?.course };
+}
+
+/** Bugungi dars va so'zlar. Dars ham, so'z ham qolmagan bo'lsa null. */
+async function getMessage(user: Pick<User, 'id' | 'goal'>, appUrl: string, now: Date) {
+  const { lesson, lastCourse } = await getNextLesson(user.id, user.goal);
+  const course = lesson?.course ?? lastCourse;
+  if (!course) return null;
+
+  const courseUrl = `${appUrl}/uz/dashboard/courses/${course}`;
+  const { todayCount, lessonCount } = await loadWordPlan(user, course, now);
+  const url = `${courseUrl}/words/?mode=today`;
+
+  // Xabardagi son dars boshida chiqadigani bilan bir xil bo'lsin
+  if (lesson) {
+    return reminderMessage(
+      { ...lesson, url: `${courseUrl}/${lesson.slug}/` },
+      { count: lessonCount, url }
+    );
+  }
+
+  return todayCount ? reviewMessage({ count: todayCount, url }) : null;
 }
 
 /** Vaqti kelgan eslatmalarni yuboradi. Bir necha server birga chaqirsa ham xabar bitta ketadi. */
@@ -91,9 +115,9 @@ export async function sendDueReminders(appUrl: string, now = new Date()) {
       doneToday: completed.on === today,
     });
 
-    const lesson = plan.send ? await getNextLesson(user.id, user.goal) : null;
+    const message = plan.send ? await getMessage(user, appUrl, now) : null;
 
-    if (lesson) {
+    if (message) {
       // Avval band qilinadi: shu orada boshqa server yuborgan yoki vaqt o'zgargan bo'lsa, o'tkaziladi
       const claimed = await db
         .update(users)
@@ -111,10 +135,7 @@ export async function sendDueReminders(appUrl: string, now = new Date()) {
         try {
           await callTelegram('sendMessage', {
             chat_id: user.telegramId,
-            ...reminderMessage({
-              ...lesson,
-              url: `${appUrl}/uz/dashboard/courses/${lesson.course}/${lesson.slug}/`,
-            }),
+            ...message,
           });
           sent += 1;
         } catch (error) {

@@ -14,6 +14,9 @@ export const STRONG_LEVEL = 3;
 /** Bir o'tirishda: taxminan 5 daqiqa */
 export const SESSION_SIZE = 20;
 
+/** Bir so'zga o'rtacha 15 soniya */
+export const getReviewMinutes = (count: number) => Math.ceil(count / 4);
+
 export const GRADES = ['unknown', 'known', 'easy'] as const;
 
 export type Grade = (typeof GRADES)[number];
