@@ -1,6 +1,9 @@
 import type { CourseContent } from '../../src/server/content/format';
 
-import { line, pick, word, typed } from './helpers';
+import { drill } from './drill';
+import { build } from './build';
+import { picture } from './pictures';
+import { line, pick, word, typed, phrase } from './helpers';
 
 // ----------------------------------------------------------------------
 
@@ -147,7 +150,7 @@ export const week3: CourseContent['modules'][number] = {
         {
           type: 'exercise',
           title: "O'zbekcha va ruscha oila: ikki farq",
-          minutes: 3,
+          minutes: 2,
           body: `**1. Yosh aytilmaydi.** Ruschada bitta so'z ikkalasini bildiradi:
 
 | Ruscha | O'zbekcha |
@@ -155,19 +158,43 @@ export const week3: CourseContent['modules'][number] = {
 | **брат** | aka **ham**, uka **ham** |
 | **сестра́** | opa **ham**, singil **ham** |
 
-**2. "Qizim" ikki xil.** Farzand bo'lsa — **дочь**. Shuning uchun begona qizga «дочь» demaymiz.
-
-Tekshiring, ruscha kim? 1) opangiz 2) ukangiz 3) o'g'lingiz 4) singlingiz
-
-Javob: 1) сестра́ 2) брат 3) сын 4) сестра́`,
+**2. "Qizim" ikki xil.** Farzand bo'lsa — **дочь**. Shuning uchun begona qizga «дочь» demaymiz.`,
+        },
+        {
+          type: 'quiz',
+          title: 'Tekshiring: bu kim?',
+          minutes: 1,
+          data: {
+            questions: [
+              pick('Ukangiz ruscha kim?', ['сын', 'брат', 'сестра́'], 1, 'брат — aka ham, uka ham.'),
+              {
+                ...pick(
+                  "Ayolning yonida o'z qizi turibdi. Qizi kim?",
+                  ['сестра́', 'дочь', 'жена́'],
+                  1,
+                  'Farzand — дочь.'
+                ),
+                image: picture('doch'),
+              },
+              {
+                ...pick(
+                  'Opa-singil. Bittasi haqida nima deysiz?',
+                  ['Э́то сестра́.', 'Э́то дочь.', 'Э́то жена́.'],
+                  0,
+                  'сестра́ — opa ham, singil ham.'
+                ),
+                image: picture('sestra'),
+              },
+            ],
+          },
         },
         {
           type: 'words',
           title: "O'qing: Jasurning oilasi",
-          minutes: 5,
+          minutes: 3,
           body: `Yangi so'z yo'q. O'qing, tinglang, tarjimasini faqat tekshirish uchun oching.
 
-Keyin o'zbekcha javob bering: dadasining kasbi nima? Kim o'qituvchi bo'lgan?`,
+Keyin pastdagi savollarga matnga qaramasdan javob bering.`,
           data: {
             hide: 'uz',
             words: [
@@ -187,38 +214,64 @@ Keyin o'zbekcha javob bering: dadasining kasbi nima? Kim o'qituvchi bo'lgan?`,
           },
         },
         {
-          type: 'words',
-          title: "Avval o'zingiz ayting",
-          minutes: 5,
-          body: SELF_TEST,
+          type: 'quiz',
+          title: 'Tushundingizmi?',
+          minutes: 1,
           data: {
-            hide: 'ru',
-            words: [
-              word('Э́то моя́ семья́.', 'Bu — mening oilam.'),
-              word('Э́то мой брат.', 'Bu — akam.'),
-              word('Э́то моя́ сестра́.', 'Bu — singlim.'),
-              word('Мой па́па — врач.', 'Dadam — shifokor.'),
-              word('Моя́ ма́ма — учи́тель.', "Oyim — o'qituvchi."),
-              word('Э́то моя́ жена́.', 'Bu — xotinim.'),
-              word('Э́то мой муж.', 'Bu — erim.'),
+            questions: [
+              pick(
+                'Jasurning dadasi kim?',
+                ['haydovchi', 'oshpaz', "o'qituvchi"],
+                0,
+                'Мой па́па. Он води́тель.'
+              ),
+              pick(
+                "Oilada kim o'qituvchi?",
+                ['oyisi', 'buvisi', 'bobosi'],
+                2,
+                'Мой де́душка — учи́тель.'
+              ),
+              pick(
+                'Kim haqida gapiryapti?',
+                ['akasi', 'oyisi', 'buvisi'],
+                1,
+                'ма́ма. Она́ по́вар.',
+                'А э́то моя́ ма́ма. Она́ по́вар.'
+              ),
             ],
           },
         },
         {
-          type: 'words',
-          title: 'Talaffuz: qattiq va yumshoq oxir',
+          type: 'build',
+          title: 'Gap tuzing',
           minutes: 3,
-          body: "Oxirgi undosh yumshoq bo'lsa, ma'no o'zgaradi. Yumshoq tovushda til o'rtasi tanglayga ko'tariladi, xuddi juda qisqa \"y\" qo'shilgandek. Juftlarni ketma-ket tinglang.",
-          data: {
-            words: [
-              word('брат', '"brat" — aka: qattiq'),
-              word('брать', '"brat\'" — olmoq: yumshoq'),
-              word('вес', '"vyes" — vazn: qattiq'),
-              word('весь', '"vyes\'" — butun: yumshoq'),
-              word('дочь', '«ч» doim yumshoq'),
-              word('муж', '"mush": oxirida «ж» jarangsiz'),
+          body: "So'zlarni to'g'ri tartibda bosing. Diqqat: ortiqcha so'z ham bor. «мой» va «моя́» ni 11-epizoddagidek tanlang.",
+          data: build([
+            ['Bu — mening oilam.', 'Э́то моя́ семья́.', { extra: 'мой' }],
+            ['Bu — akam.', 'Э́то мой брат.', { extra: 'моя́' }],
+            ['Bu — singlim. U talaba.', 'Э́то моя́ сестра́. Она́ студе́нтка.', { extra: 'он' }],
+            ['Dadam — haydovchi.', 'Мой па́па — води́тель.', { extra: 'моя́' }],
+            [
+              'Bu — buvim va bobom.',
+              'Э́то ба́бушка и де́душка.',
+              { extra: 'он', also: ['Э́то де́душка и ба́бушка.'] },
             ],
-          },
+          ]),
+        },
+        {
+          type: 'drill',
+          title: 'Quloq mashqi: oilada kim?',
+          minutes: 2,
+          body: '**Муж** oxirida «ж» jarangsiz: "mush". **Дочь** va **ба́бушка** da esa «ч», «ш» aniq eshitiladi. Avval so\'zlarni ayting, keyin eshitib toping.',
+          data: drill('брат сестра́ сын дочь муж жена́ ба́бушка де́душка', [
+            ['Э́то мой муж.', 'муж брат сын', 'муж'],
+            ['Моя́ жена́ — врач.', 'сестра́ жена́', 'жена́'],
+            ['Э́то ба́бушка.', 'ба́бушка де́душка', 'ба́бушка'],
+            ['Мой де́душка тут.', 'ба́бушка де́душка', 'де́душка'],
+            ['Э́то мой сын.', 'сын семь', 'сын'],
+            ['Э́то моя́ дочь.', 'дочь друг', 'дочь'],
+            ['Моя́ сестра́ — студе́нтка.', 'сестра́ жена́', 'сестра́'],
+          ]),
         },
         {
           type: 'exercise',
@@ -261,6 +314,30 @@ Kasbini ham qo'shing: «Он…», «Она́…». Kamida 4 kishi. Bu rasm 7-ku
               typed('"Bu — singlim." deb yozing.', 'Э́то моя́ сестра́.', 'сестра́ bilan — «моя́».'),
               pick('«муж» — bu…', ['er', "o'g'il", 'bobo'], 0, 'муж — er, жена́ — xotin.'),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 4,
+          data: {
+            copy: [
+              phrase('семья́', 'oila'),
+              phrase('брат', 'aka yoki uka'),
+              phrase('сестра́', 'opa yoki singil'),
+              phrase('сын', "o'g'il"),
+              phrase('дочь', 'qiz (farzand)'),
+            ],
+            dictation: [
+              phrase('Э́то моя́ семья́.', 'Bu mening oilam.'),
+              phrase('Мой па́па — врач.', 'Dadam — shifokor.'),
+              phrase('Э́то мой брат и моя́ сестра́.', 'Bu akam va singlim.'),
+            ],
+            own: {
+              task: 'Rasmingizdagi uch kishini yozing: kim va kasbi nima.',
+              sample:
+                'Э́то мой па́па. Он води́тель. Э́то моя́ ма́ма. Она́ по́вар. Э́то мой брат. Он студе́нт.',
+            },
           },
         },
         {
@@ -393,7 +470,7 @@ Kasbini ham qo'shing: «Он…», «Она́…». Kamida 4 kishi. Bu rasm 7-ku
         {
           type: 'grammar',
           title: "So'zning jinsi: он, она́, оно́",
-          minutes: 6,
+          minutes: 5,
           core: true,
           body: `Avval jadvalga qarang va o'zingiz toping: **so'zning oxirgi harfi** nimani hal qilyapti?
 
@@ -419,7 +496,7 @@ O'zbekchada bunday narsa yo'q, shuning uchun boshida g'alati tuyuladi. Muhimi: r
         {
           type: 'grammar',
           title: 'Мой, моя́, моё, мои́',
-          minutes: 6,
+          minutes: 5,
           body: `"Mening" o'zbekchada bitta. Ruschada u **keyingi so'zga** moslashadi:
 
 | | он (стол) | она́ (су́мка) | оно́ (окно́) | ko'plik (ключи́) |
@@ -450,7 +527,7 @@ O'zbekchadagi "sumka**m**, sumka**ng**" qo'shimchasi kerak emas: «моя́ су
         {
           type: 'quiz',
           title: 'Saralash: он, она́ yoki оно́?',
-          minutes: 6,
+          minutes: 3,
           body: "Oxirgi harfga qarang. Hammasi tanish so'zlar.",
           data: {
             questions: [
@@ -478,25 +555,42 @@ O'zbekchadagi "sumka**m**, sumka**ng**" qo'shimchasi kerak emas: «моя́ су
           body: "Bugungi qoidani ruscha tushuntirishadi. Gaplar tez va qiyin, hammasini tushunish shart emas. Vazifa: ekrandagi so'zlarni o'qing va «он», «она́» yoki «оно́» deb ayting.",
         },
         {
-          type: 'words',
-          title: 'Talaffuz: MOY, ma-YA, ma-YO',
+          type: 'drill',
+          title: 'Quloq mashqi: MOY, ma-YA, ma-YO',
+          minutes: 2,
+          body: '«Мой» bitta bo\'g\'in. Qolganlarida urg\'u oxirida, shuning uchun birinchi «о» "a" bo\'lib qoladi: **моя́** — "maya", **моё** — "mayo", **мои́** — "mai".',
+          data: drill('мой моя́ моё мои́ твой твоя́ чей чья', [
+            ['Э́то мой стол.', 'мой моя́ моё', 'мой'],
+            ['Э́то моя́ су́мка.', 'мой моя́ моё', 'моя́'],
+            ['Э́то моё окно́.', 'моя́ моё мои́', 'моё'],
+            ['Э́то мои́ ключи́.', 'моя́ моё мои́', 'мои́'],
+            ['Чья э́то ко́мната?', 'чей чья', 'чья'],
+            ['Чей э́то телефо́н?', 'чей чья', 'чей'],
+            ['Э́то твоя́ ко́мната?', 'твой твоя́', 'твоя́'],
+            ['Э́то наш хо́стел.', 'наш ваш', 'наш'],
+          ]),
+        },
+        {
+          type: 'build',
+          title: 'Gap tuzing',
           minutes: 3,
-          body: "«Мой» da urg'u bitta bo'g'inda, qolganlarida oxirgi bo'g'inda. Shuning uchun birinchi «о» \"a\" bo'lib qoladi.",
-          data: {
-            words: [
-              word('мой', '"moy"'),
-              word('моя́', '"maya"'),
-              word('моё', '"mayo"'),
-              word('мои́', '"mai"'),
-              word('чья', '"chya"'),
-              word('оно́', '"ano"'),
+          body: "So'zlarni to'g'ri tartibda bosing. Diqqat: ortiqcha so'z ham bor. Narsaning oxirgi harfiga qarang.",
+          data: build([
+            ['Bu mening xonam.', 'Э́то моя́ ко́мната.', { extra: 'мой' }],
+            [
+              'Bu kimning telefoni?',
+              'Чей э́то телефо́н?',
+              { extra: 'чья', also: ['Э́то чей телефо́н?'] },
             ],
-          },
+            ['Bu sizning sumkangizmi?', 'Э́то ва́ша су́мка?', { extra: 'ваш' }],
+            ["Yo'q, bu mening derazam emas.", 'Нет, э́то не моё окно́.', { extra: 'моя́' }],
+            ['Bu bizning stolimiz.', 'Э́то наш стол.', { extra: 'на́ша' }],
+          ]),
         },
         {
           type: 'quiz',
           title: 'Yakuniy test',
-          minutes: 6,
+          minutes: 5,
           core: true,
           data: {
             questions: [
@@ -522,6 +616,28 @@ O'zbekchadagi "sumka**m**, sumka**ng**" qo'shimchasi kerak emas: «моя́ су
               ),
               pick("Telefonni ko'rsatyapsiz: «Вот …»", ['он', 'она́', 'оно́'], 0, 'телефо́н — он.'),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 4,
+          data: {
+            copy: [
+              phrase('мой стол', 'mening stolim'),
+              phrase('моя́ ко́мната', 'mening xonam'),
+              phrase('моё окно́', 'mening derazam'),
+              phrase('на́ша су́мка', 'bizning sumkamiz'),
+            ],
+            dictation: [
+              phrase('Чья э́то су́мка?', 'Bu kimning sumkasi?'),
+              phrase('Э́то мой телефо́н.', 'Bu mening telefonim.'),
+              phrase('Нет, не моя́.', "Yo'q, meniki emas. (sumka haqida)"),
+            ],
+            own: {
+              task: 'Xonangizdagi uchta narsani yozing: мой, моя́ yoki моё bilan.',
+              sample: 'Э́то моя́ ко́мната. Э́то мой стол. Э́то моё окно́.',
+            },
           },
         },
         {
@@ -592,11 +708,7 @@ O'zbekchadagi "sumka**m**, sumka**ng**" qo'shimchasi kerak emas: «моя́ су
                 lines: [
                   line('lena', 'Так. Телефо́н, де́ньги… и ключ.', "Xo'sh. Telefon, pul… va kalit."),
                   line('jasur', 'Чей э́то ключ? Наш?', 'Bu kimning kaliti? Biznikimi?'),
-                  line(
-                    'dima',
-                    'Нет! Э́то маши́на!',
-                    "Yo'q! Bu mashina kaliti! (so'zma-so'z: bu mashina)"
-                  ),
+                  line('dima', 'Нет! Маши́на!', "Yo'q! Mashinaniki!"),
                   line(
                     'lena',
                     'А вот фо́то. Э́то де́ти: сын и дочь.',
@@ -641,7 +753,7 @@ O'zbekchadagi "sumka**m**, sumka**ng**" qo'shimchasi kerak emas: «моя́ су
         {
           type: 'words',
           title: "Yangi so'zlar",
-          minutes: 6,
+          minutes: 5,
           core: true,
           data: {
             vocab: true,
@@ -704,7 +816,7 @@ O'zbekchadagi "sumka**m**, sumka**ng**" qo'shimchasi kerak emas: «моя́ су
         {
           type: 'quiz',
           title: 'Quloq mashqi: kimda nima bor?',
-          minutes: 6,
+          minutes: 4,
           body: "Har ovozni bir necha marta tinglasangiz ham bo'ladi. Baho qo'yilmaydi.",
           data: {
             questions: [
@@ -760,37 +872,40 @@ O'zbekchadagi "sumka**m**, sumka**ng**" qo'shimchasi kerak emas: «моя́ су
           },
         },
         {
-          type: 'words',
-          title: 'Talaffuz: ы yoki и?',
-          minutes: 4,
-          body: 'O\'zbekchadagi "i" ikkalasining o\'rtasida. **и** — labni tabassum qilib, til oldinda. **ы** — til orqaga tortiladi, "qiz", "qish" so\'zlaridagi "i" ga yaqin. Juftlarni ketma-ket tinglang.',
-          data: {
-            words: [
-              word('был', 'edi: «ы», "bil" (qiz so\'zidagidek)'),
-              word('бил', 'urardi: «и», yumshoq'),
-              word('мы́ло', 'sovun'),
-              word('ми́ло', 'yoqimli'),
-              word('сын', "o'g'il: aniq «ы»"),
-              word('маши́на', '«ши» yoziladi, lekin «шы» aytiladi'),
-            ],
-          },
+          type: 'drill',
+          title: 'Quloq mashqi: ы yoki и?',
+          minutes: 3,
+          body: 'O\'zbekchadagi "i" ikkalasining o\'rtasida. **и** — labni tabassum qilib, til oldinda. **ы** — til orqaga tortiladi, "qiz", "qish" so\'zlaridagi "i" ga yaqin. «Маши́на» da «и» yoziladi, lekin «ы» aytiladi.',
+          data: drill('ты вы мы сын оди́н три', [
+            ['мы́ло', 'ы и'],
+            ['ми́ло', 'ы и'],
+            ['сын', 'ы и'],
+            ['был', 'ы и'],
+            ['бил', 'ы и'],
+            ['вы', 'ы и'],
+            ['три', 'ы и'],
+          ]),
         },
         {
-          type: 'words',
-          title: "Avval o'zingiz ayting",
-          minutes: 4,
-          body: `${SELF_TEST} Birinchi gapda o'zingizdagi haqiqiy narsani ham ayting.`,
-          data: {
-            hide: 'ru',
-            words: [
-              word('У меня́ есть брат и сестра́.', 'Akam va singlim bor.'),
-              word('Извини́те, у меня́ есть вопро́с.', 'Kechirasiz, savolim bor.'),
-              word('У вас есть ко́фе?', 'Sizda kofe bormi?'),
-              word('Его́ зову́т Ди́ма.', 'Uning ismi Dima.'),
-              word('Э́то её ребёнок.', 'Bu uning bolasi. (ayol)'),
-              word('Э́то мои́ де́ньги.', 'Bu mening pulim.'),
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: "So'zlarni to'g'ri tartibda bosing. Diqqat: ortiqcha so'z ham bor.",
+          data: build([
+            ['Savolim bor.', 'У меня́ есть вопро́с.', { extra: 'я', also: ['Есть у меня́ вопро́с.'] }],
+            [
+              'Sizda choy bormi?',
+              'У вас есть чай?',
+              { extra: 'вы', also: ['Чай у вас есть?', 'Есть у вас чай?'] },
             ],
-          },
+            [
+              'Akam va singlim bor.',
+              'У меня́ есть брат и сестра́.',
+              { extra: 'мой', also: ['У меня́ есть сестра́ и брат.'] },
+            ],
+            ['Bu uning mashinasi. (erkak)', 'Э́то его́ маши́на.', { extra: 'её' }],
+            ['Uning ismi Lena.', 'Её зову́т Ле́на.', { extra: 'его́', also: ['Зову́т её Ле́на.'] }],
+          ]),
         },
         {
           type: 'quiz',
@@ -827,6 +942,30 @@ O'zbekchadagi "sumka**m**, sumka**ng**" qo'shimchasi kerak emas: «моя́ су
               ),
               typed('"Vaqt" deb yozing.', 'вре́мя', 'вре́мя — оно́, oxiri «-мя».', 'вре́мя'),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 5,
+          data: {
+            copy: [
+              phrase('У меня́ есть брат.', 'Akam bor.'),
+              phrase('де́ньги', 'pul'),
+              phrase('вре́мя', 'vaqt'),
+              phrase('де́ти', 'bolalar'),
+              phrase('вопро́с', 'savol'),
+            ],
+            dictation: [
+              phrase('У меня́ есть вопро́с.', 'Savolim bor.'),
+              phrase('У вас есть де́ти?', 'Bolalaringiz bormi?'),
+              phrase('Э́то его́ маши́на.', 'Bu uning mashinasi. (erkak)'),
+            ],
+            own: {
+              task: "Sizda nima yoki kim bor? Uchta gap yozing, keyin do'stingizga bitta savol.",
+              sample:
+                'У меня́ есть сестра́. У меня́ есть телефо́н. У меня́ есть вре́мя. А у тебя́ есть вре́мя?',
+            },
           },
         },
         {
@@ -977,7 +1116,7 @@ O'zbekchadagi "sumka**m**, sumka**ng**" qo'shimchasi kerak emas: «моя́ су
         {
           type: 'grammar',
           title: "Ko'plik: -ы yoki -и",
-          minutes: 7,
+          minutes: 6,
           body: `O'zbekchada bitta "-lar". Ruschada ikkita: **-ы** yoki **-и**.
 
 | Bitta | Ko'p | Nima bo'ldi |
@@ -1014,7 +1153,7 @@ Ko'plikda jins yo'qoladi, hammasi bir xil: **мои́** столы́, **мои́
         {
           type: 'quiz',
           title: 'Eshiting va raqam bilan yozing',
-          minutes: 6,
+          minutes: 4,
           body: "Diqqat: 12 va 20, 13 va 3, 19 va 9 ko'p adashtiriladi.",
           data: {
             questions: [
@@ -1040,18 +1179,31 @@ Ko'plikda jins yo'qoladi, hammasi bir xil: **мои́** столы́, **мои́
         {
           type: 'exercise',
           title: "O'yin: ovoz chiqarib sanang",
-          minutes: 7,
+          minutes: 3,
           body: `Uch bosqich, har birida to'xtamay ayting:
 
 1. **Oldinga:** 1 dan 20 gacha. Vaqtni o'lchang.
 2. **Orqaga:** 20 dan 10 gacha. Qiyin, lekin eng foydalisi shu.
-3. **Sakrab:** 2, 4, 6… 20. Keyin 1, 3, 5… 19.
+3. **Sakrab:** 2, 4, 6… 20.
 
-**Atrofingizda:** beshta narsani ko'rsatib, ko'plikda ayting va sanang. Masalan: «Э́то столы́: оди́н, два, три. Три!»
-
-**«Ско́лько?» — "nechta?"** Sherigingiz bo'lsa, barmoq ko'rsating va «Ско́лько?» deb so'rang. Yolg'iz bo'lsangiz, mashina raqamlarini o'qing.
-
-Birinchi urinishdagi vaqtingizni yozib qo'ying, 7-kunda solishtirasiz.`,
+Birinchi urinishdagi vaqtingizni yozib qo'ying, 7-kunda solishtirasiz. Yo'lda mashina raqamlarini ham ruscha o'qib boring.`,
+        },
+        {
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: "So'zlarni to'g'ri tartibda bosing. Diqqat: ortiqcha so'z ham bor. Hammasi ko'plikda.",
+          data: build([
+            ['Bular mening kalitlarim.', 'Э́то мои́ ключи́.', { extra: 'мой' }],
+            [
+              'Bular kimning sumkalari?',
+              'Чьи э́то су́мки?',
+              { extra: 'чья', also: ['Э́то чьи су́мки?'] },
+            ],
+            ['Bular bizning xonalarimiz.', 'Э́то на́ши ко́мнаты.', { extra: 'на́ша' }],
+            ['Bular sizning bolalaringizmi?', 'Э́то ва́ши де́ти?', { extra: 'ваш' }],
+            ["Yo'q, meniki emas. (kalitlar)", 'Нет, не мои́.', { extra: 'моя́' }],
+          ]),
         },
         {
           type: 'quiz',
@@ -1077,6 +1229,29 @@ Birinchi urinishdagi vaqtingizni yozib qo'ying, 7-kunda solishtirasiz.`,
                 'пятна́дцать'
               ),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 4,
+          data: {
+            copy: [
+              phrase('двена́дцать', '12'),
+              phrase('пятна́дцать', '15'),
+              phrase('два́дцать', '20'),
+              phrase('ключи́', 'kalitlar'),
+              phrase('ко́мнаты', 'xonalar'),
+            ],
+            dictation: [
+              phrase('Э́то мои́ ключи́.', 'Bular mening kalitlarim.'),
+              phrase('Но́мер двена́дцать.', '12-xona.'),
+              phrase('Чьи э́то су́мки?', 'Bular kimning sumkalari?'),
+            ],
+            own: {
+              task: "Uyingizdagi uchta narsani ko'plikda yozing. Bittasini sanab, sonini so'z bilan yozing.",
+              sample: 'Э́то на́ши столы́: оди́н, два, три. Э́то мои́ ключи́. Э́то на́ши ко́мнаты.',
+            },
           },
         },
         {
@@ -1208,7 +1383,7 @@ Birinchi urinishdagi vaqtingizni yozib qo'ying, 7-kunda solishtirasiz.`,
         {
           type: 'words',
           title: "Yangi so'zlar",
-          minutes: 6,
+          minutes: 5,
           core: true,
           data: {
             vocab: true,
@@ -1264,7 +1439,7 @@ Javobda narsa o'rniga uning jinsidagi "u" ishlatiladi:
         {
           type: 'exercise',
           title: "O'qing: xostel e'lonlari",
-          minutes: 6,
+          minutes: 3,
           body: `Oshxona eshigida uchta e'lon turibdi. Lug'atsiz o'qing.
 
 > **1.** ЧЬИ ЭТО КЛЮЧИ? Ключи здесь, у меня. Лена, администратор.
@@ -1273,47 +1448,81 @@ Javobda narsa o'rniga uning jinsidagi "u" ishlatiladi:
 
 > **3.** ВНИМАНИЕ! Чья это книга? Книга и ручка здесь, касса. Спасибо! Жасур.
 
-(**внима́ние** — diqqat; **у меня́** — menda)
-
-**Savollar:**
-
-1. Kalitlar kimda?
-2. Dima nimani qidiryapti? U qaysi xonada turadi?
-3. Jasur nimalarni topib olgan? Ular qayerda?
-
-**Javoblar:** 1) Lenada, administratorda. 2) Zaryadlovchini; 6-xonada. 3) Kitob va ruchkani; kassada.`,
+(**внима́ние** — diqqat; **у меня́** — menda)`,
         },
         {
-          type: 'exercise',
-          title: 'Yozing: qisqa xabar',
-          minutes: 6,
-          body: `Telefoningizda, rus klaviaturasida yozing. Ikki vaziyat:
-
-**1. Yo'qotdingiz.** Do'stingizga: salom, narsangiz qani va u do'stingizda emasmi? Ikki-uch gap yetarli.
-
-**2. Topdingiz.** Guruhga: "Bu kimning sumkasi? U shu yerda."
-
-**Namuna:**
-
-- Привет! Где моя книга? Она у тебя?
-- Здравствуйте! Чья это сумка? Она здесь. Спасибо!
-
-Tekshiring: narsaning jinsi «мой/моя́» va «он/она́» bilan mosmi? Urg'u belgisini yozish kerak emas, ruslar ham yozmaydi.`,
+          type: 'quiz',
+          title: "E'lonlarni tushundingizmi?",
+          minutes: 2,
+          body: "E'lonlarga qaytib qarasangiz ham bo'ladi: hayotda ham shunday o'qiymiz.",
+          data: {
+            questions: [
+              pick(
+                'Kalitlar kimda?',
+                ['Dimada', 'Lenada', 'Jasurda'],
+                1,
+                'Ключи́ здесь, у меня́. Ле́на.'
+              ),
+              {
+                ...pick(
+                  "Buni kim yo'qotgan?",
+                  ['Dima', 'Lena', 'Jasur'],
+                  0,
+                  "Где моя́ заря́дка? — Dimaning e'loni."
+                ),
+                image: picture('zaryadka'),
+              },
+              typed(
+                'Dima qaysi xonada turadi? Raqam bilan yozing.',
+                ['6', 'шесть'],
+                'Мой но́мер — шесть.'
+              ),
+              pick(
+                "Kitobingizni yo'qotdingiz. Qayerga borasiz?",
+                ['kassaga', 'oltinchi xonaga', 'uyga'],
+                0,
+                'Кни́га и ру́чка здесь, ка́сса.'
+              ),
+            ],
+          },
+        },
+        {
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: "So'zlarni to'g'ri tartibda bosing. Diqqat: ortiqcha so'z ham bor.",
+          data: build([
+            ['Telefonim qani?', 'Где мой телефо́н?', { extra: 'моя́', also: ['Мой телефо́н где?'] }],
+            ['Mana u. (kitob)', 'Вот она́.', { extra: 'он' }],
+            [
+              'Narsalarim shu yerda.',
+              'Мои́ ве́щи здесь.',
+              { extra: 'мой', also: ['Здесь мои́ ве́щи.'] },
+            ],
+            [
+              'Hujjatlaringiz qayerda?',
+              'Где ва́ши докуме́нты?',
+              { extra: 'ваш', also: ['Ва́ши докуме́нты где?'] },
+            ],
+            ['Akam uyda.', 'Мой брат до́ма.', { extra: 'дом' }],
+          ]),
         },
         {
           type: 'words',
-          title: "Avval o'zingiz ayting",
-          minutes: 4,
-          body: SELF_TEST,
+          title: 'Gapirish: narsamni qidiryapman',
+          minutes: 3,
+          body: `Kafeda narsangizni qoldirdingiz va qo'ng'iroq qilyapsiz. O'zbekcha rejaga qarab **ruscha ayting** va ovozingizni yozing. Keyin namunani ochib, solishtiring.
+
+Ikkinchi urinishda sumka o'rniga o'z narsangizni qo'ying: кни́га, телефо́н, ключи́.`,
           data: {
             hide: 'ru',
+            record: true,
             words: [
-              word('Где мой телефо́н?', 'Telefonim qani?'),
-              word('Извини́те, где ка́сса?', 'Kechirasiz, kassa qayerda?'),
-              word('Я до́ма.', 'Men uydaman.'),
-              word('У вас есть ру́чка?', 'Sizda ruchka bormi?'),
-              word('Ва́ши докуме́нты, пожа́луйста.', 'Hujjatlaringizni bering, iltimos.'),
-              word('Мои́ ве́щи здесь.', 'Narsalarim shu yerda.'),
+              word('Алло́! Здра́вствуйте!', '1. Salom bering'),
+              word('Извини́те, у меня́ есть вопро́с.', '2. Savolingiz borligini ayting'),
+              word('Моя́ су́мка здесь?', "3. Sumkangiz o'sha yerdami, so'rang"),
+              word('Там телефо́н и докуме́нты.', '4. Ichida nima borligini ayting'),
+              word('Да, э́то моя́ су́мка! Спаси́бо!', "5. Xursand bo'ling va rahmat ayting"),
             ],
           },
         },
@@ -1350,6 +1559,30 @@ Tekshiring: narsaning jinsi «мой/моя́» va «он/она́» bilan mosmi
                 'ру́чка: «ч» dan keyin «к».'
               ),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv: qisqa xabar',
+          minutes: 6,
+          body: "Uchinchi topshiriqdagi xabarni keyin telefoningizda ham yozib ko'ring. Urg'u belgisini yozish kerak emas, ruslar ham yozmaydi.",
+          data: {
+            copy: [
+              phrase('где', 'qayerda'),
+              phrase('здесь', 'shu yerda'),
+              phrase('кни́га', 'kitob'),
+              phrase('докуме́нт', 'hujjat'),
+              phrase('ве́щи', 'narsalar'),
+            ],
+            dictation: [
+              phrase('Где моя́ су́мка?', 'Sumkam qani?'),
+              phrase('Она́ здесь.', 'U shu yerda. (sumka)'),
+              phrase('Мои́ докуме́нты до́ма.', 'Hujjatlarim uyda.'),
+            ],
+            own: {
+              task: "Ikkita xabar yozing. 1) Do'stingizga: salom, kitobingiz qani, u do'stingizda emasmi? 2) Guruhga: bu kimning sumkasi, u shu yerda.",
+              sample: 'Приве́т! Где моя́ кни́га? Она́ у тебя́? Здра́вствуйте! Чья э́то су́мка? Она́ здесь.',
+            },
           },
         },
         {
@@ -1419,16 +1652,14 @@ Tekshiring: narsaning jinsi «мой/моя́» va «он/она́» bilan mosmi
           core: true,
           url: 'https://www.youtube.com/watch?v=td5vJlPmV_I',
           sourceName: 'Comprehensible Russian',
-          body: `Bir daqiqalik video, ikki marta ko'ring. Vazifa: Innaning kimi bor?
+          body: `Bir daqiqalik video, ikki marta ko'ring. Vazifa: Innaning kimi bor? Javobni pastdagi «Tushundingizmi?» savollarida tekshirasiz.
 
-Javob: eri va qizi — «У меня́ есть муж. И у меня́ есть дочь».
-
-Endi videoni to'xtatib, o'zingiz haqingizda xuddi shunday ayting.`,
+Keyin videoni to'xtatib, o'zingiz haqingizda xuddi shunday ayting.`,
         },
         {
           type: 'video',
           title: "Bir oila, ko'p odam",
-          minutes: 8,
+          minutes: 7,
           core: true,
           url: 'https://www.youtube.com/watch?v=AKRVX3MG-ds',
           sourceName: 'Comprehensible Russian',
@@ -1446,27 +1677,21 @@ Eshitasiz, lekin yodlash shart emas: **роди́тели** — ota-ona; **от�
           sourceName: 'Learn Russian with Anya and Ivan',
           body: `Anya buvisiga nimanidir ko'rsatadi: «Вот там…». Buvi noto'g'ri tushunadi. **Hamma so'zni bilasiz!**
 
-Savollar: 1) «Ко́смос» aslida nima? 2) Sharbat qayerda: там yoki тут?
-
-Javob: 1) Restoranning nomi. 2) Тут — «Сок тут».`,
+Vazifa: «Ко́смос» aslida nima ekan?`,
         },
         {
           type: 'exercise',
-          title: 'Soyadek ergashing',
-          minutes: 4,
-          body: `5-kundagi «Где моя сумка?» dialogining 1-sahnasini oching.
-
-1. Matnga qarab bir marta tinglang.
-2. Yana qo'ying va Jasur bilan **bir vaqtda** ayting. Hayrati bilan: «Руста́м-ака́?! Ой!»
-3. Uchinchi marta Rustam akaning o'rnida ayting: «Где мой телефо́н? Где моя́ су́мка?»`,
+          title: 'Rolda gapirish: Jasur va Rustam aka',
+          minutes: 2,
+          body: "5-kunni ochib, dialogda «Rolda gapirish» ni bosing va **Jasur** ni tanlang.\n\n1. Birinchi marta matnga qarab ayting.\n2. Ikkinchi marta faqat o'zbekchasiga qarab, hayrat bilan ayting: «Руста́м-ака́?! Ой!»\n3. Vaqtingiz bo'lsa, Rustam akaning o'rnida ham gapiring.",
         },
         {
           type: 'words',
           title: 'Hafta hikoyasi',
-          minutes: 5,
-          body: `Tanish so'zlar bilan butun hafta. O'qing, tinglang, keyin tarjimani oching.
+          minutes: 3,
+          body: `Tanish so'zlar bilan butun hafta. O'qing, tinglang, tarjimani faqat tekshirish uchun oching.
 
-O'zbekcha javob bering: sumkada nimalar bor edi? Kalitlar nima uchun?`,
+Keyin pastdagi savollarga matnga qaramasdan javob bering.`,
           data: {
             hide: 'uz',
             words: [
@@ -1489,6 +1714,63 @@ O'zbekcha javob bering: sumkada nimalar bor edi? Kalitlar nima uchun?`,
             ],
           },
         },
+        {
+          type: 'quiz',
+          title: 'Tushundingizmi?',
+          minutes: 2,
+          body: 'Birinchi ikki savol — videolardan, qolgani hikoyadan.',
+          data: {
+            questions: [
+              pick(
+                'Innaning kimi bor?',
+                ["eri va o'g'li", 'eri va qizi', 'akasi va singlisi'],
+                1,
+                '«У меня́ есть муж. И у меня́ есть дочь.»'
+              ),
+              pick(
+                'Buvi haqidagi hikoyada «Ко́смос» aslida nima?',
+                ['restoran', 'mehmonxona', 'raketa'],
+                0,
+                'Restoranning nomi «Ко́смос» ekan.'
+              ),
+              pick(
+                'Sumka kimniki ekan?',
+                ['Viktorniki', 'Olganiki', 'Rustam akaniki'],
+                2,
+                'Она́ здесь, Руста́м-ака́!'
+              ),
+              pick(
+                'Hikoyadagi rasmda kimlar bor?',
+                ["o'g'il va qiz", 'buvi va bobo', 'er va xotin'],
+                0,
+                'Э́то фо́то: сын и дочь.'
+              ),
+              pick(
+                'Qaysi xona haqida gapiryapti?',
+                ['11-xona', '12-xona', '20-xona'],
+                2,
+                'два́дцать — 20.',
+                'Но́мер два́дцать — э́то то́же наш хо́стел.'
+              ),
+            ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 3,
+          data: {
+            dictation: [
+              phrase('Чья э́то су́мка?', 'Bu kimning sumkasi?'),
+              phrase('Там де́ньги и ключи́.', 'U yerda pul va kalitlar bor.'),
+              phrase('У меня́ есть сын и дочь.', "O'g'lim va qizim bor."),
+            ],
+            own: {
+              task: 'Sumka haqida hikoyadagidek uchta gap yozing.',
+              sample: 'Вот су́мка. Там телефо́н и де́ньги. Она́ не моя́.',
+            },
+          },
+        },
       ],
     },
     // ------------------------------------------------------------------ 7-kun
@@ -1503,7 +1785,7 @@ O'zbekcha javob bering: sumkada nimalar bor edi? Kalitlar nima uchun?`,
           title: '3-nazorat: 15 savol',
           minutes: 12,
           core: true,
-          body: `15 tadan 11 ta va undan ko'p to'g'ri javob — hafta o'zlashtirildi. Izoh oxirida qaysi kunni takrorlash kerakligi yozilgan.
+          body: `15 tadan 11 ta va undan ko'p to'g'ri javob — hafta o'zlashtirildi. Xato qilsangiz, natija tagida qaysi kunni takrorlash kerakligi chiqadi.
 
 Bu rasmiy sertifikat emas.`,
           data: {
@@ -1578,28 +1860,32 @@ Bu rasmiy sertifikat emas.`,
         },
         {
           type: 'words',
-          title: 'Tayyorgarlik: namuna hikoya',
-          minutes: 6,
-          body: "Madina o'z oilasi haqida gapiryapti. Avval tinglang, keyin har gapni **o'zingizniki bilan** almashtiring.",
+          title: 'Gapirish: mening oilam',
+          minutes: 8,
+          body: `Yangi hamkasbingiz oilangiz haqida so'radi. O'zbekcha rejaga qarab, **o'z oilangiz haqida ruscha ayting** va ovozingizni yozing. Keyin Madinaning namunasini ochib, solishtiring:
+
+- Erkaklarga «мой», ayollarga «моя́» dedim.
+- «Его́» ni \"yivo\" deb aytdim.
+- «Он есть врач» demadim: ortiqcha so'z yo'q.
+- To'xtagan joyimni 3 marta takrorladim.
+
+2-haftadagi yozuvingizni ham tinglang. Farqni sezyapsizmi?`,
           data: {
-            hide: 'uz',
+            hide: 'ru',
+            record: true,
             words: [
-              word('Здра́вствуйте! Э́то моя́ семья́.', 'Assalomu alaykum! Bu — mening oilam.', {
+              word('Здра́вствуйте! Э́то моя́ семья́.', "1. Salom bering va oilangizni ko'rsating", {
                 voice: 'madina',
               }),
-              word(
-                'Э́то мой па́па. Его́ зову́т Али́шер. Он инжене́р.',
-                'Bu dadam. Ismi Alisher. U muhandis.',
-                { voice: 'madina' }
-              ),
-              word('Э́то моя́ ма́ма. Её зову́т Дилба́р.', 'Bu oyim. Ismi Dilbar.', { voice: 'madina' }),
-              word('У меня́ есть брат и сестра́.', 'Akam va singlim bor.', { voice: 'madina' }),
-              word(
-                'Мой брат — води́тель. У него́ есть маши́на.',
-                'Akam — haydovchi. Uning mashinasi bor. (у него́ — unda)',
-                { voice: 'madina' }
-              ),
-              word('А э́то на́ша ба́бушка. Она́ до́ма.', 'Bu esa buvimiz. U uyda.', { voice: 'madina' }),
+              word('Э́то мой па́па. Его́ зову́т Али́шер. Он инжене́р.', '2. Dadangiz: ismi va kasbi', {
+                voice: 'madina',
+              }),
+              word('Э́то моя́ ма́ма. Её зову́т Дилба́р.', '3. Oyingiz: ismi', { voice: 'madina' }),
+              word('У меня́ есть брат и сестра́.', '4. Yana kimingiz bor', { voice: 'madina' }),
+              word('А э́то на́ша ба́бушка. Она́ до́ма.', '5. Buvingiz yoki bobongiz: qayerda', {
+                voice: 'madina',
+              }),
+              word('А у вас есть де́ти?', "6. Suhbatdoshdan so'rang", { voice: 'madina' }),
             ],
           },
         },
@@ -1610,25 +1896,28 @@ Bu rasmiy sertifikat emas.`,
           body: `Bu topshiriq ekrandan tashqarida bajariladi.
 
 1. 1-kunda tanlagan oilaviy rasmingizni oling.
-2. **5–6 gap** tuzing: kim, ismi nima, kasbi nima. Kamida bitta «У меня́ есть…» bo'lsin.
-3. Rasmga qarab, qog'ozga qaramasdan ayting va **ovozingizni yozib oling**.
-4. Tinglang va o'zingizni tekshiring:
-   - erkaklarga «мой», ayollarga «моя́» dedimmi?
-   - «его́» ni "yivo" deb aytdimmi?
-   - «Он есть врач» demadimmi?
-5. Yozuvni oilangizdan biriga eshittiring. Ruscha bilmasa — tarjima qilib bering!`,
+2. Uni bitta odamga ko'rsatib, **5–6 gap** ayting: kim, ismi nima, kasbi nima. Kamida bitta «У меня́ есть…» bo'lsin. Qog'ozga qaramang.
+3. Undan ham so'rang: «А у вас есть де́ти?» yoki «А у тебя́ есть брат?»
+4. Ruscha bilmasa, tarjima qilib bering. Siz endi bir oz o'qituvchisiz!
+5. Sherik topilmasa, rasmga qarab ovozingizni yozing va oilangizga eshittiring.`,
         },
         {
-          type: 'exercise',
+          type: 'notebook',
           title: 'Yozish: beshta narsam',
           minutes: 6,
-          body: `Sumkangiz yoki stolingizdagi 5 ta narsani ruscha yozing. Har biriga ikki gap:
-
-> Это мой телефон. Он здесь.
-
-Kamida bittasi ko'plikda bo'lsin: «Это мои ключи. Они здесь».
-
-So'zlar: телефон, паспорт, ключи, сумка, книга, ручка, зарядка, деньги, документы, стол, окно.`,
+          body: "So'zlar: телефо́н, па́спорт, ключи́, су́мка, кни́га, ру́чка, заря́дка, де́ньги, докуме́нты, стол, окно́.",
+          data: {
+            dictation: [
+              phrase('Э́то моя́ семья́.', 'Bu mening oilam.'),
+              phrase('У меня́ есть брат и сестра́.', 'Akam va singlim bor.'),
+              phrase('Где мои́ ключи́?', 'Kalitlarim qani?'),
+            ],
+            own: {
+              task: "Sumkangiz yoki stolingizdagi 5 ta narsani yozing: har biriga ikki gap. Kamida bittasi ko'plikda bo'lsin.",
+              sample:
+                'Э́то мой телефо́н. Он здесь. Э́то моя́ ру́чка. Она́ тут. Э́то мои́ ключи́. Они́ то́же здесь.',
+            },
+          },
         },
         {
           type: 'exercise',
