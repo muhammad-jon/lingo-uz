@@ -1,11 +1,16 @@
 import type { CourseContent } from '../../src/server/content/format';
 
-import { line, pick, word, typed } from './helpers';
+import { drill } from './drill';
+import { build } from './build';
+import { picture } from './pictures';
+import { line, pick, word, typed, phrase } from './helpers';
 
 // ----------------------------------------------------------------------
 
 const SELF_TEST =
   "O'zbekchasini o'qing → **ovoz chiqarib** ruschasini ayting → keyin javobni ochib, tinglang.";
+
+const BUILD = "So'zlarni to'g'ri tartibda bosing. Diqqat: ortiqcha so'z ham bor.";
 
 export const week11: CourseContent['modules'][number] = {
   slug: 'h11-hujjatlar-va-sanalar',
@@ -23,7 +28,7 @@ export const week11: CourseContent['modules'][number] = {
         {
           type: 'quiz',
           title: 'Eslash: 10-hafta',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               typed('Сейча́с я … на авто́бусе. (е́хать)', 'е́ду', 'Transport → е́ду.'),
@@ -187,7 +192,7 @@ Bu shaklning nomi — **roditelniy kelishik**. Bu hafta u hamma joyda uchraydi.
         {
           type: 'quiz',
           title: "Bor edi, endi yo'q",
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               typed('Есть сок. → Нет … .', 'со́ка', 'undosh → +а.'),
@@ -200,38 +205,77 @@ Bu shaklning nomi — **roditelniy kelishik**. Bu hafta u hamma joyda uchraydi.
           },
         },
         {
-          type: 'words',
-          title: 'Talaffuz: «г» emas, «в»',
-          minutes: 4,
+          type: 'drill',
+          title: 'Quloq mashqi: ничего́ yoki никого́?',
+          minutes: 2,
           body: `So'z oxiridagi **-ого / -его** "-ova / -yevo" deb o'qiladi: **его́** — "yivo", **ничего́** — "nichivo". «Сего́дня» ichida ham shunday: "sivodnya".
 
 Istisno: **мно́го** va **до́рого** da «г» o'z holicha qoladi.`,
-          data: {
-            words: [
-              word('его́', '"yivo" — uning, uni'),
-              word('сего́дня', '"sivodnya" — bugun'),
-              word('ничего́', '"nichivo" — hech narsa'),
-              word('никого́', '"nikavo" — hech kim'),
-              word('но́вого го́да нет', '"novava" — yangi yil yo\'q'),
-              word('мно́го, до́рого', 'bu yerda «г» — "g"'),
-            ],
-          },
+          data: drill('его́ сего́дня ничего́ никого́ мно́го до́рого', [
+            ['ничего́', 'ничего́ никого́'],
+            ['никого́', 'ничего́ никого́'],
+            ['Здесь никого́ нет.', 'ничего́ никого́'],
+            ['нет воды́', 'вода́ воды́'],
+            ['нет ру́чки', 'ру́чка ру́чки'],
+            ['Э́то не па́спорт.', 'не нет', 'не'],
+            ['Биле́та нет.', 'не нет', 'нет'],
+          ]),
         },
         {
-          type: 'words',
-          title: "Avval o'zingiz ayting",
-          minutes: 4,
-          body: SELF_TEST,
-          data: {
-            hide: 'ru',
-            words: [
-              word('У меня́ нет па́спорта.', "Pasportim yo'q."),
-              word('В ко́мнате никого́ нет.', "Xonada hech kim yo'q."),
-              word('Я ничего́ не понима́ю.', 'Hech narsani tushunmayapman.'),
-              word('О́череди нет.', "Navbat yo'q."),
-              word('Извини́те, э́то оши́бка.', 'Kechirasiz, bu xato.'),
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: BUILD,
+          data: build([
+            [
+              "Pasportim yo'q.",
+              'У меня́ нет па́спорта.',
+              {
+                extra: 'па́спорт',
+                also: ['Па́спорта у меня́ нет.', 'У меня́ па́спорта нет.', 'Нет у меня́ па́спорта.'],
+              },
             ],
-          },
+            [
+              "Bugun suv yo'q.",
+              'Сего́дня нет воды́.',
+              {
+                extra: 'вода́',
+                also: [
+                  'Воды́ сего́дня нет.',
+                  'Сего́дня воды́ нет.',
+                  'Нет сего́дня воды́.',
+                  'Воды́ нет сего́дня.',
+                ],
+              },
+            ],
+            [
+              "Uyda hech kim yo'q.",
+              'До́ма никого́ нет.',
+              {
+                extra: 'ничего́',
+                also: [
+                  'Никого́ нет до́ма.',
+                  'Никого́ до́ма нет.',
+                  'До́ма нет никого́.',
+                  'Нет никого́ до́ма.',
+                ],
+              },
+            ],
+            ['Bu xato emas.', 'Э́то не оши́бка.', { extra: 'нет' }],
+            [
+              "Bankda navbat yo'q.",
+              'В ба́нке нет о́череди.',
+              {
+                extra: 'о́чередь',
+                also: [
+                  'О́череди в ба́нке нет.',
+                  'В ба́нке о́череди нет.',
+                  'Нет о́череди в ба́нке.',
+                  'О́череди нет в ба́нке.',
+                ],
+              },
+            ],
+          ]),
         },
         {
           type: 'quiz',
@@ -242,7 +286,10 @@ Istisno: **мно́го** va **до́рого** da «г» o'z holicha qoladi.`,
             questions: [
               typed('У меня́ нет … . (телефо́н)', 'телефо́на', 'undosh → +а.'),
               typed('Там нет … . (шко́ла)', 'шко́лы', 'а → ы.'),
-              pick('«срок» — bu…', ['navbat', 'muddat', 'javob'], 1, 'срок — muddat.'),
+              {
+                ...pick('Rasmda nima?', ['о́чередь', 'оши́бка', 'отве́т'], 0, 'о́чередь — navbat.'),
+                image: picture('ochered'),
+              },
               pick(
                 'Nimani eshitdingiz?',
                 ['Здесь никого́ нет.', 'Здесь ничего́ нет.', 'Сего́дня ничего́ нет.'],
@@ -253,6 +300,30 @@ Istisno: **мно́го** va **до́рого** da «г» o'z holicha qoladi.`,
               pick('У нас нет … .', ['ча́я', 'чай', 'ча́ы'], 0, 'й → я.'),
               pick('«по́мощь» — bu…', ['yordam', 'sabab', 'xato'], 0, 'по́мощь — yordam.'),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 5,
+          data: {
+            copy: [
+              phrase('нет па́спорта', "pasport yo'q"),
+              phrase('нет воды́', "suv yo'q"),
+              phrase('нет ру́чки', "ruchka yo'q"),
+              phrase('ничего́', 'hech narsa'),
+              phrase('о́чередь', 'navbat'),
+              phrase('оши́бка', 'xato'),
+            ],
+            dictation: [
+              phrase('У меня́ нет вре́мени.', "Vaqtim yo'q."),
+              phrase('Здесь никого́ нет.', "Bu yerda hech kim yo'q."),
+              phrase('Э́то не пробле́ма.', 'Bu muammo emas.'),
+            ],
+            own: {
+              task: `Hozir yoningizda nima yo'q? Uchta gap yozing: «У меня́ нет…». Keyin «нет» dan keyingi harflarni tagiga chizib tekshiring.`,
+              sample: `У меня́ нет ру́чки. У меня́ нет маши́ны. Здесь нет воды́. Но э́то не пробле́ма!`,
+            },
           },
         },
         {
@@ -275,7 +346,7 @@ Istisno: **мно́го** va **до́рого** da «г» o'z holicha qoladi.`,
         {
           type: 'quiz',
           title: 'Eslash',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               typed('Нет … . (биле́т)', 'биле́та', 'undosh → +а.'),
@@ -301,7 +372,7 @@ Istisno: **мно́го** va **до́рого** da «г» o'z holicha qoladi.`,
         {
           type: 'quiz',
           title: "O'zingiz toping: bitta shakl, uch vazifa",
-          minutes: 5,
+          minutes: 4,
           body: `Har qatorda qalin so'zlarning oxiriga qarang:
 
 - Нет **Ди́мы**. — Dima yo'q.
@@ -336,7 +407,7 @@ Istisno: **мно́го** va **до́рого** da «г» o'z holicha qoladi.`,
         {
           type: 'grammar',
           title: 'Kimning, kimdan, nimasiz',
-          minutes: 7,
+          minutes: 6,
           core: true,
           body: `**1. "-ning": egasi keyin turadi.**
 
@@ -377,7 +448,7 @@ Siz bularni bilardingiz: **из** Ташке́нта, **по́сле** рабо�
         {
           type: 'words',
           title: "Yangi so'zlar: pochta",
-          minutes: 6,
+          minutes: 5,
           core: true,
           data: {
             vocab: true,
@@ -478,13 +549,13 @@ Siz bularni bilardingiz: **из** Ташке́нта, **по́сле** рабо�
               'без — …siz.'
             ),
             after:
-              "Iraning pasporti onasiga — Qozonga ketyapti! Pochta soat oltigacha. Hozir esa 17:40. Ertaga ertalab eng birinchi bo'lib borish kerak.",
+              "Iraning pasporti onasiga — Qozonga ketyapti! Bugun esa pochta yopiq. Ertaga ertalab eng birinchi bo'lib borish kerak.",
           },
         },
         {
           type: 'quiz',
           title: 'От, до, без, для, у',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               pick('Письмо́ … сестры́.', ['от', 'без', 'до'], 0, 'opamdan → от.'),
@@ -497,20 +568,48 @@ Siz bularni bilardingiz: **из** Ташке́нта, **по́сле** рабо�
           },
         },
         {
-          type: 'words',
-          title: "Avval o'zingiz ayting",
-          minutes: 4,
-          body: SELF_TEST,
-          data: {
-            hide: 'ru',
-            words: [
-              word('Чей э́то па́спорт? — Э́то па́спорт Ди́мы.', 'Bu kimning pasporti? — Dimaniki.'),
-              word('Где ключ от ко́мнаты?', 'Xonaning kaliti qayerda?'),
-              word('Чай без са́хара, пожа́луйста.', 'Shakarsiz choy, iltimos.'),
-              word('Э́то письмо́ от бра́та.', 'Bu akamdan xat.'),
-              word('Я хочу́ получи́ть посы́лку.', "Jo'natmani olmoqchiman."),
+          type: 'drill',
+          title: "Quloq mashqi: qisqa so'zlarni ushlang",
+          minutes: 2,
+          body: `Bu so'zlar juda tez aytiladi va keyingi so'zga yopishib ketadi: **от ма́мы** — "atmami", **без са́хара** — "bissaxara". Boshini tinglang.`,
+          data: drill('до для без ма́мы бра́та са́хара врача́', [
+            ['от ма́мы', 'от до для', 'от'],
+            ['для ма́мы', 'от до для', 'для'],
+            ['до ве́чера', 'от до для', 'до'],
+            ['без са́хара', 'без из', 'без'],
+            ['из Ташке́нта', 'без из', 'из'],
+            ['у врача́', 'у от', 'у'],
+            ['от врача́', 'у от', 'от'],
+          ]),
+        },
+        {
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: `${BUILD} Avval narsa, keyin egasi.`,
+          data: build([
+            ['Bu akamning mashinasi.', 'Э́то маши́на бра́та.', { extra: 'брат' }],
+            [
+              'Shakarsiz choy, iltimos.',
+              'Чай без са́хара, пожа́луйста.',
+              { extra: 'для', also: ['Пожа́луйста, чай без са́хара.'] },
             ],
-          },
+            [
+              "Bu onam uchun sovg'a.",
+              'Э́то пода́рок для ма́мы.',
+              { extra: 'от', also: ['Э́то для ма́мы пода́рок.'] },
+            ],
+            [
+              'Xonaning kaliti qayerda?',
+              'Где ключ от ко́мнаты?',
+              { extra: 'для', also: ['Ключ от ко́мнаты где?'] },
+            ],
+            [
+              'Kechgacha ishlaymiz.',
+              'Мы рабо́таем до ве́чера.',
+              { extra: 'ве́чер', also: ['До ве́чера мы рабо́таем.', 'Мы до ве́чера рабо́таем.'] },
+            ],
+          ]),
         },
         {
           type: 'quiz',
@@ -529,9 +628,40 @@ Siz bularni bilardingiz: **из** Ташке́нта, **по́сле** рабо�
                 "Bu onamdan sovg'a.",
                 'Э́то пода́рок от ма́мы.'
               ),
-              pick('«посы́лка» — bu…', ['xat', "jo'natma", 'pochta'], 1, "посы́лка — jo'natma."),
+              {
+                ...pick(
+                  'Rasmda nima?',
+                  ['письмо́', 'посы́лка', 'квита́нция'],
+                  1,
+                  "посы́лка — jo'natma."
+                ),
+                image: picture('posylka'),
+              },
               pick('Я … Самарка́нда.', ['от', 'из', 'у'], 1, 'joydan → из.'),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 4,
+          data: {
+            copy: [
+              phrase('па́спорт Ди́мы', 'Dimaning pasporti'),
+              phrase('письмо́ от ма́мы', 'onamdan xat'),
+              phrase('чай без са́хара', 'shakarsiz choy'),
+              phrase('пода́рок для сестры́', "opam uchun sovg'a"),
+              phrase('посы́лка', "jo'natma"),
+            ],
+            dictation: [
+              phrase('Где ключ от ко́мнаты?', 'Xonaning kaliti qayerda?'),
+              phrase('Э́то телефо́н бра́та.', 'Bu akamning telefoni.'),
+              phrase('Я был на по́чте.', 'Men pochtada edim.'),
+            ],
+            own: {
+              task: `Atrofingizdagi uchta narsa kimniki? Yozing: «Э́то телефо́н…». Keyin bitta sovg'a haqida: «Э́то пода́рок для…»`,
+              sample: `Э́то телефо́н бра́та. Э́то су́мка ма́мы. Э́то кни́га сестры́. Э́то пода́рок для па́пы.`,
+            },
           },
         },
         {
@@ -554,7 +684,7 @@ Siz bularni bilardingiz: **из** Ташке́нта, **по́сле** рабо�
         {
           type: 'quiz',
           title: 'Eslash',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               typed('Па́спорт … . (И́ра)', 'И́ры', 'И́ра → И́ры.'),
@@ -575,7 +705,7 @@ Siz bularni bilardingiz: **из** Ташке́нта, **по́сле** рабо�
         {
           type: 'words',
           title: "Yangi so'zlar: yosh va odamlar",
-          minutes: 6,
+          minutes: 5,
           core: true,
           data: {
             vocab: true,
@@ -693,7 +823,7 @@ Siz bularni bilardingiz: **из** Ташке́нта, **по́сле** рабо�
         {
           type: 'grammar',
           title: '1 год, 2 го́да, 5 лет',
-          minutes: 6,
+          minutes: 5,
           body: `O'zbekchada sondan keyin so'z o'zgarmaydi: "bir yil, besh yil". Ruschada **uchta guruh** bor:
 
 | Son | yil | soat | daqiqa | kg |
@@ -732,7 +862,7 @@ Lekin **11, 12, 13, 14** — doim uchinchi guruh: оди́ннадцать ле�
         {
           type: 'quiz',
           title: 'Tinglang va yozing: yosh, vaqt, narx',
-          minutes: 6,
+          minutes: 5,
           body: "Har gapni ko'pi bilan ikki marta tinglang. Javobni raqam bilan yozing.",
           data: {
             questions: [
@@ -778,7 +908,7 @@ Lekin **11, 12, 13, 14** — doim uchinchi guruh: оди́ннадцать ле�
         {
           type: 'quiz',
           title: 'Год, го́да yoki лет?',
-          minutes: 4,
+          minutes: 3,
           data: {
             questions: [
               pick('два́дцать …', ['год', 'го́да', 'лет'], 2, '5–20 → лет.'),
@@ -791,20 +921,53 @@ Lekin **11, 12, 13, 14** — doim uchinchi guruh: оди́ннадцать ле�
           },
         },
         {
-          type: 'words',
-          title: "Avval o'zingiz ayting",
-          minutes: 4,
-          body: SELF_TEST,
-          data: {
-            hide: 'ru',
-            words: [
-              word('Ско́лько вам лет?', 'Necha yoshdasiz?'),
-              word('Мне два́дцать лет.', 'Yigirma yoshdaman.'),
-              word('Кто после́дний?', 'Oxirgi kim? (navbatda)'),
-              word('Приме́рно де́сять мину́т.', "Taxminan o'n daqiqa."),
-              word('Здесь не́сколько челове́к.', 'Bu yerda bir necha kishi bor.'),
+          type: 'drill',
+          title: 'Quloq mashqi: 12, 19 yoki 90?',
+          minutes: 2,
+          body: `Yosh va vaqtda oxirgi so'z ham yordam beradi: «го́да» eshitilsa, son 2, 3 yoki 4 bilan tugagan. **-на́дцать** tez aytilganda "-natsat" bo'ladi.`,
+          data: drill('год го́да лет час часа́ часо́в мину́та мину́ты мину́т', [
+            ['два́дцать оди́н год', 'год го́да лет'],
+            ['три го́да', 'год го́да лет'],
+            ['пять лет', 'год го́да лет'],
+            ['два часа́', 'час часа́ часо́в', 'часа́'],
+            ['шесть часо́в', 'час часа́ часо́в', 'часо́в'],
+            ['девятна́дцать лет', '12 19 90', '19'],
+            ['двена́дцать лет', '12 19 20', '12'],
+          ]),
+        },
+        {
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: BUILD,
+          data: build([
+            ['Necha yoshdasiz?', 'Ско́лько вам лет?', { extra: 'год', also: ['Вам ско́лько лет?'] }],
+            ['Yigirma bir yoshdaman.', 'Мне два́дцать оди́н год.', { extra: 'лет' }],
+            [
+              'Taxminan ikki soat.',
+              'Приме́рно два часа́.',
+              { extra: 'часо́в', also: ['Два часа́ приме́рно.'] },
             ],
-          },
+            [
+              "O'n daqiqadan beri kutyapman.",
+              'Я жду уже́ де́сять мину́т.',
+              {
+                extra: 'мину́ты',
+                also: [
+                  'Я уже́ жду де́сять мину́т.',
+                  'Я уже́ де́сять мину́т жду.',
+                  'Уже́ де́сять мину́т я жду.',
+                  'Я жду де́сять мину́т уже́.',
+                  'Де́сять мину́т я уже́ жду.',
+                ],
+              },
+            ],
+            [
+              'Bu yerda yaxshi odamlar bor.',
+              'Здесь хоро́шие лю́ди.',
+              { extra: 'челове́к', also: ['Лю́ди здесь хоро́шие.', 'Хоро́шие лю́ди здесь.'] },
+            ],
+          ]),
         },
         {
           type: 'quiz',
@@ -836,6 +999,29 @@ Lekin **11, 12, 13, 14** — doim uchinchi guruh: оди́ннадцать ле�
                 'Мне … лет.'
               ),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 4,
+          data: {
+            copy: [
+              phrase('оди́н год', 'bir yil'),
+              phrase('два го́да', 'ikki yil'),
+              phrase('пять лет', 'besh yil'),
+              phrase('три часа́', 'uch soat'),
+              phrase('де́сять мину́т', "o'n daqiqa"),
+            ],
+            dictation: [
+              phrase('Ско́лько вам лет?', 'Necha yoshdasiz?'),
+              phrase('Мне три́дцать лет.', "O'ttiz yoshdaman."),
+              phrase('Ей четы́ре го́да.', "U to'rt yoshda. (qizcha)"),
+            ],
+            own: {
+              task: `Uch kishining yoshini so'z bilan yozing: o'zingiz («Мне…»), bir erkak («Ему́…») va bir ayol («Ей…»). Istasangiz, yoshni o'ylab toping.`,
+              sample: `Мне два́дцать четы́ре го́да. Э́то мой брат. Ему́ три́дцать оди́н год. Э́то ба́бушка. Ей се́мьдесят лет.`,
+            },
           },
         },
         {
@@ -1029,46 +1215,80 @@ Urg'u **oxirida**: январ**я́**, феврал**я́**, сентябр**я�
           },
         },
         {
-          type: 'exercise',
-          title: 'Gapiring: mening muhim sanalarim',
-          minutes: 9,
-          body: `**1-qadam. Tayyorgarlik (2 daqiqa).** Daftarga beshta sana yozing: bugun, tug'ilgan kuningiz, onangiz yoki do'stingizning tug'ilgan kuni, sevimli bayram, ta'til oyi.
+          type: 'words',
+          title: 'Gapirish: mening muhim sanalarim',
+          minutes: 6,
+          body: `Avval daftarga besh sanani raqam bilan yozib oling: bugun, tug'ilgan kuningiz, yaqin odamingizniki, bitta bayram, ta'til oyi. Keyin o'zbekcha rejaga qarab **ruscha ayting** va ovozingizni yozing.
 
-**2-qadam. Ovoz chiqarib ayting (3 daqiqa):**
-
-- Сего́дня …**ое** …
-- Мой день рожде́ния — …**ого** …
-- День рожде́ния ма́мы — …**ого** …
-- Мой люби́мый пра́здник — …**ого** … *(люби́мый — sevimli)*
-- О́тпуск — в …**е**
-
-**3-qadam. Savol-javob (2 daqiqa).** Ikkala rolni ham o'ynang:
-
-> — Когда́ у вас день рожде́ния? — Тре́тьего октября́. А у вас?
->
-> — В ма́е, двадца́того числа́.
-
-**4-qadam. Ovozga yozing va tekshiring (2 daqiqa):**
+Namunani ochib, uch narsani tekshiring:
 
 - «пя́того» ni "pyatava" deb aytdingizmi?
 - oy "-ning" shaklidami: ма́**я**, октябр**я́**?
-- «в ма́е» va «пя́того ма́я» ni aralashtirmadingizmi?`,
-        },
-        {
-          type: 'words',
-          title: "Avval o'zingiz ayting",
-          minutes: 5,
-          body: SELF_TEST,
+- «в ма́е» va «пя́того ма́я» aralashib ketmadimi?`,
           data: {
             hide: 'ru',
+            record: true,
             words: [
-              word('Како́е сего́дня число́?', 'Bugun qaysi sana?'),
-              word('Сего́дня двадца́тое ма́я.', 'Bugun yigirmanchi may.'),
-              word('Когда́ у вас день рожде́ния?', "Tug'ilgan kuningiz qachon?"),
-              word('Восьмо́го ма́рта.', 'Sakkizinchi martda.'),
-              word('С днём рожде́ния!', "Tug'ilgan kuningiz bilan!"),
+              word('Сего́дня двадца́тое ма́я.', '1. Bugun qaysi sana?'),
+              word('Мой день рожде́ния — деся́того а́вгуста.', "2. Tug'ilgan kuningiz qachon?"),
+              word(
+                'День рожде́ния ма́мы — тре́тьего октября́.',
+                "3. Yaqin odamingizning tug'ilgan kuni"
+              ),
+              word('Но́вый год — пе́рвого января́.', '4. Bitta bayram va uning sanasi'),
+              word('О́тпуск у меня́ в ию́ле.', "5. Ta'til qaysi oyda?"),
+              word('А когда́ у вас день рожде́ния?', "6. Endi suhbatdoshingizdan so'rang"),
             ],
           },
+        },
+        {
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: BUILD,
+          data: build([
+            [
+              'Bugun qaysi sana?',
+              'Како́е сего́дня число́?',
+              { extra: 'како́й', also: ['Сего́дня како́е число́?', 'Како́е число́ сего́дня?'] },
+            ],
+            [
+              'Bugun beshinchi may.',
+              'Сего́дня пя́тое ма́я.',
+              { extra: 'пя́того', also: ['Пя́тое ма́я сего́дня.'] },
+            ],
+            [
+              "Ta'tilim iyulda.",
+              'О́тпуск у меня́ в ию́ле.',
+              {
+                extra: 'ию́ль',
+                also: [
+                  'У меня́ о́тпуск в ию́ле.',
+                  'В ию́ле у меня́ о́тпуск.',
+                  'О́тпуск в ию́ле у меня́.',
+                  'У меня́ в ию́ле о́тпуск.',
+                ],
+              },
+            ],
+            [
+              "Tug'ilgan kuningiz qachon?",
+              'Когда́ у вас день рожде́ния?',
+              {
+                extra: 'год',
+                also: [
+                  'У вас когда́ день рожде́ния?',
+                  'День рожде́ния у вас когда́?',
+                  'У вас день рожде́ния когда́?',
+                  'Когда́ день рожде́ния у вас?',
+                ],
+              },
+            ],
+            [
+              'Birinchi sentabrda bayram.',
+              'Пе́рвого сентября́ пра́здник.',
+              { extra: 'пе́рвое', also: ['Пра́здник пе́рвого сентября́.'] },
+            ],
+          ]),
         },
         {
           type: 'quiz',
@@ -1080,6 +1300,15 @@ Urg'u **oxirida**: январ**я́**, феврал**я́**, сентябр**я�
               pick('Сего́дня … ма́я.', ['пя́тое', 'пя́того', 'пять'], 0, 'како́е число́? → -ое.'),
               pick('Мой день рожде́ния … ию́ня.', ['второ́е', 'второ́го'], 1, 'когда́? → -ого.'),
               typed('О́тпуск в … . (а́вгуст)', 'а́вгусте', 'в + -е.'),
+              {
+                ...pick(
+                  'Kalendarga qarang. Како́е сего́дня число́?',
+                  ['девятна́дцатое ма́я', 'девяно́стое ма́я', 'девя́тое ма́рта'],
+                  0,
+                  "девятна́дцатое ма́я — o'n to'qqizinchi may."
+                ),
+                image: picture('chislo'),
+              },
               typed('пе́рвое … (янва́рь)', 'января́', 'yanvarning birinchisi → января́.'),
               pick(
                 'Qaysi sanani eshitdingiz?',
@@ -1095,6 +1324,29 @@ Urg'u **oxirida**: январ**я́**, феврал**я́**, сентябр**я�
                 "год рожде́ния — tug'ilgan yil."
               ),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 5,
+          data: {
+            copy: [
+              phrase('янва́рь — января́', 'yanvar — yanvarning'),
+              phrase('май — ма́я', 'may — mayning'),
+              phrase('пе́рвое ма́рта', 'birinchi mart'),
+              phrase('деся́того ию́ня', "o'ninchi iyunda"),
+              phrase('день рожде́ния', "tug'ilgan kun"),
+            ],
+            dictation: [
+              phrase('Сего́дня пя́тое ма́я.', 'Bugun beshinchi may.'),
+              phrase('О́тпуск в а́вгусте.', "Ta'til avgustda."),
+              phrase('Когда́ у вас день рожде́ния?', "Tug'ilgan kuningiz qachon?"),
+            ],
+            own: {
+              task: `Bugungi sanani so'z bilan yozing. Keyin uchta muhim kun: kimning tug'ilgan kuni yoki qaysi bayram qachon?`,
+              sample: `Сего́дня двадца́тое ма́я. День рожде́ния па́пы — второ́го февраля́. Но́вый год — пе́рвого января́. О́тпуск у меня́ в сентябре́.`,
+            },
           },
         },
         {
@@ -1117,7 +1369,7 @@ Urg'u **oxirida**: январ**я́**, феврал**я́**, сентябр**я�
         {
           type: 'quiz',
           title: 'Eslash',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               pick('Сего́дня … апре́ля.', ['тре́тье', 'тре́тьего'], 0, 'како́е число́? → тре́тье.'),
@@ -1143,7 +1395,7 @@ Urg'u **oxirida**: январ**я́**, феврал**я́**, сентябр**я�
         {
           type: 'words',
           title: "Yangi so'zlar: hujjatlar",
-          minutes: 6,
+          minutes: 5,
           core: true,
           data: {
             vocab: true,
@@ -1182,7 +1434,7 @@ Urg'u **oxirida**: январ**я́**, феврал**я́**, сентябр**я�
         {
           type: 'dialog',
           title: '55-epizod: «Распишитесь здесь»',
-          minutes: 8,
+          minutes: 7,
           core: true,
           body: `20-may, chorshanba: oxirgi kun. Ro'yxatga olish bo'limi, soat 16:40. Bo'lim beshgacha ishlaydi!
 
@@ -1272,7 +1524,7 @@ Urg'u **oxirida**: январ**я́**, феврал**я́**, сентябр**я�
         {
           type: 'grammar',
           title: 'Anketa tili: qisqa va qattiq',
-          minutes: 6,
+          minutes: 5,
           body: `Anketada to'liq gap bo'lmaydi: faqat **kalit so'zlar**.
 
 | Anketada | Og'zaki savol |
@@ -1296,7 +1548,7 @@ Hammasi **"-ning" shaklida**: да́та рожде́н**ия** — tug'ilish**n
 - **Напиши́те** да́ту. — Yozing.
 - **Распиши́тесь** здесь. — Imzo qo'ying.
 
-> **о́тчество** — ota ismi: А́нна **Серге́евна**. O'zbekistonda: «Али́ева Мади́на **Кари́мовна**» yoki «Кари́м кизи́». Pasportda qanday bo'lsa, shunday yozing.`,
+> **о́тчество** — ota ismi: А́нна **Серге́евна**. O'zbekistonda: «Кари́мова Мади́на **Али́евна**» yoki «Али́ кизи́». Pasportda qanday bo'lsa, shunday yozing.`,
           data: {
             hide: 'ru',
             words: [
@@ -1311,15 +1563,15 @@ Hammasi **"-ning" shaklida**: да́та рожде́н**ия** — tug'ilish**n
         {
           type: 'quiz',
           title: 'Tinglang: xodim nima dedi?',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               pick(
                 'Nima kerak?',
                 ['Pasport nusxasi', 'Viza', 'Imzo'],
                 0,
-                'Мне нужна́ ко́пия па́спорта.',
-                'Мне нужна́ ко́пия па́спорта.'
+                'Да́йте, пожа́луйста, ко́пию па́спорта.',
+                'Да́йте, пожа́луйста, ко́пию па́спорта.'
               ),
               pick(
                 'Nima qilish kerak?',
@@ -1353,8 +1605,8 @@ Hammasi **"-ning" shaklida**: да́та рожде́н**ия** — tug'ilish**n
         },
         {
           type: 'exercise',
-          title: "O'qing va to'ldiring: anketa",
-          minutes: 9,
+          title: "O'qing: Iraning anketasi",
+          minutes: 2,
           body: `**O'qing.** Namuna (odam o'ylab topilgan):
 
 > **АНКЕТА ГОСТЯ**
@@ -1370,24 +1622,109 @@ Hammasi **"-ning" shaklida**: да́та рожде́н**ия** — tug'ilish**n
 > 9. Место работы: ЗАВОД
 > 10. Подпись: ________ Дата: 20.05.2026
 
-*(г. = го́род, ул. = у́лица, д. = дом, комн. = ко́мната; прие́зд — kelish)*
-
-**Savollar:** 1) Ira qayerda tug'ilgan? 2) Qachon kelgan? 3) Qaysi xonada yashaydi? 4) 20-mayda necha yoshda?
-
-**Javoblar:** 1) Qozonda. 2) Birinchi mayda. 3) To'qqizinchi xonada. 4) 28 yoshda.
-
-**Endi o'zingiz (5 daqiqa).** Shu 10 katakni daftarga ruscha to'ldiring. **Haqiqiy pasport raqamini yozmang**: mashq uchun kerak emas.
-
-**Tekshiring:** familiya va ism o'rni almashmadimi? Sana kun.oy.yil tartibidami? Bosma harflar o'qiladimi?`,
+*(г. = го́род, ул. = у́лица, д. = дом, комн. = ко́мната; прие́зд — kelish)*`,
+        },
+        {
+          type: 'quiz',
+          title: 'Anketani tushundingizmi?',
+          minutes: 2,
+          body: "Anketaga qaytib qarasangiz ham bo'ladi.",
+          data: {
+            questions: [
+              pick(
+                "Ira qayerda tug'ilgan?",
+                ['Toshkentda', 'Qozonda', 'Moskvada'],
+                1,
+                'Ме́сто рожде́ния: г. Каза́нь.'
+              ),
+              pick(
+                'Ira qachon kelgan?',
+                ['1-mayda', '19-mayda', '20-mayda'],
+                0,
+                'Да́та прие́зда: 01.05.'
+              ),
+              typed(
+                'Nechanchi xonada yashaydi? Raqam bilan yozing.',
+                ['9', 'де́вять'],
+                'комн. 9 — ко́мната де́вять.'
+              ),
+              typed(
+                '20-mayda Ira necha yoshda? Raqam bilan yozing.',
+                ['28', 'два́дцать во́семь', 'два́дцать во́семь лет'],
+                "1998 → 2026: 28 yosh. Kecha to'ldi!"
+              ),
+            ],
+          },
+        },
+        {
+          type: 'words',
+          title: 'Gapirish: xodim savol beradi',
+          minutes: 3,
+          body: `Siz bilan bir odam anketa topshiryapti. **O'zingizga yangi shaxs o'ylab toping**: ism, sana va manzil to'qima bo'lsin. Rejaga qarab **ruscha ayting**, ovozingizni yozing va namuna bilan solishtiring.`,
+          data: {
+            hide: 'ru',
+            record: true,
+            words: [
+              word('Фами́лия — Кари́мова, и́мя — Мади́на.', '1. Фами́лия, и́мя?', { voice: 'madina' }),
+              word('Да́та рожде́ния — пя́тое ма́рта.', '2. Да́та рожде́ния?', { voice: 'madina' }),
+              word('Гражда́нство — Узбекиста́н.', '3. Гражда́нство?', { voice: 'madina' }),
+              word('А́дрес: у́лица Навои́, дом семь.', '4. А́дрес?', { voice: 'madina' }),
+              word('Извини́те, у меня́ нет ко́пии.', "5. Ко́пия па́спорта? (yo'q ekan)", {
+                voice: 'madina',
+              }),
+              word('Где расписа́ться?', "6. Imzo joyini so'rang", { voice: 'madina' }),
+            ],
+          },
+        },
+        {
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: BUILD,
+          data: build([
+            [
+              "Anketani to'ldiring, iltimos.",
+              'Запо́лните анке́ту, пожа́луйста.',
+              {
+                extra: 'анке́та',
+                also: [
+                  'Пожа́луйста, запо́лните анке́ту.',
+                  'Запо́лните, пожа́луйста, анке́ту.',
+                  'Анке́ту запо́лните, пожа́луйста.',
+                ],
+              },
+            ],
+            [
+              "Tug'ilgan sanani yozing.",
+              'Напиши́те да́ту рожде́ния.',
+              { extra: 'да́та', also: ['Да́ту рожде́ния напиши́те.'] },
+            ],
+            [
+              "Nusxam yo'q.",
+              'У меня́ нет ко́пии.',
+              {
+                extra: 'ко́пия',
+                also: ['Ко́пии у меня́ нет.', 'У меня́ ко́пии нет.', 'Нет у меня́ ко́пии.'],
+              },
+            ],
+            [
+              'Viza muddati — birinchi iyungacha.',
+              'Срок ви́зы — до пе́рвого ию́ня.',
+              { extra: 'от', also: ['До пе́рвого ию́ня срок ви́зы.'] },
+            ],
+          ]),
         },
         {
           type: 'quiz',
           title: 'Yakuniy test',
-          minutes: 5,
+          minutes: 4,
           core: true,
           data: {
             questions: [
-              pick('«по́дпись» — bu…', ['imzo', 'nusxa', 'ariza'], 0, 'по́дпись — imzo.'),
+              {
+                ...pick('Rasmda nima?', ['по́дпись', 'ко́пия', 'ви́за'], 0, 'по́дпись — imzo.'),
+                image: picture('podpis'),
+              },
               typed('Да́та … . (рожде́ние)', 'рожде́ния', '-ие → -ия.'),
               pick(
                 '«Гражда́нство» katagiga nima yoziladi?',
@@ -1410,6 +1747,28 @@ Hammasi **"-ning" shaklida**: да́та рожде́н**ия** — tug'ilish**n
                 'догово́р — shartnoma.'
               ),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv: anketa',
+          minutes: 5,
+          data: {
+            copy: [
+              phrase('фами́лия, и́мя', 'familiya, ism'),
+              phrase('да́та рожде́ния', "tug'ilgan sana"),
+              phrase('гражда́нство', 'fuqarolik'),
+              phrase('по́дпись', 'imzo'),
+            ],
+            dictation: [
+              phrase('Запо́лните анке́ту.', "Anketani to'ldiring."),
+              phrase('Здесь нет по́дписи.', "Bu yerda imzo yo'q."),
+              phrase('Распиши́тесь здесь.', "Shu yerga imzo qo'ying."),
+            ],
+            own: {
+              task: `O'ylab topilgan odam uchun anketa to'ldiring. Bosma harflar bilan 8 qator: фами́лия, и́мя, да́та рожде́ния, пол, гражда́нство, а́дрес, ме́сто рабо́ты, да́та. Oxirida imzo qo'ying. Pasport raqami kerak emas: haqiqiysini hech qayerga yozmang.`,
+              sample: `Фами́лия: Кари́мов. И́мя: Али́. Да́та рожде́ния: 05.03.2001. Пол: мужско́й. Гражда́нство: Узбекиста́н. А́дрес: г. Ташке́нт, ул. Навои́, д. 7. Ме́сто рабо́ты: магази́н. Да́та: 20.05.2026.`,
+            },
           },
         },
         {
@@ -1465,9 +1824,7 @@ Yordamchi so'zlar: **рассе́янный** — parishonxotir; **духи́** 
 
 Tili A2 darajaga yaqin: hammasini tushunish shart emas, sanalarni ushlang.
 
-**Vazifa.** Onasining tug'ilgan kuni qachon? Oxirida onasi Ivanga nima sovg'a qiladi?
-
-Javob: тридца́того ма́рта. Kalendar!`,
+**Vazifa.** Onasining tug'ilgan kuni qachon? Oxirida onasi Ivanga nima sovg'a qiladi? Javobni pastdagi testda tekshirasiz.`,
         },
         {
           type: 'video',
@@ -1481,14 +1838,11 @@ Yordamchi so'zlar: **росси́йский** — Rossiyaniki; **граждан�
 
 **Vazifa.** Qizining nechta pasporti bor? Qaysi davlatlarniki?
 
-Javob: ikkita, Rossiya va Fransiya.
-
 O'zingiz ham ayting: «Я граждани́н / гражда́нка Узбекиста́на».`,
         },
         {
           type: 'words',
           title: "Ikkinchi to'lqin: 4-hafta",
-          minutes: 6,
           body: SELF_TEST,
           data: {
             hide: 'ru',
@@ -1506,9 +1860,9 @@ O'zingiz ham ayting: «Я граждани́н / гражда́нка Узбек
         {
           type: 'words',
           title: 'Hafta hikoyasi: Iraning xati',
-          minutes: 5,
+          minutes: 4,
           core: true,
-          body: "Ira onasiga yangi posilka va yangi xat yubordi. O'qing, tinglang, keyin tarjimani oching. Barsikning o'yinchog'i qutiga qanday tushgan?",
+          body: "Ira onasiga yangi posilka va yangi xat yubordi. O'qing, tinglang, tarjimani faqat tekshirish uchun oching. Keyin pastdagi savollarga matnga qaramasdan javob bering.",
           data: {
             hide: 'uz',
             words: [
@@ -1539,6 +1893,72 @@ O'zingiz ham ayting: «Я граждани́н / гражда́нка Узбек
             ],
           },
         },
+        {
+          type: 'quiz',
+          title: 'Tushundingizmi?',
+          minutes: 2,
+          body: 'Birinchi uch savol — videolardan, qolgani hikoyadan.',
+          data: {
+            questions: [
+              pick(
+                "Ivanning onasi qachon tug'ilgan?",
+                ['8-mart', '13-mart', '30-mart'],
+                2,
+                'тридца́того ма́рта. «трина́дцатое» bilan adashtirmang!'
+              ),
+              pick(
+                "Onasi Ivanga nima sovg'a qildi?",
+                ['kalendar', 'tort', 'paypoq'],
+                0,
+                'Endi sanalarni adashtirmaydi: kalendar!'
+              ),
+              typed(
+                'Ikkinchi videoda qizining nechta pasporti bor? Raqam bilan yozing.',
+                ['2', 'два'],
+                'Ikkita: Rossiya va Fransiya.'
+              ),
+              pick(
+                'Ira nimani unutgan edi?',
+                ["tug'ilgan kunini", 'onasining manzilini', 'kvitansiyani'],
+                0,
+                'У меня́ был день рожде́ния. Я забы́ла!'
+              ),
+              pick(
+                "O'yinchoq posilkaga qanday tushgan?",
+                ['Barsik qutida uxlagan', "Ira sovg'a qilgan", "Dima solib qo'ygan"],
+                0,
+                "Barsik qutilarni yaxshi ko'radi.",
+                'Ба́рсик спал в коро́бке от пода́рка.'
+              ),
+            ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 3,
+          data: {
+            dictation: [
+              phrase('Э́то письмо́ от И́ры.', 'Bu Iradan xat.'),
+              phrase('Мы жда́ли два часа́.', 'Ikki soat kutdik.'),
+              phrase('Девятна́дцатого ма́я был торт.', "O'n to'qqizinchi mayda tort bo'ldi."),
+            ],
+            own: {
+              task: `Yaqin odamingizga 3–4 gapli qisqa xat yozing: bugun qaysi sana, kecha nima bo'ldi, sizda nima yo'q.`,
+              sample: `Ма́ма, приве́т! Сего́дня два́дцать пе́рвое ма́я. Вчера́ я была́ на по́чте. У меня́ нет вре́мени, но всё хорошо́!`,
+            },
+          },
+        },
+        {
+          type: 'exercise',
+          title: 'Rolda gapirish: pochtadagi sana',
+          minutes: 2,
+          body: `4-kunni ochib, 54-epizodda «Rolda gapirish» ni bosing.
+
+1. Avval **Ira** bo'ling: shoshyapsiz va xavotirdasiz.
+2. Keyin **pochta xodimi** bo'ling: xotirjam va aniq. Bu safar faqat o'zbekchasiga qarang.
+3. Oxirida sanalarni o'zgartiring: bugun va o'zingiz tanlagan kun.`,
+        },
       ],
     },
     // ------------------------------------------------------------------ 7-kun
@@ -1552,7 +1972,7 @@ O'zingiz ham ayting: «Я граждани́н / гражда́нка Узбек
           title: '11-nazorat: 15 savol',
           minutes: 12,
           core: true,
-          body: `15 tadan 11 ta va undan ko'p to'g'ri javob — hafta o'zlashtirildi. Izoh oxirida qaysi kunni takrorlash kerakligi yozilgan.
+          body: `15 tadan 11 ta va undan ko'p to'g'ri javob — hafta o'zlashtirildi. Xato qilsangiz, natija tagida qaysi kunni takrorlash kerakligi chiqadi.
 
 Bu rasmiy sertifikat emas.`,
           data: {
@@ -1700,29 +2120,60 @@ Bu rasmiy sertifikat emas.`,
           },
         },
         {
-          type: 'exercise',
-          title: 'Missiya: bitta kun, uchta oyna',
-          minutes: 10,
+          type: 'words',
+          title: 'Gapirish: pochtada',
+          minutes: 6,
           goal: 'life',
-          body: `**1-oyna. Navbat.** «Кто после́дний?» — «Я за ва́ми». Yoningizdagi odam bilan 2 gap gaplashing: qancha kutyapti, navbat kattami.
+          body: `Jo'natma yuboryapsiz. O'zbekcha rejaga qarab **ruscha ayting** va ovozingizni yozing. Kimga va necha kilogramm — o'zingiz tanlang. Keyin namunani ochib, solishtiring.
 
-**2-oyna. Pochta.** Jo'natma yuboring. Ikkala rolni o'ynang:
+**O'zingizni baholang**, har biriga 1 ball:
 
-- kim uchun (для + …), qaysi shahar
-- necha kilogramm, qancha turadi
-- sana va imzo, kvitansiya
+- «для» va «нет» dan keyin oxiri to'g'ri.
+- Son va kilogramm mos: два килогра́мма, пять килогра́ммов.
+- Sana -ое bilan: двадца́тое ма́я.
+- Kamida ikkita savol berdim.
+- 5 soniyadan uzoq to'xtamadim.`,
+          data: {
+            hide: 'ru',
+            record: true,
+            words: [
+              word('Кто после́дний? Я за ва́ми.', '1. Navbatga turing', { voice: 'madina' }),
+              word(
+                'Здра́вствуйте! У меня́ посы́лка для сестры́.',
+                "2. Salom bering, jo'natma kim uchun?",
+                { voice: 'madina' }
+              ),
+              word(
+                'Здесь два килогра́мма. Ско́лько э́то сто́ит?',
+                "3. Og'irligini ayting, narxini so'rang",
+                { voice: 'madina' }
+              ),
+              word('Как э́то запо́лнить?', "4. Blank tushunarsiz: yordam so'rang", {
+                voice: 'madina',
+              }),
+              word('Извини́те, у меня́ нет ру́чки.', "5. Ruchkangiz yo'q", { voice: 'madina' }),
+              word(
+                'Сего́дня двадца́тое ма́я. Где расписа́ться?',
+                "6. Sanani ayting, imzo joyini so'rang",
+                { voice: 'madina' }
+              ),
+              word('Спаси́бо! А квита́нция?', "7. Rahmat ayting va kvitansiya so'rang", {
+                voice: 'madina',
+              }),
+            ],
+          },
+        },
+        {
+          type: 'exercise',
+          title: "Missiya: haqiqiy jo'natma",
+          minutes: 4,
+          goal: 'life',
+          body: `Bu topshiriq ekrandan tashqarida bajariladi.
 
-**3-oyna. Anketa.** Xodim so'raydi, siz **og'zaki** javob berasiz:
-
-- «Фами́лия, и́мя?»
-- «Да́та рожде́ния?» (o'ylab topilgan sana ham bo'ladi)
-- «Гражда́нство?»
-- «А́дрес?»
-- «У вас есть ко́пия?» — yo'q ekan: «У меня́ нет…»
-
-**Ovozga yozib oling.**
-
-**O'zingizni baholang**, har biriga 1 ball: «нет» dan keyin shakl to'g'ri · sana -ое / -ого to'g'ri · son + so'z to'g'ri · kamida bitta savol berdim · 5 soniyadan uzoq to'xtamadim.`,
+1. Qutiga uchta narsa soling. Ustiga ruscha yozing: **Отправи́тель**, **Получа́тель**, го́род, да́та. Ism va manzil o'ylab topilgan bo'lsin.
+2. Oila a'zongiz — pochta xodimi, siz — mijoz. Jo'natmani topshiring va imzo qo'ying.
+3. Rollarni almashtiring. Endi siz so'raysiz: «Ско́лько килогра́ммов?», «Для кого́ посы́лка?» *(для кого́ — kim uchun)*
+4. Keyingi haqiqiy navbatda ichingizda ayting: «Кто после́дний?», «Приме́рно де́сять мину́т».`,
         },
         // ---------------------------------------------- Ish
         {
@@ -1828,38 +2279,81 @@ Bu rasmiy sertifikat emas.`,
           },
         },
         {
-          type: 'exercise',
-          title: 'Missiya: yangi ishga hujjatlar',
-          minutes: 10,
+          type: 'words',
+          title: "Gapirish: kadrlar bo'limida",
+          minutes: 6,
           goal: 'work',
-          body: `**1-qadam. Yozma anketa.** Daftarga to'ldiring:
+          body: `Yangi ishga hujjat topshiryapsiz. O'zbekcha rejaga qarab **ruscha ayting** va ovozingizni yozing. Tajriba va hujjatlar o'zingizniki bo'lsin. Keyin namunani ochib, solishtiring.
 
-- Фами́лия, и́мя
-- Да́та рожде́ния
-- Гражда́нство
-- До́лжность
-- О́пыт рабо́ты: … год / го́да / лет
-- Да́та, по́дпись
+**O'zingizni baholang**, har biriga 1 ball:
 
-**2-qadam. Suhbat.** Ikkala rolni ham o'ynang:
+- «нет» dan keyin oxiri to'g'ri.
+- год / го́да / лет to'g'ri.
+- Sana -ое bilan: пя́тое ма́рта.
+- Muddatni so'radim.
+- 5 soniyadan uzoq to'xtamadim.`,
+          data: {
+            hide: 'ru',
+            record: true,
+            words: [
+              word(
+                'Здра́вствуйте! Вот мои́ докуме́нты: па́спорт и дипло́м.',
+                '1. Salom bering, hujjatlarni bering',
+                { voice: 'madina' }
+              ),
+              word('Да́та рожде́ния — пя́тое ма́рта.', "2. Tug'ilgan sana (kun va oy)", {
+                voice: 'madina',
+              }),
+              word('О́пыт рабо́ты — три го́да.', '3. Ish tajribangiz', { voice: 'madina' }),
+              word(
+                'Медкни́жки ещё нет. До како́го числа́ срок?',
+                "4. Bitta hujjat yo'q: muddatni so'rang",
+                { voice: 'madina' }
+              ),
+              word('Мо́жно прочита́ть догово́р?', "5. Shartnomani o'qishga ruxsat so'rang", {
+                voice: 'madina',
+              }),
+              word('Всё поня́тно. Где расписа́ться?', "6. Imzo joyini so'rang", { voice: 'madina' }),
+              word('Когда́ бу́дет гото́во? Спаси́бо!', "7. Qachon tayyor bo'lishini so'rang", {
+                voice: 'madina',
+              }),
+            ],
+          },
+        },
+        {
+          type: 'exercise',
+          title: 'Missiya: hujjatlar papkasi',
+          minutes: 4,
+          goal: 'work',
+          body: `Bu topshiriq ekrandan tashqarida bajariladi.
 
-- xodim hujjatlarni birma-bir so'raydi
-- bittasi yo'q: «… ещё нет. До како́го числа́ срок?»
-- shartnomani o'qish uchun vaqt so'rang: «Мо́жно прочита́ть догово́р?»
-- «Когда́ бу́дет гото́во?»
+1. Ishga kerak hujjatlar ro'yxatini ruscha yozing: дипло́м, ко́пия па́спорта, догово́р… Yoniga «есть» yoki «нет» qo'ying.
+2. Yo'g'ini to'liq ayting: «Медкни́жки ещё нет».
+3. Hamkasbingiz yoki oila a'zongiz xodim bo'lsin: hujjatlarni birma-bir so'rasin.
+4. Boshliqqa uch gapli xabar yozing: nima bor, nima yo'q, qaysi sanada tayyor.
 
-**3-qadam. Boshliqqa xabar yozing**, 3 gap: qaysi hujjat bor, qaysisi yo'q, qaysi sanada tayyor.
-
-**4-qadam. Ovozga yozib oling.**
-
-> Tushunmagan shartnomangizga hech qachon imzo qo'ymang. O'qishga vaqt so'rash — odobsizlik emas.
-
-**O'zingizni baholang**, har biriga 1 ball: «нет» dan keyin shakl to'g'ri · sana to'g'ri · год / го́да / лет to'g'ri · muddatni so'radim · 5 soniyadan uzoq to'xtamadim.`,
+> Tushunmagan shartnomangizga hech qachon imzo qo'ymang. O'qishga vaqt so'rash — odobsizlik emas.`,
+        },
+        {
+          type: 'notebook',
+          title: 'Yozish: men haqimda',
+          minutes: 5,
+          data: {
+            dictation: [
+              phrase('У меня́ нет спра́вки.', "Ma'lumotnomam yo'q."),
+              phrase('Срок — до деся́того ию́ня.', "Muddat — o'ninchi iyungacha."),
+              phrase('Мне два́дцать два го́да.', 'Yigirma ikki yoshdaman.'),
+            ],
+            own: {
+              task: `Yangi tanishingizga o'zingiz haqingizda yozing (ma'lumotlar o'ylab topilgan bo'lsa ham bo'ladi): ism, yosh, tug'ilgan kun, qayerdansiz va sizda nima yo'q.`,
+              sample: `Меня́ зову́т Мади́на. Я из Ташке́нта. Мне два́дцать два го́да. Мой день рожде́ния — пя́того ма́рта. У меня́ нет маши́ны, но э́то не пробле́ма.`,
+            },
+          },
         },
         {
           type: 'exercise',
           title: 'Hafta yakuni',
-          minutes: 5,
+          minutes: 2,
           body: `**Bu hafta siz:**
 
 - nima yo'qligini va narsa kimniki ekanini aytasiz;
@@ -1875,8 +2369,6 @@ Bu rasmiy sertifikat emas.`,
 | -ning | па́спорт И́р**ы** |
 | -dan, -siz, uchun | от ма́м**ы**, без са́хар**а** |
 | 2, 3, 4 | два го́д**а** |
-
-**Yozing (2 daqiqa):** «У меня́ нет…», «Мне … лет», «Мой день рожде́ния — …» — uchta gap.
 
 **Keyingi hafta:** telefon jiringlayapti, resepshenda esa faqat Jasur. «Алло́! Слу́шаю вас!» Birinchi haqiqiy telefon suhbati va "kimga" kelishigi.`,
         },

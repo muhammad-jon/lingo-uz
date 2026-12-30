@@ -1,11 +1,16 @@
 import type { CourseContent } from '../../src/server/content/format';
 
-import { line, pick, word, typed } from './helpers';
+import { drill } from './drill';
+import { build } from './build';
+import { picture } from './pictures';
+import { line, pick, word, typed, phrase } from './helpers';
 
 // ----------------------------------------------------------------------
 
 const SELF_TEST =
   "O'zbekchasini o'qing → **ovoz chiqarib** ruschasini ayting → keyin javobni ochib, tinglang.";
+
+const BUILD = "So'zlarni to'g'ri tartibda bosing. Diqqat: ortiqcha so'z ham bor.";
 
 export const week10: CourseContent['modules'][number] = {
   slug: 'h10-transport-va-yol',
@@ -23,7 +28,7 @@ export const week10: CourseContent['modules'][number] = {
         {
           type: 'quiz',
           title: 'Eslash: 9-hafta',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               typed('Вчера́ Ле́на … до́ма. (быть)', 'была́', 'она́ → была́.'),
@@ -48,7 +53,7 @@ export const week10: CourseContent['modules'][number] = {
           core: true,
           body: `Dushanba. Barsik ikkinchi kun yo'q. Jasur shahar xaritasini stolga yoydi.
 
-**Yordamchi so'zlar** (yodlash shart emas): **план** — reja; **парк** — bog'; **ры́бная маши́на** — baliq mashinasi; **мо́жет быть** — balki.`,
+**Yordamchi so'zlar** (yodlash shart emas): **план** — reja; **парк** — bog'; **ры́бная маши́на** — baliq mashinasi.`,
           data: {
             scenes: [
               {
@@ -87,8 +92,8 @@ export const week10: CourseContent['modules'][number] = {
                 lines: [
                   line(
                     'dima',
-                    'Здра́вствуйте! Мы и́щем кота́. Большо́й, бе́лый…',
-                    'Assalomu alaykum! Mushuk qidiryapmiz. Katta, oq…'
+                    'Здра́вствуйте! Мы и́щем кота́. Он большо́й и о́чень лю́бит ры́бу!',
+                    "Assalomu alaykum! Mushuk qidiryapmiz. U katta va baliqni juda yaxshi ko'radi!"
                   ),
                   line(
                     'viktor',
@@ -114,7 +119,7 @@ export const week10: CourseContent['modules'][number] = {
               '«Куда́?» — qayerga? → в магази́н.'
             ),
             after:
-              "Birinchi iz topildi: baliq mashinasi! Jasur raqamga qo'ng'iroq qildi. Javob: «Рыбный магазин, станция Чорсу». Ertaga metroga tushamiz.",
+              "Birinchi iz topildi: baliq mashinasi! Jasur raqamga qo'ng'iroq qildi. Go'shakni olishdi: «Рыбный магазин, станция Чорсу». Ertaga metroga tushamiz.",
           },
         },
         {
@@ -133,7 +138,7 @@ export const week10: CourseContent['modules'][number] = {
               word('пешко́м', 'piyoda', { hint: 'pishkom', example: 'Я иду́ пешко́м.' }),
               word('доро́га', "yo'l", {
                 hint: 'daroga',
-                example: 'Э́то дли́нная доро́га? (дли́нный — uzun)',
+                example: 'Э́то больша́я доро́га.',
               }),
               word('мост', "ko'prik", { hint: 'most', example: 'Мост ря́дом.' }),
               word('перекрёсток', 'chorraha', {
@@ -193,7 +198,7 @@ export const week10: CourseContent['modules'][number] = {
         {
           type: 'quiz',
           title: 'Qayerdami yoki qayergami?',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               pick('Я иду́ в … .', ['апте́ке', 'апте́ку', 'апте́ка'], 1, 'куда́? → апте́ку.'),
@@ -206,40 +211,64 @@ export const week10: CourseContent['modules'][number] = {
           },
         },
         {
-          type: 'words',
-          title: 'Talaffuz: л va ль',
-          minutes: 4,
-          body: `Bitta belgi — ikki xil so'z:
-
-- **у́гол** — burchak: «л» qattiq, til orqasi pastda, "ow" ga yaqin.
-- **у́голь** — ko'mir: «ль» yumshoq, til o'rtasi tanglayda.
-
-**Идти́** — "itti": «д» eshitilmaydi, «т» cho'ziladi.`,
-          data: {
-            words: [
-              word('у́гол', 'burchak: qattiq «л»'),
-              word('у́голь', "ko'mir: yumshoq «ль»"),
-              word('стол, был, шко́ла', 'qattiq «л»'),
-              word('соль, учи́тель, то́лько', 'yumshoq «ль»'),
-              word('идти́', '"itti" — bormoq'),
-            ],
-          },
+          type: 'drill',
+          title: 'Quloq mashqi: «в апте́ке» yoki «в апте́ку»?',
+          minutes: 2,
+          body: 'Oxirgi tovushga quloq soling: **-е** — "-da", **-у** — "-ga". Yana ikki maslahat: **идти́** — "itti"; **у́гол** (burchak) qattiq «л» bilan, **у́голь** (ko\'mir) yumshoq «ль» bilan aytiladi.',
+          data: drill('идти́ иду́ идёшь идёт идём идёте у́гол у́голь', [
+            ['в апте́ку', 'апте́ке апте́ку'],
+            ['на рабо́те', 'рабо́те рабо́ту'],
+            ['Я иду́ в шко́лу.', 'шко́ле шко́лу'],
+            ['Мы идём домо́й.', 'до́ма домо́й'],
+            ['Он сейча́с до́ма.', 'до́ма домо́й'],
+            ['Куда́ ты идёшь?', 'где куда́'],
+            ['Они́ иду́т.', 'идёт идём иду́т'],
+          ]),
         },
         {
-          type: 'words',
-          title: "Avval o'zingiz ayting",
-          minutes: 4,
-          body: SELF_TEST,
-          data: {
-            hide: 'ru',
-            words: [
-              word('Я иду́ пешко́м.', 'Piyoda ketyapman.'),
-              word('Что вы и́щете?', 'Nima qidiryapsiz?'),
-              word('Я ищу́ апте́ку.', 'Dorixona qidiryapman.'),
-              word('Банк на углу́.', 'Bank burchakda.'),
-              word('Ты идёшь домо́й?', 'Uyga ketyapsanmi?'),
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: BUILD,
+          data: build([
+            [
+              'Qayerga ketyapsiz?',
+              'Куда́ вы идёте?',
+              { extra: 'где', also: ['Вы куда́ идёте?', 'Куда́ идёте вы?'] },
             ],
-          },
+            [
+              'Ishga ketyapman.',
+              'Я иду́ на рабо́ту.',
+              { extra: 'рабо́те', also: ['Я на рабо́ту иду́.', 'На рабо́ту я иду́.'] },
+            ],
+            [
+              'Biz uyga piyoda ketyapmiz.',
+              'Мы идём домо́й пешко́м.',
+              {
+                extra: 'до́ма',
+                also: [
+                  'Мы идём пешко́м домо́й.',
+                  'Домо́й мы идём пешко́м.',
+                  'Мы пешко́м идём домо́й.',
+                  'Пешко́м мы идём домо́й.',
+                  'Мы домо́й идём пешко́м.',
+                ],
+              },
+            ],
+            [
+              'Dorixona qidiryapman.',
+              'Я ищу́ апте́ку.',
+              { extra: 'апте́ка', also: ['Я апте́ку ищу́.', 'Апте́ку я ищу́.'] },
+            ],
+            [
+              'Bolalar maktabga ketyapti.',
+              'Де́ти иду́т в шко́лу.',
+              {
+                extra: 'шко́ле',
+                also: ['Де́ти в шко́лу иду́т.', 'В шко́лу иду́т де́ти.', 'В шко́лу де́ти иду́т.'],
+              },
+            ],
+          ]),
         },
         {
           type: 'quiz',
@@ -258,14 +287,42 @@ export const week10: CourseContent['modules'][number] = {
                 'Uyga ketyapmiz.',
                 'Мы идём домо́й.'
               ),
-              pick(
-                '«перекрёсток» — bu…',
-                ['chorraha', "ko'prik", 'burchak'],
-                0,
-                'перекрёсток — chorraha.'
-              ),
+              {
+                ...pick(
+                  'Rasmda nima?',
+                  ['перекрёсток', 'мост', 'у́гол'],
+                  0,
+                  'перекрёсток — chorraha.'
+                ),
+                image: picture('perekryostok'),
+              },
               pick('Я … в магази́не.', ['иду́', 'рабо́таю'], 1, "в магази́не — qayerda? Harakat yo'q."),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 5,
+
+          data: {
+            copy: [
+              phrase('иду́', 'ketyapman (piyoda)'),
+              phrase('идёте', 'ketyapsiz (piyoda)'),
+              phrase('домо́й', 'uyga'),
+              phrase('пешко́м', 'piyoda'),
+              phrase('доро́га', "yo'l"),
+              phrase('в апте́ку', 'dorixonaga'),
+            ],
+            dictation: [
+              phrase('Куда́ вы идёте?', 'Qayerga ketyapsiz?'),
+              phrase('Я иду́ на рабо́ту.', 'Ishga ketyapman.'),
+              phrase('Мост ря́дом.', "Ko'prik yaqinda."),
+            ],
+            own: {
+              task: 'Bugun piyoda qayerlarga borasiz? Uchta gap yozing: «Я иду́ в… / на…». Keyin bitta gap: hozir qayerdasiz («Я в… / на…»)?',
+              sample: 'Я иду́ в магази́н. Я иду́ на рабо́ту. Пото́м я иду́ домо́й. Сейча́с я на рабо́те.',
+            },
           },
         },
         {
@@ -288,7 +345,7 @@ export const week10: CourseContent['modules'][number] = {
         {
           type: 'quiz',
           title: 'Eslash',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               typed('Я … на рабо́ту. (идти́)', 'иду́', 'я иду́.'),
@@ -360,7 +417,7 @@ export const week10: CourseContent['modules'][number] = {
           core: true,
           body: `Metro. Jasur «Чорсу» bekatiga ketyapti. Barsik u yerda bo'lishi mumkin!
 
-**Yordamchi so'zlar** (yodlash shart emas): **две́ри** — eshiklar; **ли́ния** — liniya; **сторона́** — tomon; **закрыва́ются** — yopilmoqda.
+**Yordamchi so'zlar** (yodlash shart emas): **две́ри** — eshiklar; **ли́ния** — liniya; **друга́я** — boshqa; **закрыва́ются** — yopilmoqda; **не забыва́йте** — unutmang.
 
 E'lonlar o'quv namunasi: haqiqiy metroda matn va til boshqacha bo'lishi mumkin.`,
           data: {
@@ -411,8 +468,8 @@ E'lonlar o'quv namunasi: haqiqiy metroda matn va til boshqacha bo'lishi mumkin.`
                   ),
                   line(
                     'jasur',
-                    'Здра́вствуйте! Где ва́ша больша́я маши́на? Там мой кот!',
-                    'Assalomu alaykum! Katta mashinangiz qayerda? Ichida mushugim bor!'
+                    'Здра́вствуйте! Где ва́ша больша́я маши́на? Там наш кот!',
+                    'Assalomu alaykum! Katta mashinangiz qayerda? Ichida mushugimiz bor!'
                   ),
                   line(
                     'viktor',
@@ -443,7 +500,7 @@ E'lonlar o'quv namunasi: haqiqiy metroda matn va til boshqacha bo'lishi mumkin.`
         {
           type: 'grammar',
           title: 'Е́хать: «я е́ду на авто́бусе»',
-          minutes: 6,
+          minutes: 5,
           body: `**Oyoq bilanmi yoki g'ildirak bilanmi?** O'zbekchada ikkalasi "ketyapman", ruschada **ikki xil fe'l**:
 
 | Piyoda | Transportda |
@@ -476,7 +533,7 @@ Avtobus va poyezdning o'zi haqida ikkalasi ham uchraydi: «Авто́бус **и
         {
           type: 'quiz',
           title: "Tinglang: e'lonlar",
-          minutes: 6,
+          minutes: 5,
           body: "Metro, avtobus va vokzaldasiz. Har e'lonni ko'pi bilan ikki marta tinglang.",
           data: {
             questions: [
@@ -525,7 +582,7 @@ Avtobus va poyezdning o'zi haqida ikkalasi ham uchraydi: «Авто́бус **и
         {
           type: 'quiz',
           title: 'Иду́ yoki е́ду?',
-          minutes: 4,
+          minutes: 3,
           data: {
             questions: [
               pick('Я … на авто́бусе.', ['иду́', 'е́ду'], 1, 'Transport → е́ду.'),
@@ -537,25 +594,66 @@ Avtobus va poyezdning o'zi haqida ikkalasi ham uchraydi: «Авто́бус **и
           },
         },
         {
-          type: 'words',
-          title: "Avval o'zingiz ayting",
-          minutes: 4,
-          body: SELF_TEST,
-          data: {
-            hide: 'ru',
-            words: [
-              word('Извини́те, вы выхо́дите?', 'Kechirasiz, tushasizmi?'),
-              word('Э́то авто́бус в центр?', 'Bu markazga boradigan avtobusmi?'),
-              word('Кака́я сле́дующая остано́вка?', 'Keyingi bekat qaysi?'),
-              word('Ско́лько сто́ит биле́т?', 'Chipta qancha turadi?'),
-              word('Я е́ду домо́й на такси́.', 'Uyga taksida ketyapman.'),
+          type: 'drill',
+          title: 'Quloq mashqi: «иду́» yoki «е́ду»?',
+          minutes: 2,
+          body: "«Иду́» da urg'u oxirida, «е́ду» da boshida. Yana bir o'xshash juftlik: **по́езд** — poyezd, **прое́зд** — yo'l haqi.",
+          data: drill('е́ду е́дешь е́дет е́дем е́дете е́дут по́езд прое́зд', [
+            ['Я е́ду домо́й.', 'иду́ е́ду'],
+            ['Я иду́ домо́й.', 'иду́ е́ду'],
+            ['Мы е́дем.', 'идём е́дем'],
+            ['Он е́дет в центр.', 'е́дет е́дут'],
+            ['прое́зд', 'по́езд прое́зд'],
+            ['по́езд', 'по́езд прое́зд'],
+            ['Авто́бус но́мер восемна́дцать.', '8 18 80', '18'],
+          ]),
+        },
+        {
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: BUILD,
+          data: build([
+            [
+              'Metroda ketyapman.',
+              'Я е́ду на метро́.',
+              { extra: 'иду́', also: ['Я на метро́ е́ду.', 'На метро́ я е́ду.'] },
             ],
-          },
+            [
+              'Kechirasiz, tushasizmi?',
+              'Извини́те, вы выхо́дите?',
+              { extra: 'выхо́дит', also: ['Вы выхо́дите, извини́те?'] },
+            ],
+            [
+              'U ishga mashinada ketyapti. (erkak)',
+              'Он е́дет на рабо́ту на маши́не.',
+              {
+                extra: 'маши́на',
+                also: [
+                  'Он е́дет на маши́не на рабо́ту.',
+                  'На рабо́ту он е́дет на маши́не.',
+                  'Он на рабо́ту е́дет на маши́не.',
+                  'Он на маши́не е́дет на рабо́ту.',
+                  'На маши́не он е́дет на рабо́ту.',
+                ],
+              },
+            ],
+            [
+              'Keyingi bekat qaysi?',
+              'Кака́я сле́дующая остано́вка?',
+              { extra: 'како́й', also: ['Сле́дующая остано́вка кака́я?'] },
+            ],
+            [
+              'Chipta qancha turadi?',
+              'Ско́лько сто́ит биле́т?',
+              { extra: 'сто́ят', also: ['Биле́т ско́лько сто́ит?'] },
+            ],
+          ]),
         },
         {
           type: 'quiz',
           title: 'Yakuniy test',
-          minutes: 5,
+          minutes: 4,
           core: true,
           data: {
             questions: [
@@ -566,7 +664,14 @@ Avtobus va poyezdning o'zi haqida ikkalasi ham uchraydi: «Авто́бус **и
                 0,
                 "прое́зд — yo'l haqi, по́езд — poyezd!"
               ),
-              typed('Мы е́дем на … . (авто́бус)', 'авто́бусе', 'nimada? → -е.'),
+              {
+                ...typed(
+                  'Rasmga qarang: Мы е́дем на … .',
+                  'авто́бусе',
+                  'авто́бус; nimada? → на авто́бусе.'
+                ),
+                image: picture('avtobus'),
+              },
               pick(
                 'Nimani eshitdingiz?',
                 [
@@ -578,12 +683,10 @@ Avtobus va poyezdning o'zi haqida ikkalasi ham uchraydi: «Авто́бус **и
                 'Keyingi bekat — bozor.',
                 'Сле́дующая остано́вка — ры́нок.'
               ),
-              pick(
-                '«самолёт» — bu…',
-                ['samolyot', 'poyezd', 'marshrutka'],
-                0,
-                'самолёт — samolyot.'
-              ),
+              {
+                ...pick('Rasmda nima?', ['самолёт', 'по́езд', 'маршру́тка'], 1, 'по́езд — poyezd.'),
+                image: picture('poezd'),
+              },
               pick(
                 '"Boshqa liniyaga o\'tish"',
                 ['переса́дка', 'переры́в', 'пассажи́р'],
@@ -591,6 +694,31 @@ Avtobus va poyezdning o'zi haqida ikkalasi ham uchraydi: «Авто́бус **и
                 'переса́дка.'
               ),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 4,
+
+          data: {
+            copy: [
+              phrase('я е́ду', 'ketyapman (transportda)'),
+              phrase('на авто́бусе', 'avtobusda'),
+              phrase('на по́езде', 'poyezdda'),
+              phrase('биле́т', 'chipta'),
+              phrase('пассажи́р', "yo'lovchi"),
+            ],
+            dictation: [
+              phrase('Вы выхо́дите?', 'Tushasizmi?'),
+              phrase('Мы е́дем на метро́.', 'Metroda ketyapmiz.'),
+              phrase('Сле́дующая остано́вка — ры́нок.', 'Keyingi bekat — bozor.'),
+            ],
+            own: {
+              task: 'Uch qahramon uch xil transportda ketyapti. Kim, qayerga va nimada ketyapti? Uchta gap yozing.',
+              sample:
+                'Жасу́р е́дет на ры́нок на метро́. Ле́на е́дет в центр на авто́бусе. Ди́ма е́дет домо́й на такси́.',
+            },
           },
         },
         {
@@ -613,7 +741,7 @@ Avtobus va poyezdning o'zi haqida ikkalasi ham uchraydi: «Авто́бус **и
         {
           type: 'quiz',
           title: 'Eslash',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               typed('Они́ … на по́езде. (е́хать)', 'е́дут', 'они́ е́дут.'),
@@ -639,7 +767,7 @@ Avtobus va poyezdning o'zi haqida ikkalasi ham uchraydi: «Авто́бус **и
         {
           type: 'quiz',
           title: "O'zingiz toping: иду́ va хожу́",
-          minutes: 5,
+          minutes: 4,
           body: `Ikkala qatorni solishtiring:
 
 - **Сейча́с** я **иду́** в шко́лу. — **Ка́ждый день** я **хожу́** в шко́лу.
@@ -712,7 +840,7 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
         {
           type: 'words',
           title: "Yangi so'zlar: qanchalik tez-tez?",
-          minutes: 6,
+          minutes: 5,
           core: true,
           data: {
             vocab: true,
@@ -749,7 +877,7 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
           minutes: 7,
           body: `Kechqurun. Hamma charchab qaytdi. Kim qayerga borib keldi?
 
-**Yordamchi so'zlar** (yodlash shart emas): **сто́рож** — qorovul; **сейча́с же** — hoziroq.`,
+**Yordamchi so'zlar** (yodlash shart emas): **сто́рож** — qorovul; **ну что?** — xo'sh?`,
           data: {
             scenes: [
               {
@@ -811,38 +939,106 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
         {
           type: 'quiz',
           title: 'Hozirmi yoki doimmi?',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               typed('Я ча́сто … в кино́. (ходи́ть)', 'хожу́', 'я хожу́.'),
               typed('Ка́ждый день он … на метро́. (е́здить)', 'е́здит', 'он е́здит.'),
               pick('Алло́! Я сейча́с … домо́й.', ['хожу́', 'иду́'], 1, 'Hozir → иду́.'),
               typed('Вчера́ Ле́на … в парк. (ходи́ть)', 'ходи́ла', 'она́ → -ла.'),
-              pick('Мы бы́ли в … .', ['теа́тр', 'теа́тре'], 1, 'были — где? → в теа́тре.'),
+              pick('Мы бы́ли в … .', ['теа́тр', 'теа́тре'], 1, 'бы́ли — где? → в теа́тре.'),
               pick('Мы ходи́ли в … .', ['теа́тр', 'теа́тре'], 0, 'ходи́ли — куда́? → в теа́тр.'),
             ],
           },
         },
         {
-          type: 'words',
-          title: "Avval o'zingiz ayting",
-          minutes: 4,
-          body: SELF_TEST,
-          data: {
-            hide: 'ru',
-            words: [
-              word('Обы́чно я е́зжу на авто́бусе.', 'Odatda avtobusda yuraman.'),
-              word('Я хожу́ на ры́нок раз в неде́лю.', 'Haftada bir marta bozorga boraman.'),
-              word('В воскресе́нье мы ходи́ли в го́сти.', 'Yakshanba kuni mehmonga bordik.'),
-              word('Биле́т туда́ и обра́тно, пожа́луйста.', 'Borish-qaytish chiptasi, iltimos.'),
-              word('Я никогда́ не́ был в Москве́.', "Moskvada hech qachon bo'lmaganman. (erkak)"),
+          type: 'drill',
+          title: 'Quloq mashqi: «хожу́» yoki «хочу́»?',
+          minutes: 2,
+          body: "Bitta tovush — boshqa ma'no: **хожу́** — borib turaman, **хочу́** — xohlayman. «Ж» jarangli va cho'ziladi, «ч» qisqa.",
+          data: drill('хожу́ хочу́ хо́дит хо́чет е́ду е́зжу ходи́л ходи́ла', [
+            ['Я хожу́ в парк.', 'хожу́ хочу́'],
+            ['Я хочу́ чай.', 'хожу́ хочу́'],
+            ['Он хо́дит пешко́м.', 'хо́дит хо́чет'],
+            ['Он хо́чет есть.', 'хо́дит хо́чет'],
+            ['Я е́зжу на метро́.', 'е́ду е́зжу'],
+            ['Она́ ходи́ла в банк.', 'ходи́л ходи́ла', 'ходи́ла'],
+            ['Он е́здил в центр.', 'е́здил е́здит'],
+          ]),
+        },
+        {
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: BUILD,
+          data: build([
+            [
+              'Kecha bankka borib keldim. (erkak)',
+              'Вчера́ я ходи́л в банк.',
+              {
+                extra: 'ба́нке',
+                also: [
+                  'Я вчера́ ходи́л в банк.',
+                  'Я ходи́л вчера́ в банк.',
+                  'Я ходи́л в банк вчера́.',
+                  'Вчера́ я в банк ходи́л.',
+                  'В банк я ходи́л вчера́.',
+                ],
+              },
             ],
-          },
+            [
+              'Odatda avtobusda yuraman.',
+              'Обы́чно я е́зжу на авто́бусе.',
+              {
+                extra: 'е́ду',
+                also: [
+                  'Я обы́чно е́зжу на авто́бусе.',
+                  'Я е́зжу обы́чно на авто́бусе.',
+                  'Я е́зжу на авто́бусе обы́чно.',
+                  'Обы́чно на авто́бусе я е́зжу.',
+                  'На авто́бусе я обы́чно е́зжу.',
+                ],
+              },
+            ],
+            [
+              'Hech qachon taksida yurmayman.',
+              'Я никогда́ не е́зжу на такси́.',
+              {
+                extra: 'нет',
+                also: [
+                  'Никогда́ я не е́зжу на такси́.',
+                  'Я не е́зжу на такси́ никогда́.',
+                  'Я на такси́ никогда́ не е́зжу.',
+                  'На такси́ я никогда́ не е́зжу.',
+                  'Я никогда́ на такси́ не е́зжу.',
+                ],
+              },
+            ],
+            [
+              'Kinoga tez-tez borasizmi?',
+              'Вы ча́сто хо́дите в кино́?',
+              {
+                extra: 'хо́дит',
+                also: [
+                  'Ча́сто вы хо́дите в кино́?',
+                  'Вы хо́дите в кино́ ча́сто?',
+                  'Вы в кино́ ча́сто хо́дите?',
+                  'В кино́ вы ча́сто хо́дите?',
+                  'Вы ча́сто в кино́ хо́дите?',
+                ],
+              },
+            ],
+            [
+              'Biz mehmonga ketyapmiz.',
+              'Мы идём в го́сти.',
+              { extra: 'хо́дим', also: ['Мы в го́сти идём.', 'В го́сти мы идём.'] },
+            ],
+          ]),
         },
         {
           type: 'quiz',
           title: 'Yakuniy test',
-          minutes: 5,
+          minutes: 4,
           core: true,
           data: {
             questions: [
@@ -867,6 +1063,32 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
           },
         },
         {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 4,
+
+          data: {
+            copy: [
+              phrase('я хожу́', 'borib turaman (piyoda)'),
+              phrase('я е́зжу', 'borib turaman (transportda)'),
+              phrase('ча́сто', 'tez-tez'),
+              phrase('ре́дко', 'kamdan-kam'),
+              phrase('никогда́', 'hech qachon'),
+              phrase('обра́тно', 'orqaga'),
+            ],
+            dictation: [
+              phrase('Я хожу́ пешко́м.', 'Piyoda yuraman.'),
+              phrase('Он е́здил в центр.', 'U markazga borib keldi.'),
+              phrase('Мы ча́сто хо́дим в го́сти.', 'Tez-tez mehmonga boramiz.'),
+            ],
+            own: {
+              task: "O'zingiz haqingizda to'rtta gap yozing: ishga yoki o'qishga odatda qanday borasiz? Tez-tez qayerga borasiz? Hech qachon qayerga bormaysiz? Kecha qayerga borib keldingiz?",
+              sample:
+                'Обы́чно я е́зжу на рабо́ту на авто́бусе. Я ча́сто хожу́ на ры́нок. Я никогда́ не хожу́ в теа́тр. Вчера́ я ходи́л в банк.',
+            },
+          },
+        },
+        {
           type: 'exercise',
           title: 'Bugun men…',
           minutes: 1,
@@ -886,7 +1108,7 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
         {
           type: 'quiz',
           title: 'Eslash',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               typed('Ка́ждый день я … в шко́лу. (ходи́ть)', 'хожу́', 'я хожу́.'),
@@ -912,7 +1134,7 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
         {
           type: 'words',
           title: "Yangi so'zlar: yo'l ko'rsatish",
-          minutes: 6,
+          minutes: 5,
           core: true,
           data: {
             vocab: true,
@@ -959,7 +1181,7 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
           core: true,
           body: `Seshanba, 6:30. Poyezd 8:00 da. Jasur piyoda chiqdi: telefonining quvvati tugagan, xarita yo'q.
 
-**Yordamchi so'zlar** (yodlash shart emas): **к вокза́лу** — vokzalga (tayyor shakl); **во-он там** — ana u yoqda; **успе́ю** — ulguraman.`,
+**Yordamchi so'zlar** (yodlash shart emas): **к вокза́лу** — vokzalga (tayyor shakl); **коне́чно** — albatta.`,
           data: {
             scenes: [
               {
@@ -972,8 +1194,8 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
                   ),
                   line(
                     'anna',
-                    'К вокза́лу? Э́то далеко́. Пешко́м — со́рок мину́т.',
-                    'Vokzalgami? Bu uzoq. Piyoda — qirq daqiqa.',
+                    'К вокза́лу? Э́то далеко́. Пешко́м — два часа́.',
+                    'Vokzalgami? Bu uzoq. Piyoda — ikki soat.',
                     "O'tkinchi ayol"
                   ),
                   line('jasur', 'А как дое́хать?', 'Transportda qanday boriladi?'),
@@ -1039,7 +1261,7 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
         {
           type: 'grammar',
           title: "Yo'l so'rash: uchta tayyor qolip",
-          minutes: 6,
+          minutes: 5,
           body: `| Savol | Qachon |
 |---|---|
 | **Как пройти́** в центр? | piyoda |
@@ -1077,7 +1299,7 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
         {
           type: 'quiz',
           title: 'Tinglang va yuring',
-          minutes: 5,
+          minutes: 3,
           data: {
             questions: [
               pick(
@@ -1118,8 +1340,8 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
         },
         {
           type: 'exercise',
-          title: "O'qing va yozing: yo'l xabari",
-          minutes: 9,
+          title: "O'qing: yo'l xabari",
+          minutes: 2,
           body: `**O'qing.** Lena do'stiga yozdi:
 
 > Привет! Наш хостел — улица Навои, дом 12.
@@ -1130,18 +1352,103 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
 
 **Do'stga «ты» bilan:** иди́, поверни́, перейди́. **Notanishga «вы» bilan:** иди́**те**, поверни́**те**, перейди́**те**.
 
-*(от метро́ — metrodan; бу́дет — bo'ladi; е́сли — agar; заблу́дишься — adashib qolsang; ря́дом с ры́нком — bozor yonida; звони́ — qo'ng'iroq qil)*
+*(от метро́ — metrodan; бу́дет — bo'ladi; е́сли — agar; заблу́дишься — adashib qolsang; ря́дом с ры́нком — bozor yonida; звони́ — qo'ng'iroq qil)*`,
+        },
+        {
+          type: 'quiz',
+          title: "Yo'l xabarini tushundingizmi?",
+          minutes: 2,
+          body: "Xabarga qaytib qarasangiz ham bo'ladi: ko'chada ham shunday qilamiz.",
+          data: {
+            questions: [
+              typed(
+                'Metrodan necha daqiqa? Raqam bilan yozing.',
+                ['5', 'пять', 'пять мину́т'],
+                'Иди́ пря́мо, пять мину́т.'
+              ),
+              pick(
+                'Svetoforda qayoqqa burilish kerak?',
+                ['chapga', "o'ngga", "to'g'riga yuriladi"],
+                1,
+                'На светофо́ре поверни́ напра́во.'
+              ),
+              pick(
+                'Hostel nimaning yonida?',
+                ["ko'prikning", 'dorixonaning', 'bozorning'],
+                2,
+                'Сле́ва бу́дет ры́нок, а хо́стел ря́дом.'
+              ),
+              pick('Eshik qanaqa rangda?', ['yashil', "ko'k", 'qizil'], 0, 'Дверь зелёная.'),
+              pick(
+                "Notanish odamga qaysi biri to'g'ri?",
+                ['Поверни́ напра́во.', 'Поверни́те напра́во.'],
+                1,
+                '«Вы» → -те: поверни́те.'
+              ),
+            ],
+          },
+        },
+        {
+          type: 'words',
+          title: "Gapirish: yo'lni tushuntiraman",
+          minutes: 3,
 
-**Savollar:** 1) Metrodan necha daqiqa? 2) Svetoforda qayoqqa? 3) Eshik qanaqa rangda?
+          body: `Ko'chada sizdan metroni so'rashdi. O'zbekcha rejaga qarab **ruscha ayting** va ovozingizni yozing. Keyin namunani ochib, solishtiring.
 
-**Javoblar:** 1) Besh. 2) O'ngga. 3) Yashil.
-
-**Endi yozing (6 daqiqa).** Mehmonga («вы») bekatdan uyingizgacha yo'lni 5 gapda yozing. Kamida bitta mo'ljal bo'lsin: ры́нок, апте́ка, мост, светофо́р. Keyin xabarni o'qib, xayolan yurib ko'ring: yetib bordingizmi?`,
+Ikkinchi urinishda haqiqiy yo'lni ayting: uyingizdan eng yaqin bekatgacha.`,
+          data: {
+            hide: 'ru',
+            record: true,
+            words: [
+              word('Метро́? Э́то бли́зко.', '1. Uzoq emasligini ayting'),
+              word('Иди́те пря́мо пять мину́т.', "2. To'g'riga yurish va vaqti"),
+              word('На светофо́ре поверни́те нале́во.', '3. Svetoforda burilish'),
+              word('Перейди́те доро́гу.', "4. Yo'ldan o'tish"),
+              word('Метро́ спра́ва, о́коло апте́ки.', "5. Metro qayerda va mo'ljali"),
+              word('Пожа́луйста! До свида́ния!', '6. Rahmatga javob va xayr'),
+            ],
+          },
+        },
+        {
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: BUILD,
+          data: build([
+            [
+              'Metroga qanday boraman? (piyoda)',
+              'Как пройти́ к метро́?',
+              { extra: 'дое́хать', also: ['К метро́ как пройти́?'] },
+            ],
+            [
+              "To'g'riga yuring va chapga buriling.",
+              'Иди́те пря́мо и поверни́те нале́во.',
+              {
+                extra: 'сле́ва',
+                also: ['Пря́мо иди́те и поверни́те нале́во.', 'Иди́те пря́мо и нале́во поверни́те.'],
+              },
+            ],
+            [
+              "Ko'prikdan o'ting va o'ngga buriling.",
+              'Перейди́те че́рез мост и поверни́те напра́во.',
+              { extra: 'спра́ва', also: ['Перейди́те че́рез мост и напра́во поверни́те.'] },
+            ],
+            [
+              'Kechirasiz, adashib qoldim. (ayol)',
+              'Извини́те, я заблуди́лась.',
+              { extra: 'заблуди́лся', also: ['Я заблуди́лась, извини́те.'] },
+            ],
+            [
+              'Avtobus besh daqiqadan keyin.',
+              'Авто́бус че́рез пять мину́т.',
+              { extra: 'о́коло', also: ['Че́рез пять мину́т авто́бус.'] },
+            ],
+          ]),
         },
         {
           type: 'quiz',
           title: 'Yakuniy test',
-          minutes: 5,
+          minutes: 4,
           core: true,
           data: {
             questions: [
@@ -1151,7 +1458,10 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
                 0,
                 "напра́во — o'ngga, спра́ва — o'ngda."
               ),
-              typed('"To\'g\'riga" deb yozing.', 'пря́мо', "пря́мо — to'g'riga."),
+              {
+                ...typed('Belgiga qarang: Иди́те … .', 'пря́мо', "пря́мо — to'g'riga."),
+                image: picture('pryamo'),
+              },
               pick(
                 'Piyoda bormoqchisiz:',
                 ['Как пройти́ к метро́?', 'Как дое́хать к метро́?', 'Где моя́ маши́на?'],
@@ -1175,6 +1485,31 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
           },
         },
         {
+          type: 'notebook',
+          title: "Bugungi yozuv: mehmonga yo'l",
+          minutes: 5,
+
+          data: {
+            copy: [
+              phrase('пря́мо', "to'g'riga"),
+              phrase('нале́во', 'chapga'),
+              phrase('напра́во', "o'ngga"),
+              phrase('перейди́те', "kesib o'ting"),
+              phrase('поверни́те', 'buriling'),
+            ],
+            dictation: [
+              phrase('Как пройти́ к метро́?', 'Metroga qanday boraman?'),
+              phrase('Поверни́те нале́во.', 'Chapga buriling.'),
+              phrase('Извини́те, я заблуди́лся.', 'Kechirasiz, adashib qoldim. (erkak)'),
+            ],
+            own: {
+              task: "Mehmonga («вы» bilan) bekatdan uyingizgacha yo'lni 5 gapda yozing. Kamida bitta mo'ljal bo'lsin: ры́нок, апте́ка, мост, светофо́р. Uy raqamini o'ylab toping. Keyin o'qib, xayolan yurib ko'ring: yetib bordingizmi?",
+              sample:
+                'Иди́те пря́мо пять мину́т. На светофо́ре поверни́те напра́во. Перейди́те доро́гу. Сле́ва апте́ка. Дом два́дцать спра́ва, второ́й подъе́зд.',
+            },
+          },
+        },
+        {
           type: 'exercise',
           title: 'Bugun men…',
           minutes: 1,
@@ -1194,7 +1529,7 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
         {
           type: 'quiz',
           title: 'Eslash',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               pick('«нале́во» — bu…', ['chapga', "o'ngga", "to'g'riga"], 0, 'нале́во — chapga.'),
@@ -1272,7 +1607,7 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
           core: true,
           body: `7:28. Jasur taksi to'xtatdi. Poyezd 8:00 da.
 
-**Yordamchi so'zlar** (yodlash shart emas): **быстре́е** — tezroq; **про́бка** — tirbandlik; **успе́ли** — ulgurdik; **окно́** — deraza (yonidagi joy).`,
+**Yordamchi so'zlar** (yodlash shart emas): **быстре́е** — tezroq; **про́бка** — tirbandlik; **беги́те** — yuguring; **для кота́** — mushuk uchun.`,
           data: {
             scenes: [
               {
@@ -1291,8 +1626,8 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
                   ),
                   line(
                     'jasur',
-                    'По́езд в во́семь! Мой кот е́дет в Самарка́нд!',
-                    'Poyezd sakkizda! Mushugim Samarqandga ketyapti!'
+                    'По́езд в во́семь! Наш кот е́дет в Самарка́нд!',
+                    'Poyezd sakkizda! Mushugimiz Samarqandga ketyapti!'
                   ),
                   line(
                     'rustam',
@@ -1356,7 +1691,7 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
         {
           type: 'grammar',
           title: '«Мне ну́жно…» va пойти́ / прийти́',
-          minutes: 5,
+          minutes: 4,
           body: `**Мне ну́жно** — "menga kerak" (tayyor ibora, qoidasi 12-haftada):
 
 - Мне ну́жно **в центр**. — Menga markazga kerak.
@@ -1389,8 +1724,8 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
         },
         {
           type: 'exercise',
-          title: "O'qing: chipta va tablo",
-          minutes: 3,
+          title: "O'qing: chipta",
+          minutes: 2,
           body: `> **БИЛЕТ**
 >
 > Ташкент — Самарканд
@@ -1401,56 +1736,128 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
 >
 > Пассажир: ЖАСУР
 
-**Savollar:** 1) Yo'l qancha vaqt? 2) Qaysi joy? 3) Yetib kelish soat nechada?
-
-**Javoblar:** 1) 2 soat 20 daqiqa. 2) 5-vagon, 12-joy. 3) 10:20.
-
 *(Vaqtlar hikoya uchun o'ylab topilgan.)*`,
         },
         {
-          type: 'exercise',
-          title: "Rolli o'yin: taksi va kassa",
-          minutes: 7,
-          body: `Ikkala rolni ham siz o'ynaysiz. Har sahnani **ikki marta**: birinchisi sekin, ikkinchisi ovozga yozib.
-
-**1-sahna. Taksi.**
-
-- salom + «Мне ну́жно в / на …»
-- narxni so'rang; qimmat bo'lsa, ayting
-- yo'lda: «Здесь напра́во», «Да́льше пря́мо»
-- «Останови́те здесь» + to'lov
-
-**2-sahna. Kassa.**
-
-- «Оди́н биле́т в …, пожа́луйста»
-- kassir: «На како́й день?» — «На …» (на суббо́ту — shanbaga)
-- «Когда́ отправле́ние?»
-- «Туда́ и обра́тно»
-- vagon va joyni **qaytarib** ayting
-
-**Tekshiring:** aniq manzil aytdingizmi? Narx va vaqtni qaytarib so'radingizmi?`,
-        },
-        {
-          type: 'words',
-          title: "Avval o'zingiz ayting",
-          minutes: 5,
-          body: SELF_TEST,
+          type: 'quiz',
+          title: 'Chiptani tushundingizmi?',
+          minutes: 2,
+          body: "Chiptaga qaytib qarasangiz ham bo'ladi.",
           data: {
-            hide: 'ru',
-            words: [
-              word('Мне ну́жно на вокза́л.', 'Menga vokzalga kerak.'),
-              word('Ско́лько сто́ит биле́т в Самарка́нд?', 'Samarqandga chipta qancha turadi?'),
-              word('Когда́ отправле́ние?', "Jo'nash qachon?"),
-              word('Останови́те здесь, пожа́луйста.', "Shu yerda to'xtating, iltimos."),
-              word('Э́то ме́сто свобо́дно?', "Bu joy bo'shmi?"),
-              word('У меня́ нет багажа́.', "Yukim yo'q. (багажа́ — tayyor shakl)"),
+            questions: [
+              pick(
+                "Yo'l qancha vaqt oladi?",
+                ['1 soat 20 daqiqa', '2 soat 20 daqiqa', '3 soat'],
+                1,
+                '08:00 → 10:20.'
+              ),
+              typed('Qaysi vagon? Raqam bilan yozing.', ['5', 'пять', 'пя́тый'], 'Ваго́н 5.'),
+              typed('Qaysi joy? Raqam bilan yozing.', ['12', 'двена́дцать'], 'Ме́сто 12.'),
+              typed(
+                'Poyezd Samarqandga soat nechada yetib keladi?',
+                ['10:20', '10.20', '10 20', 'де́сять два́дцать'],
+                'Прибы́тие: 10:20.'
+              ),
+              pick(
+                '«Багаж: 1 шт.» — bu…',
+                ['bitta joy', 'bitta yuk', 'bitta chipta'],
+                1,
+                'бага́ж — yuk, шт. — dona.'
+              ),
             ],
           },
         },
         {
+          type: 'words',
+          title: 'Gapirish: taksida',
+          minutes: 3,
+
+          body: `Taksiga o'tirdingiz. O'zbekcha rejaga qarab **ruscha ayting** va ovozingizni yozing. Ikkinchi urinishda boshqa joyga boring.`,
+          data: {
+            hide: 'ru',
+            record: true,
+            words: [
+              word('Здра́вствуйте! Мне ну́жно на вокза́л.', '1. Salom va manzil'),
+              word('Ско́лько сто́ит?', "2. Narxni so'rang"),
+              word('Здесь напра́во, пожа́луйста.', "3. O'ngga burilishni ayting"),
+              word('Да́льше пря́мо.', "4. Keyin to'g'riga"),
+              word('Останови́те здесь, пожа́луйста.', "5. To'xtating"),
+              word('Спаси́бо! До свида́ния!', '6. Rahmat va xayr'),
+            ],
+          },
+        },
+        {
+          type: 'words',
+          title: 'Gapirish: kassada',
+          minutes: 3,
+
+          body: `Endi chipta olasiz. Bu safar shahar va kunni o'zingiz tanlang: «на суббо́ту» — shanbaga.`,
+          data: {
+            hide: 'ru',
+            record: true,
+            words: [
+              word(
+                'Здра́вствуйте! Оди́н биле́т в Самарка́нд, пожа́луйста.',
+                '1. Salom va qayerga chipta'
+              ),
+              word('На суббо́ту. Туда́ и обра́тно.', '2. Qaysi kunga, borish-qaytish'),
+              word('Когда́ отправле́ние?', "3. Jo'nash vaqtini so'rang"),
+              word('Ско́лько сто́ит биле́т?', "4. Narxini so'rang"),
+              word('Ваго́н пять, ме́сто двена́дцать. Пра́вильно?', '5. Vagon va joyni qaytarib ayting'),
+            ],
+          },
+        },
+        {
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: BUILD,
+          data: build([
+            [
+              'Menga vokzalga kerak.',
+              'Мне ну́жно на вокза́л.',
+              {
+                extra: 'я',
+                also: ['Мне на вокза́л ну́жно.', 'На вокза́л мне ну́жно.', 'Ну́жно мне на вокза́л.'],
+              },
+            ],
+            [
+              "Shu yerda to'xtating, iltimos.",
+              'Останови́те здесь, пожа́луйста.',
+              {
+                extra: 'остано́вка',
+                also: [
+                  'Останови́те, пожа́луйста, здесь.',
+                  'Пожа́луйста, останови́те здесь.',
+                  'Здесь останови́те, пожа́луйста.',
+                  'Здесь, пожа́луйста, останови́те.',
+                ],
+              },
+            ],
+            [
+              'Kinoga bormoqchiman.',
+              'Я хочу́ пойти́ в кино́.',
+              {
+                extra: 'иду́',
+                also: ['Я хочу́ в кино́ пойти́.', 'Я в кино́ хочу́ пойти́.', 'В кино́ я хочу́ пойти́.'],
+              },
+            ],
+            [
+              "Bu joy bo'shmi?",
+              'Э́то ме́сто свобо́дно?',
+              { extra: 'э́та', also: ['Свобо́дно э́то ме́сто?', 'Ме́сто э́то свобо́дно?'] },
+            ],
+            [
+              'Mehmonlar qachon yetib kelishdi?',
+              'Когда́ прие́хали го́сти?',
+              { extra: 'прие́хал', also: ['Когда́ го́сти прие́хали?', 'Го́сти когда́ прие́хали?'] },
+            ],
+          ]),
+        },
+        {
           type: 'quiz',
           title: 'Yakuniy test',
-          minutes: 5,
+          minutes: 4,
           core: true,
           data: {
             questions: [
@@ -1480,8 +1887,41 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
                 "Shu yerda to'xtating.",
                 'Останови́те здесь.'
               ),
-              pick('«ме́сто» — bu…', ["joy, o'rin", 'oy', 'vagon'], 0, 'ме́сто — joy, ме́сяц — oy.'),
+              {
+                ...pick(
+                  'Rasmda nima?',
+                  ['ме́сто', 'ме́сяц', 'ваго́н'],
+                  0,
+                  "ме́сто — joy, o'rin; ме́сяц — oy."
+                ),
+                image: picture('mesto'),
+              },
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 5,
+
+          data: {
+            copy: [
+              phrase('отправле́ние', "jo'nash"),
+              phrase('прибы́тие', 'yetib kelish'),
+              phrase('ваго́н', 'vagon'),
+              phrase('ме́сто', "joy, o'rin"),
+              phrase('бага́ж', 'yuk, bagaj'),
+            ],
+            dictation: [
+              phrase('Мне ну́жно в центр.', 'Menga markazga kerak.'),
+              phrase('Останови́те здесь!', "Shu yerda to'xtating!"),
+              phrase('Биле́т туда́ и обра́тно.', 'Borish-qaytish chiptasi.'),
+            ],
+            own: {
+              task: "Do'stingiz sizni kutyapti. Xabar yozing: qayerga ketyapsiz, nimada, jo'nash va yetib kelish vaqti, vagon va joy.",
+              sample:
+                'Приве́т! Я е́ду в Самарка́нд на по́езде. Отправле́ние в во́семь часо́в, прибы́тие в де́сять два́дцать. Ваго́н пять, ме́сто двена́дцать.',
+            },
           },
         },
         {
@@ -1504,7 +1944,7 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
         {
           type: 'quiz',
           title: 'Aralash «Eslash»: 1–10-haftalar',
-          minutes: 5,
+          minutes: 4,
           core: true,
           data: {
             questions: [
@@ -1535,9 +1975,7 @@ Ikkalasida ham **куда́?** savoli: ходи́л **в банк**, lekin бы�
 
 Yordamchi so'zlar: **тролле́йбус** — trolleybus; **маршру́т** — yo'nalish; **дина́мик** — ovoz kuchaytirgich; **жёлтый** — sariq.
 
-**Vazifa.** Ular qaysi trolleybusni kutyapti? Oxirida kafe qayerdan chiqadi?
-
-Javob: 18-ni. Kafe esa shundoq bekatning orqasida, 19-uyda ekan!`,
+**Vazifa.** Ular qaysi trolleybusni kutyapti? Oxirida kafe qayerdan chiqadi? Pastda savollar bor.`,
         },
         {
           type: 'video',
@@ -1549,14 +1987,12 @@ Javob: 18-ni. Kafe esa shundoq bekatning orqasida, 19-uyda ekan!`,
 
 Yordamchi so'zlar: **забра́ть сы́на** — o'g'ilni olib ketish; **велосипе́д** — velosiped; **самока́т** — skuter; **меня́ ука́чивает** — ko'nglim ayniydi.
 
-**Vazifa.** Muallif avtobusni yaxshi ko'radimi? Nimada yurishni yoqtiradi?
-
-Javob: avtobusni yoqtirmaydi. Piyoda yurish, poyezd, velosiped va skuterni yaxshi ko'radi.`,
+**Vazifa.** Muallif avtobusni yaxshi ko'radimi? Nimada yurishni yoqtiradi?`,
         },
         {
           type: 'words',
           title: "Ikkinchi to'lqin: 3-hafta",
-          minutes: 6,
+          minutes: 3,
           body: SELF_TEST,
           data: {
             hide: 'ru',
@@ -1574,9 +2010,9 @@ Javob: avtobusni yoqtirmaydi. Piyoda yurish, poyezd, velosiped va skuterni yaxsh
         {
           type: 'words',
           title: 'Hafta hikoyasi: Samarqand',
-          minutes: 5,
+          minutes: 3,
           core: true,
-          body: "O'qing, tinglang, keyin tarjimani oching. Barsik nega qaytishni xohlamadi?",
+          body: "O'qing, tinglang, tarjimani faqat tekshirish uchun oching. Keyin pastdagi savollarga matnga qaramasdan javob bering.",
           data: {
             hide: 'uz',
             words: [
@@ -1607,6 +2043,75 @@ Javob: avtobusni yoqtirmaydi. Piyoda yurish, poyezd, velosiped va skuterni yaxsh
             ],
           },
         },
+        {
+          type: 'quiz',
+          title: 'Tushundingizmi?',
+          minutes: 2,
+          body: 'Birinchi uch savol — videolardan, qolgani Barsik hikoyasidan.',
+          data: {
+            questions: [
+              typed(
+                'Vanya va Anya nechanchi trolleybusni kutdi? Raqam bilan yozing.',
+                ['18', 'восемна́дцать'],
+                'восемна́дцать — 18.'
+              ),
+              pick(
+                'Kafe qayerda ekan?',
+                ['markazda', 'bekatning orqasida', 'vokzalda'],
+                1,
+                '19-uy: shundoq bekatning orqasida!'
+              ),
+              pick(
+                'Ikkinchi video muallifi nimani yoqtirmaydi?',
+                ['poyezdni', 'velosipedni', 'avtobusni'],
+                2,
+                "Avtobusda ko'ngli ayniydi."
+              ),
+              pick(
+                'Barsik qayerda uxladi?',
+                ['mashinada', 'poyezdda', 'bozorda'],
+                0,
+                'Ба́рсик спал в маши́не.'
+              ),
+              pick(
+                'Barsik nega uyga ketgisi kelmadi?',
+                ['Charchagan edi', "U yerda baliq ko'p edi", "Yo'lni bilmas edi"],
+                1,
+                'Он ест уже́ два дня!'
+              ),
+              pick(
+                'Kim vokzalda kutdi?',
+                ['Dima', 'Rustam aka', 'Anna Sergeyevna'],
+                2,
+                'А́нна Серге́евна ждала́ на вокза́ле.',
+                'А́нна Серге́евна ждала́ на вокза́ле.'
+              ),
+            ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 2,
+
+          data: {
+            dictation: [
+              phrase('Он пошёл на ры́нок.', 'U bozorga ketdi.'),
+              phrase('Они́ е́хали вме́сте.', 'Ular birga ketishdi.'),
+              phrase('Мне ну́жно домо́й.', 'Uyga borishim kerak.'),
+            ],
+            own: {
+              task: 'Barsik nomidan uchta gap yozing: qayerda edi, nima yedi, hozir qayerga ketyapti?',
+              sample: 'Я был в Самарка́нде. Я ел ры́бу два дня. Сейча́с я е́ду домо́й на по́езде.',
+            },
+          },
+        },
+        {
+          type: 'exercise',
+          title: 'Rolda gapirish: taksi va kassa',
+          minutes: 2,
+          body: "5-kunni ochib, 50-epizodda «Rolda gapirish» ni bosing.\n\n1. Avval **Jasur** bo'ling: poyezdga kechikyapsiz, tez gapiring.\n2. Keyin **kassir** bo'ling: xotirjam va aniq. Bu safar faqat o'zbekchasiga qarang.\n3. Oxirida shaharni almashtiring: siz qayerga chipta olasiz?",
+        },
       ],
     },
     // ------------------------------------------------------------------ 7-kun
@@ -1621,7 +2126,7 @@ Javob: avtobusni yoqtirmaydi. Piyoda yurish, poyezd, velosiped va skuterni yaxsh
           title: '10-nazorat: 15 savol',
           minutes: 12,
           core: true,
-          body: `15 tadan 11 ta va undan ko'p to'g'ri javob — hafta o'zlashtirildi. Izoh oxirida qaysi kunni takrorlash kerakligi yozilgan.
+          body: `15 tadan 11 ta va undan ko'p to'g'ri javob — hafta o'zlashtirildi. Xato qilsangiz, natija tagida qaysi kunni takrorlash kerakligi chiqadi.
 
 Bu rasmiy sertifikat emas.`,
           data: {
@@ -1695,9 +2200,9 @@ Bu rasmiy sertifikat emas.`,
                 hint: 'viyti',
                 example: 'Где мне вы́йти?',
               }),
-              word('ка́рта', 'xarita (karta ham)', {
-                hint: 'karta',
-                example: 'На ка́рте — вот здесь.',
+              word('ка́рта го́рода', 'shahar xaritasi', {
+                hint: 'karta gorada',
+                example: 'У вас есть ка́рта го́рода?',
               }),
             ],
           },
@@ -1785,23 +2290,60 @@ Bu rasmiy sertifikat emas.`,
           },
         },
         {
+          type: 'words',
+          title: 'Gapirish: notanish shaharda',
+          minutes: 6,
+          goal: 'life',
+          body: `Notanish shahardasiz va markazga borasiz. O'zbekcha rejaga qarab **ruscha ayting** va ovozingizni yozing. Joylar o'zingizniki bo'lsin. Keyin namunani ochib, solishtiring.
+
+**O'zingizni baholang**, har biriga 1 ball:
+
+- «Иду́» va «е́ду» to'g'ri.
+- "-ga" to'g'ri: в центр, на рабо́ту.
+- Ko'rsatmani qaytarib aytdim.
+- Vaqtni aytdim.
+- 5 soniyadan uzoq to'xtamadim.`,
+          data: {
+            hide: 'ru',
+            record: true,
+            words: [
+              word(
+                'Подскажи́те, пожа́луйста, как дое́хать в центр?',
+                "1. O'tkinchidan muloyim so'rang",
+                { voice: 'madina' }
+              ),
+              word('Пря́мо и нале́во. Пра́вильно?', "2. Ko'rsatmani qaytarib ayting", {
+                voice: 'madina',
+              }),
+              word(
+                'Здра́вствуйте! Мне ну́жно в центр. Ско́лько сто́ит?',
+                '3. Taksida: manzil va narx',
+                { voice: 'madina' }
+              ),
+              word('Здесь напра́во. Останови́те здесь, пожа́луйста.', "4. Burilish va to'xtash joyi", {
+                voice: 'madina',
+              }),
+              word(
+                'Алло́! Я уже́ е́ду на такси́. Здесь про́бка.',
+                "5. Do'stingizga: nimadasiz va nima bo'lyapti",
+                { voice: 'madina' }
+              ),
+              word('Я бу́ду че́рез де́сять мину́т.', '6. Qachon yetib borishingiz', {
+                voice: 'madina',
+              }),
+            ],
+          },
+        },
+        {
           type: 'exercise',
           title: 'Missiya: shaharda bir kun',
-          minutes: 10,
+          minutes: 4,
           goal: 'life',
-          body: `**1-qadam. Xarita.** O'z shahringizdan uchta joy tanlang: uy, bozor va do'st uyi (yoki boshqa joylar).
+          body: `Bu topshiriq ekrandan tashqarida bajariladi.
 
-**2-qadam. Suhbat.** Uchala rolni o'zingiz o'ynang:
-
-- **o'tkinchi bilan:** «Подскажи́те, как дое́хать в…?», ko'rsatmani qaytarib ayting
-- **taksida:** «Мне ну́жно…», narx, «Здесь напра́во», «Останови́те здесь»
-- **telefonda do'st bilan:** «Я е́ду! Я уже́ на…», «Че́рез … мину́т»
-
-**3-qadam. Ovozga yozib oling.**
-
-**Haqiqiy hayotda sinang (ixtiyoriy).** Bugungi yo'lingizda ichingizda ruscha gapiring: «Сейча́с я иду́ пря́мо. Я е́ду на авто́бусе. Сле́дующая остано́вка…»
-
-**O'zingizni baholang**, har biriga 1 ball: иду́ / е́ду to'g'ri · в магази́н / на рабо́ту to'g'ri · ko'rsatmani qaytardim · narx yoki vaqt aytildi · 5 soniyadan uzoq to'xtamadim.`,
+1. Bugungi yo'lingizda ichingizda ruscha gapiring: «Сейча́с я иду́ пря́мо. Я е́ду на авто́бусе. Сле́дующая остано́вка…»
+2. Yo'lda beshta narsani ruscha ayting: мост, светофо́р, перекрёсток, остано́вка, апте́ка.
+3. Oila a'zongiz yoki do'stingiz bilan o'ynang: siz xonadan xonaga ruscha yo'l ko'rsatasiz, u yuradi: «Пря́мо! Нале́во! Стоп!»`,
         },
         // ---------------------------------------------- Ish
         {
@@ -1839,7 +2381,7 @@ Bu rasmiy sertifikat emas.`,
                 lines: [
                   line(
                     'viktor',
-                    'Здра́вствуйте! Я е́ду к вам в о́фис, но я заблуди́лся.',
+                    'Здра́вствуйте! Я е́ду в ваш о́фис, но я заблуди́лся.',
                     'Assalomu alaykum! Ofisingizga ketyapman, lekin adashib qoldim.',
                     'Mijoz'
                   ),
@@ -1914,29 +2456,80 @@ Bu rasmiy sertifikat emas.`,
           },
         },
         {
+          type: 'words',
+          title: 'Gapirish: mijoz adashib qoldi',
+          minutes: 6,
+          goal: 'work',
+          body: `Mijoz yoki kuryer telefon qildi: adashib qolgan. O'zbekcha rejaga qarab **ruscha ayting** va ovozingizni yozing. Mo'ljallar o'z ish joyingizdan bo'lsin. Keyin namunani ochib, solishtiring.
+
+**O'zingizni baholang**, har biriga 1 ball:
+
+- Ko'rsatma tartibli.
+- «Вы» shakllari to'g'ri: -те.
+- Mo'ljal bor.
+- Vaqtni aytdim yoki so'radim.
+- 5 soniyadan uzoq to'xtamadim.`,
+          data: {
+            hide: 'ru',
+            record: true,
+            words: [
+              word(
+                'Здра́вствуйте! Вы где? Что вы ви́дите?',
+                "1. Salom, qayerdaligi va nimani ko'rayotganini so'rang",
+                { voice: 'madina' }
+              ),
+              word('Хорошо́. Иди́те пря́мо и перейди́те че́рез мост.', "2. Birinchi ko'rsatma", {
+                voice: 'madina',
+              }),
+              word('На светофо́ре поверни́те нале́во.', '3. Burilish', { voice: 'madina' }),
+              word('Наш о́фис спра́ва, второ́й эта́ж.', '4. Ish joyingiz va qavat', {
+                voice: 'madina',
+              }),
+              word('Да, пра́вильно. Мы ждём!', "5. To'g'ri tushunganini tasdiqlang", {
+                voice: 'madina',
+              }),
+              word(
+                'Клие́нт заблуди́лся. Он бу́дет че́рез де́сять мину́т.',
+                "6. Boshliqqa xabar: nima bo'ldi, qachon yetadi",
+                { voice: 'madina' }
+              ),
+            ],
+          },
+        },
+        {
           type: 'exercise',
           title: "Missiya: mijoz va yo'l",
-          minutes: 10,
+          minutes: 4,
           goal: 'work',
-          body: `**1-qadam. Yozma.** Ish joyingizga eng yaqin bekatdan yo'lni 5 gapda yozing («вы» bilan): иди́те, поверни́те, перейди́те, mo'ljal, qavat.
+          body: `Bu topshiriq ekrandan tashqarida bajariladi.
 
-**2-qadam. Telefon suhbati.** Mijoz yoki kuryer adashib qoldi. Ikkala rol ham sizniki:
+1. Ish joyingizga eng yaqin bekatdan yo'lni qog'ozga chizing. Mo'ljallarni ruscha yozing.
+2. Hamkasbingiz yoki oila a'zongiz mijoz bo'lsin: chizmaga qarab, telefonda ruscha yo'l tushuntiring.
+3. U ko'rsatmani o'zbekcha qaytarsin. To'g'ri tushundimi?
+4. Bugun ishda bitta iborani haqiqatan ishlating: «Я на ме́сте» yoki «Я бу́ду че́рез де́сять мину́т».`,
+        },
+        {
+          type: 'notebook',
+          title: "Yozish: yo'ldan xabar",
+          minutes: 5,
 
-- «Вы где? Что вы ви́дите?»
-- uch qadamli ko'rsatma
-- mijoz qaytarib aytadi, siz tasdiqlaysiz: «Да, пра́вильно»
-- «Че́рез ско́лько мину́т?»
-
-**3-qadam. Boshliqqa ovozli xabar.** 3 gap: qayerdasiz, nega kechikyapsiz, qachon yetasiz.
-
-**4-qadam. Ovozga yozib oling.**
-
-**O'zingizni baholang**, har biriga 1 ball: ko'rsatma tartibli · «вы» shakllari to'g'ri (-те) · mo'ljal bor · vaqt aytildi · 5 soniyadan uzoq to'xtamadim.`,
+          data: {
+            dictation: [
+              phrase('Я обы́чно е́зжу на метро́.', 'Odatda metroda yuraman.'),
+              phrase('Поверни́те напра́во.', "O'ngga buriling."),
+              phrase('По́езд прие́хал.', 'Poyezd yetib keldi.'),
+            ],
+            own: {
+              task: "Do'stingizga xabar yozing: hozir qayerga va nimada ketyapsiz, kecha qayerga borib keldingiz, odatda ishga qanday borasiz? Undan bitta savol so'rang.",
+              sample:
+                'Приве́т! Сейча́с я е́ду в центр на авто́бусе. Вчера́ я ходи́л в парк. На рабо́ту я обы́чно хожу́ пешко́м. А ты куда́ идёшь?',
+            },
+          },
         },
         {
           type: 'exercise',
           title: 'Hafta yakuni',
-          minutes: 5,
+          minutes: 2,
           body: `**Bu hafta siz:**
 
 - «иду́ / е́ду / хожу́ / е́зжу» ni farqlaysiz: rus tilining eng qiyin mavzularidan biri!
@@ -1950,8 +2543,6 @@ Bu rasmiy sertifikat emas.`,
 |---|---|---|
 | рабо́та | на рабо́т**е** | на рабо́т**у** |
 | дом | до́ма | домо́й |
-
-**Yozing (2 daqiqa):** «Обы́чно я е́зжу…», «Вчера́ я ходи́л / ходи́ла…», «Сейча́с я иду́…» — uchta gap.
 
 **Keyingi hafta:** «Нет па́спорта!» Xostel mehmonining pasporti yo'qoladi, ro'yxatga olish muddati esa ertaga tugaydi. Hujjatlar, sanalar va «нет» dan keyingi sirli qo'shimcha.`,
         },
