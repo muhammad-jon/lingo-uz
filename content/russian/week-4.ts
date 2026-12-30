@@ -2055,7 +2055,7 @@ Bu rasmiy sertifikat emas.`,
             record: true,
             words: [
               word('Здра́вствуйте! Меня́ зову́т Мади́на.', '1. Salom va ismingiz', { voice: 'madina' }),
-              word('Я из Самарка́нда.', '2. Qayerdansiz', { voice: 'madina' }),
+              word('Я из Ташке́нта.', '2. Qayerdansiz', { voice: 'madina' }),
               word('У меня́ есть брат и сестра́.', '3. Oilangiz', { voice: 'madina' }),
               word('Я рабо́таю ка́ждый день.', '4. Kasbingiz yoki ishingiz', { voice: 'madina' }),
               word('У́тром я гуля́ю, а ве́чером отдыха́ю.', '5. Ertalab va kechqurun nima qilasiz', {
