@@ -1,11 +1,16 @@
 import type { CourseContent } from '../../src/server/content/format';
 
-import { line, pick, word, typed } from './helpers';
+import { drill } from './drill';
+import { build } from './build';
+import { picture } from './pictures';
+import { line, pick, word, typed, phrase } from './helpers';
 
 // ----------------------------------------------------------------------
 
 const SELF_TEST =
   "O'zbekchasini o'qing → **ovoz chiqarib** ruschasini ayting → keyin javobni ochib, tinglang.";
+
+const BUILD = "So'zlarni to'g'ri tartibda bosing. Diqqat: ortiqcha so'z ham bor.";
 
 const NOT_OFFICIAL =
   "Bu rasmiy sertifikat emas: natija tayyorgarligingizni taxminan ko'rsatadi. Rasmiy sertifikatni faqat vakolatli test markazlari beradi.";
@@ -26,7 +31,7 @@ export const week16: CourseContent['modules'][number] = {
         {
           type: 'quiz',
           title: 'Eslash: 15-hafta',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               pick('… встре́тимся в семь! (boshliqqa)', ['Дава́й', 'Дава́йте'], 1, 'вы → дава́йте.'),
@@ -148,7 +153,7 @@ export const week16: CourseContent['modules'][number] = {
         {
           type: 'grammar',
           title: 'Kelishiklar bitta jadvalda',
-          minutes: 6,
+          minutes: 5,
           body: `16 hafta davomida bittalab o'rgandingiz. Endi hammasi bir joyda. **Bu jadvalni saqlab qo'ying.**
 
 **Odamlar:**
@@ -193,36 +198,56 @@ export const week16: CourseContent['modules'][number] = {
           },
         },
         {
-          type: 'quiz',
-          title: 'Aralash mashq: 1–5-haftalar',
-          minutes: 8,
-          core: true,
-          body: "Izoh oxirida hafta raqami bor: xato qilsangiz, o'sha haftani qayta oching.",
-          data: {
-            questions: [
-              pick('… вас зову́т?', ['Как', 'Что', 'Кто'], 0, 'Как вас зову́т? (1-hafta).'),
-              pick('Она́ … .', ['студе́нт', 'студе́нтка'], 1, 'она́ → студе́нтка (2-hafta).'),
-              typed('Я … Узбекиста́на.', 'из', 'Отку́да? → из (2-hafta).'),
-              pick('Э́то … ма́ма.', ['мой', 'моя́', 'моё'], 1, 'она́ → моя́ (3-hafta).'),
-              typed('… меня́ есть сестра́.', 'у', 'У меня́ есть… (3-hafta).'),
-              typed('Raqam bilan yozing:', ['17', 'семна́дцать'], '17 (3-hafta).', 'семна́дцать'),
-              typed('Мы … по-ру́сски. (говори́ть)', 'говори́м', 'мы → -им (4-hafta).'),
-              typed('Они́ … в ба́нке. (рабо́тать)', 'рабо́тают', 'они́ → -ют (4-hafta).'),
-              typed('Я живу́ в … . (Ташке́нт)', 'Ташке́нте', 'где? → -е (5-hafta).'),
-              pick(
-                'Nimani eshitdingiz?',
-                ['Апте́ка сле́ва.', 'Апте́ка спра́ва.', 'Апте́ка пря́мо.'],
-                0,
-                'Dorixona chapda (5-hafta).',
-                'Апте́ка сле́ва.'
-              ),
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: BUILD,
+          data: build([
+            [
+              "Singlimning vaqti yo'q.",
+              'У сестры́ нет вре́мени.',
+              {
+                extra: 'вре́мя',
+                also: ['Вре́мени у сестры́ нет.', 'У сестры́ вре́мени нет.', 'Нет вре́мени у сестры́.'],
+              },
             ],
-          },
+            [
+              "Akam do'sti bilan markazda yashaydi.",
+              'Брат живёт в це́нтре с дру́гом.',
+              {
+                extra: 'друг',
+                also: [
+                  'Брат живёт с дру́гом в це́нтре.',
+                  'Брат с дру́гом живёт в це́нтре.',
+                  'Брат в це́нтре живёт с дру́гом.',
+                  'В це́нтре брат живёт с дру́гом.',
+                ],
+              },
+            ],
+            [
+              'Men buvimga yordam beraman.',
+              'Я помога́ю ба́бушке.',
+              { extra: 'ба́бушка', also: ['Ба́бушке я помога́ю.', 'Я ба́бушке помога́ю.'] },
+            ],
+            [
+              "Opam shifokor bo'lib ishlaydi.",
+              'Моя́ сестра́ рабо́тает врачо́м.',
+              {
+                extra: 'врач',
+                also: ['Моя́ сестра́ врачо́м рабо́тает.', 'Врачо́м рабо́тает моя́ сестра́.'],
+              },
+            ],
+            [
+              'Siz qayerdan keldingiz?',
+              'Отку́да вы прие́хали?',
+              { extra: 'где', also: ['Вы отку́да прие́хали?'] },
+            ],
+          ]),
         },
         {
           type: 'words',
           title: "Ikkinchi to'lqin: 9- va 10-hafta",
-          minutes: 6,
+          minutes: 3,
           body: SELF_TEST,
           data: {
             hide: 'ru',
@@ -238,31 +263,109 @@ export const week16: CourseContent['modules'][number] = {
           },
         },
         {
-          type: 'exercise',
-          title: 'Gapiring: men, oilam, shahrim',
+          type: 'drill',
+          title: "Quloq mashqi: savol, son va qo'shimcha",
+          minutes: 2,
+          body: `Imtihonda bitta tovush javobni o'zgartiradi: «куда́» yoki «отку́да», «в шко́лу» yoki «из шко́лы». So'z **oxiriga** quloq tuting.`,
+          data: drill('где куда́ отку́да шко́ла шко́ле шко́лу шко́лы', [
+            ['Куда́ вы идёте?', 'где куда́ отку́да', 'куда́'],
+            ['Отку́да вы?', 'где куда́ отку́да', 'отку́да'],
+            ['Я иду́ в шко́лу.', 'шко́ле шко́лу шко́лы', 'шко́лу'],
+            ['Она́ идёт из шко́лы.', 'шко́ле шко́лу шко́лы', 'шко́лы'],
+            ['Я живу́ в го́роде.', 'го́род го́роде го́рода', 'го́роде'],
+            ['Мне двена́дцать лет.', '12 20 2', '12'],
+            ['Ему́ семна́дцать лет.', '7 17 70', '17'],
+          ]),
+        },
+        {
+          type: 'words',
+          title: 'Gapirish: men, oilam, shahrim',
           minutes: 5,
-          body: `Tayyorlanmasdan, birdaniga gapiring. Har mavzuga **bir daqiqa**, jami uch daqiqa:
+          body: `Ertadan keyin imtihonda shunday gapirasiz. O'zbekcha rejaga qarab, **o'zingiz haqingizda** ruscha ayting va ovozingizni yozing. Keyin Madinaning namunasini ochib, solishtiring.
 
-1. **Men.** Ism, yosh, qayerdan, kasb, til.
-2. **Oilam.** Kim bor, kim nima qiladi, qayerda yashaydi.
-3. **Mening joyim.** Uy, ko'cha, yonida nima bor, ishga qanday borasiz.
+**O'zingizni baholang**, har biriga 1 ball:
 
-Ovozga yozing. Keyin tinglab, faqat **bitta** narsani tuzating va qayta ayting.
+- 7 ta gapning hammasini aytdim.
+- «Мой / моя́» to'g'ri.
+- «В / на» dan keyin **-е** bor.
+- «С» dan keyin **-ом / -ой** bor.
+- 5 soniyadan uzoq to'xtamadim.
 
-**Tekshiring:** «мой / моя́» to'g'rimi? «в … -е» bormi? Bir daqiqa to'ldimi?`,
+Faqat **bitta** kamchilikni tuzating va qayta yozing.`,
+          data: {
+            hide: 'ru',
+            record: true,
+            words: [
+              word(
+                'Здра́вствуйте! Меня́ зову́т Мади́на, мне два́дцать два го́да.',
+                '1. Salom, ism va yosh',
+                { voice: 'madina' }
+              ),
+              word('Я из Ташке́нта. Я живу́ с семьёй.', '2. Qayerdansiz, kim bilan yashaysiz', {
+                voice: 'madina',
+              }),
+              word('У меня́ есть брат и сестра́.', '3. Oilangizda kim bor', { voice: 'madina' }),
+              word(
+                'Я рабо́таю и учу́ ру́сский язы́к.',
+                "4. Ishingiz yoki o'qishingiz, qaysi tilni o'rganasiz",
+                { voice: 'madina' }
+              ),
+              word(
+                'Наш дом в це́нтре, ря́дом парк и апте́ка.',
+                '5. Uyingiz qayerda, yonida nima bor',
+                { voice: 'madina' }
+              ),
+              word('Я е́зжу на рабо́ту на метро́.', "6. Ishga yoki o'qishga qanday borasiz", {
+                voice: 'madina',
+              }),
+              word('Мне нра́вится мой го́род.', '7. Shahringiz yoqadimi', { voice: 'madina' }),
+            ],
+          },
         },
         {
           type: 'quiz',
-          title: 'Imtihon shaklida: 4 savol',
-          minutes: 4,
+          title: 'Aralash mashq: 1–5-haftalar',
+          minutes: 8,
+          core: true,
+          body: "Oxirgi savollar imtihondagidek, ruscha ko'rsatma bilan. Izohda hafta raqami bor: xato qilsangiz, o'sha haftani qayta oching.",
           data: {
             questions: [
+              pick('… вас зову́т?', ['Как', 'Что', 'Кто'], 0, 'Как вас зову́т? (1-hafta).'),
+              {
+                ...pick(
+                  'Кто она́?',
+                  ['студе́нт', 'студе́нтка', 'учи́тель'],
+                  1,
+                  'она́ → студе́нтка (2-hafta).'
+                ),
+                image: picture('studentka'),
+              },
+              typed('Я … Узбекиста́на.', 'из', 'Отку́да? → из (2-hafta).'),
+              {
+                ...pick('Э́то … ма́ма.', ['мой', 'моя́', 'моё'], 1, 'она́ → моя́ (3-hafta).'),
+                image: picture('mama'),
+              },
+              typed('… меня́ есть сестра́.', 'у', 'У меня́ есть… (3-hafta).'),
+              typed('Raqam bilan yozing:', ['17', 'семна́дцать'], '17 (3-hafta).', 'семна́дцать'),
+              typed('Мы … по-ру́сски. (говори́ть)', 'говори́м', 'мы → -им (4-hafta).'),
+              typed('Они́ … в ба́нке. (рабо́тать)', 'рабо́тают', 'они́ → -ют (4-hafta).'),
+              typed('Я живу́ в … . (Ташке́нт)', 'Ташке́нте', 'где? → -е (5-hafta).'),
               pick(
-                'Вы́берите пра́вильный вариа́нт: Мой брат рабо́тает в … .',
-                ['больни́ца', 'больни́цу', 'больни́це'],
-                2,
-                'где? → -е.'
+                'Nimani eshitdingiz?',
+                ['Апте́ка сле́ва.', 'Апте́ка спра́ва.', 'Апте́ка пря́мо.'],
+                0,
+                'Dorixona chapda (5-hafta).',
+                'Апте́ка сле́ва.'
               ),
+              {
+                ...pick(
+                  'Вы́берите пра́вильный вариа́нт: Мой брат рабо́тает в … .',
+                  ['больни́ца', 'больни́цу', 'больни́це'],
+                  2,
+                  'где? → -е.'
+                ),
+                image: picture('bolnitsa'),
+              },
               pick(
                 'Вы́берите пра́вильный вариа́нт: Э́то ко́мната … .',
                 ['сестра́', 'сестры́', 'сестре́'],
@@ -286,10 +389,34 @@ Ovozga yozing. Keyin tinglab, faqat **bitta** narsani tuzating va qayta ayting.
           },
         },
         {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 4,
+          data: {
+            copy: [
+              phrase('зада́ние', 'topshiriq'),
+              phrase('вариа́нт', 'variant'),
+              phrase('пра́вильный отве́т', "to'g'ri javob"),
+              phrase('из го́рода', 'shahardan'),
+              phrase('с семьёй', 'oila bilan'),
+            ],
+            dictation: [
+              phrase('Моя́ сестра́ рабо́тает в шко́ле.', 'Singlim maktabda ishlaydi.'),
+              phrase('У бра́та нет вре́мени.', "Akamning vaqti yo'q."),
+              phrase('Вы́берите пра́вильный отве́т.', "To'g'ri javobni tanlang."),
+            ],
+            own: {
+              task: "Oilangizdan bir kishi haqida 4 ta gap yozing: ismi, qayerda va kim bilan yashaydi, kim bo'lib ishlaydi, nimasi yo'q.",
+              sample:
+                'Э́то мой брат, его́ зову́т Али́. Он живёт в Самарка́нде с жено́й. Он рабо́тает води́телем. У него́ нет выходны́х.',
+            },
+          },
+        },
+        {
           type: 'exercise',
           title: 'Bugun men…',
           minutes: 1,
-          body: `Bugun men: kelishiklarni bitta jadvalda ko'rdim va o'zim haqimda uch daqiqa gapirdim.
+          body: `Bugun men: kelishiklarni bitta jadvalda ko'rdim, o'zim va oilam haqida yetti gap aytib, ovozimni yozdim.
 
 **Ertaga:** telefon. Adashgan sayyoh, bozor va poyezd. Go'shakda — yana Dimaning ovozi. Yo unikimasmi?`,
         },
@@ -305,7 +432,7 @@ Ovozga yozing. Keyin tinglab, faqat **bitta** narsani tuzating va qayta ayting.
         {
           type: 'quiz',
           title: 'Eslash',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               typed('Я живу́ с … . (ма́ма)', 'ма́мой', 'с кем? → -ой.'),
@@ -352,7 +479,7 @@ Ovozga yozing. Keyin tinglab, faqat **bitta** narsani tuzating va qayta ayting.
           core: true,
           body: `Seshanba. Mashq davom etadi. Telefon jiringlaydi. Jasur ishonchi komil: bu yana Dima.
 
-**Yordamchi so'zlar** (yodlash shart emas): **заблуди́лся** — adashib qoldim; **мечта́ть** — orzu qilmoq; **голосо́м** — ovoz bilan.`,
+**Yordamchi so'zlar** (yodlash shart emas): **заблуди́лся** — adashib qoldim; **стра́шный** — qo'rqinchli; **го́лос** — ovoz; **господи́н** — janob.`,
           data: {
             scenes: [
               {
@@ -388,8 +515,8 @@ Ovozga yozing. Keyin tinglab, faqat **bitta** narsani tuzating va qayta ayting.
                 lines: [
                   line(
                     'jasur',
-                    'Извини́те, Пётр! Иди́те пря́мо, пото́м поверни́те нале́во. Хо́стел — че́рез две мину́ты.',
-                    "Kechirasiz, Pyotr! To'g'riga yuring, keyin chapga buriling. Xostel — ikki daqiqada."
+                    'Извини́те, Пётр! Иди́те пря́мо, пото́м поверни́те нале́во. До хо́стела две мину́ты.',
+                    "Kechirasiz, Pyotr! To'g'riga yuring, keyin chapga buriling. Xostelgacha ikki daqiqa."
                   ),
                   line(
                     'viktor',
@@ -425,7 +552,7 @@ Ovozga yozing. Keyin tinglab, faqat **bitta** narsani tuzating va qayta ayting.
         {
           type: 'grammar',
           title: "Fe'llar bitta jadvalda",
-          minutes: 6,
+          minutes: 5,
           body: `**1. Hozirgi zamon: ikki guruh**
 
 | | рабо́тать | говори́ть |
@@ -475,55 +602,65 @@ Ovozga yozing. Keyin tinglab, faqat **bitta** narsani tuzating va qayta ayting.
           },
         },
         {
-          type: 'quiz',
-          title: 'Aralash mashq: 6–10-haftalar',
-          minutes: 8,
-          core: true,
-          body: "Izoh oxirida hafta raqami bor: xato qilsangiz, o'sha haftani qayta oching.",
-          data: {
-            questions: [
-              pick(
-                'У нас … ко́мната.',
-                ['чи́стый', 'чи́стая', 'чи́стое'],
-                1,
-                'ко́мната — она́ → -ая (6-hafta).'
-              ),
-              typed(
-                'Narx?',
-                ['85000', '85 000', 'во́семьдесят пять ты́сяч'],
-                '85 000 (6-hafta).',
-                'во́семьдесят пять ты́сяч'
-              ),
-              typed('Я хочу́ … . (ры́ба)', 'ры́бу', 'nimani? → -у (7-hafta).'),
-              typed('Мы … плов. (есть)', 'еди́м', 'мы еди́м (7-hafta).'),
-              pick(
-                'Магази́н рабо́тает … девяти́ … шести́.',
-                ['с, до', 'в, на', 'от, у'],
-                0,
-                'с … до … (8-hafta).'
-              ),
-              pick('… пя́тницу я отдыха́ю.', ['В', 'На', 'С'], 0, 'Kun → в (8-hafta).'),
-              typed('Вчера́ она́ … до́ма. (быть)', 'была́', 'она́ → была́ (9-hafta).'),
-              typed(
-                'Они́ … плов. (пригото́вить, kecha)',
-                'пригото́вили',
-                'они́ → -ли (9- va 14-hafta).'
-              ),
-              pick('Я … в Самарка́нд на по́езде.', ['иду́', 'е́ду'], 1, 'Transport → е́ду (10-hafta).'),
-              pick(
-                'Nimani eshitdingiz?',
-                ['Поверни́те напра́во.', 'Поверни́те нале́во.', 'Иди́те пря́мо.'],
-                0,
-                "O'ngga buriling (10-hafta).",
-                'Поверни́те напра́во.'
-              ),
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: BUILD,
+          data: build([
+            [
+              'Kecha biz uyda edik.',
+              'Вчера́ мы бы́ли до́ма.',
+              {
+                extra: 'был',
+                also: [
+                  'Мы вчера́ бы́ли до́ма.',
+                  'Мы бы́ли до́ма вчера́.',
+                  'Мы бы́ли вчера́ до́ма.',
+                  'Вчера́ до́ма бы́ли мы.',
+                ],
+              },
             ],
-          },
+            [
+              'Odatda ishga avtobusda boraman.',
+              'Обы́чно я е́зжу на рабо́ту на авто́бусе.',
+              {
+                extra: 'е́ду',
+                also: [
+                  'Я обы́чно е́зжу на рабо́ту на авто́бусе.',
+                  'Обы́чно я е́зжу на авто́бусе на рабо́ту.',
+                  'Я обы́чно е́зжу на авто́бусе на рабо́ту.',
+                  'На рабо́ту я обы́чно е́зжу на авто́бусе.',
+                ],
+              },
+            ],
+            [
+              "Ertaga u hisobotni qilib bo'ladi. (ayol)",
+              'За́втра она́ сде́лает отчёт.',
+              {
+                extra: 'де́лала',
+                also: [
+                  'Она́ за́втра сде́лает отчёт.',
+                  'Она́ сде́лает отчёт за́втра.',
+                  'Отчёт она́ сде́лает за́втра.',
+                ],
+              },
+            ],
+            [
+              'Mehmonlar allaqachon ketishdi.',
+              'Го́сти уже́ ушли́.',
+              { extra: 'иду́т', also: ['Уже́ ушли́ го́сти.'] },
+            ],
+            [
+              'Bozorga qanday boriladi?',
+              'Как пройти́ на ры́нок?',
+              { extra: 'иду́', also: ['На ры́нок как пройти́?'] },
+            ],
+          ]),
         },
         {
           type: 'words',
           title: "Ikkinchi to'lqin: 11- va 12-hafta",
-          minutes: 6,
+          minutes: 3,
           body: SELF_TEST,
           data: {
             hide: 'ru',
@@ -539,39 +676,135 @@ Ovozga yozing. Keyin tinglab, faqat **bitta** narsani tuzating va qayta ayting.
           },
         },
         {
-          type: 'exercise',
-          title: 'Gapiring: kecha, bugun, ertaga',
+          type: 'drill',
+          title: 'Quloq mashqi: keldimi, ketdimi?',
+          minutes: 2,
+          body: `Bitta harf ma'noni teskari qiladi: **при**шёл — keldi, **у**шёл — ketdi. Vaqt va narxni ham bir eshitishda ushlang.`,
+          data: drill('пришёл ушёл иду́ е́ду хожу́ е́зжу', [
+            ['Он уже́ ушёл.', 'пришёл ушёл', 'ушёл'],
+            ['Го́сти пришли́.', 'пришли́ ушли́', 'пришли́'],
+            ['Я е́ду домо́й.', 'иду́ е́ду е́зжу', 'е́ду'],
+            ['Я е́зжу на метро́.', 'иду́ е́ду е́зжу', 'е́зжу'],
+            ['Э́то сто́ит девяно́сто ты́сяч.', '9000 19000 90000', '90000'],
+            ['По́езд в семь со́рок.', '7:14 7:40 8:40', '7:40'],
+            ['Она́ прие́хала вчера́.', 'прие́хала уе́хала', 'прие́хала'],
+          ]),
+        },
+        {
+          type: 'words',
+          title: 'Gapirish: kecha, bugun, ertaga',
           minutes: 5,
-          body: `**1. Bitta kun — uch zamon.** Uch daqiqa to'xtamasdan gapiring:
+          body: `Bitta hikoya — uch zamon, oxirida bozor. O'zbekcha rejaga qarab, **o'z kuningiz haqida** ruscha ayting va ovozingizni yozing. Namunada ayol gapiradi: erkak bo'lsangiz, **-ла** o'rniga **-л** deng.
 
-- **Вчера́** я… — soat bilan, kamida 4 gap
-- **Сего́дня** я… — kamida 3 gap
-- **За́втра** я… — kamida 3 gap
+**O'zingizni baholang**, har biriga 1 ball:
 
-**2. Bozorda, ikki rol (2 daqiqa).** Salom → narx → «До́рого!» → chegirma → «Да́йте, пожа́луйста…» → to'lov → rahmat.
-
-Ovozga yozing.
-
-**Tekshiring:** o'tgan zamonda jins to'g'rimi (-л / -ла)? «Да́йте» dan keyin -у bormi? Soatni aytdingizmi?`,
+- O'tgan zamonda jins to'g'ri: -л yoki -ла.
+- Uchala zamon ham bor.
+- Soatni aniq aytdim.
+- «Да́йте» dan keyin **-у** bor: во́ду, ры́бу.
+- 5 soniyadan uzoq to'xtamadim.`,
+          data: {
+            hide: 'ru',
+            record: true,
+            words: [
+              word(
+                'Вчера́ я вста́ла в семь часо́в и рабо́тала.',
+                '1. Kecha: soat nechada turdingiz, nima qildingiz',
+                { voice: 'madina' }
+              ),
+              word('Ве́чером я была́ в гостя́х.', '2. Kecha kechqurun qayerda edingiz', {
+                voice: 'madina',
+              }),
+              word('Сего́дня я отдыха́ю и учу́ ру́сский язы́к.', '3. Bugun nima qilyapsiz', {
+                voice: 'madina',
+              }),
+              word(
+                'За́втра я пойду́ на ры́нок и пригото́влю плов.',
+                "4. Ertaga qayerga borasiz va nima qilib bo'lasiz",
+                { voice: 'madina' }
+              ),
+              word('Здра́вствуйте! Ско́лько сто́ит ры́ба?', '5. Bozordasiz: salom va narx', {
+                voice: 'madina',
+              }),
+              word('Э́то до́рого! Есть ски́дка?', "6. Qimmat! Chegirma so'rang", { voice: 'madina' }),
+              word('Хорошо́, да́йте, пожа́луйста, ры́бу. Вот де́ньги.', "7. Oling va to'lang", {
+                voice: 'madina',
+              }),
+            ],
+          },
         },
         {
           type: 'quiz',
-          title: 'Imtihon shaklida: 4 savol',
-          minutes: 4,
+          title: 'Aralash mashq: 6–10-haftalar',
+          minutes: 8,
+          core: true,
+          body: "Oxirgi savollar imtihondagidek, ruscha ko'rsatma bilan. Izohda hafta raqami bor: xato qilsangiz, o'sha haftani qayta oching.",
           data: {
             questions: [
+              {
+                ...pick(
+                  'У нас … ко́мната.',
+                  ['чи́стый', 'чи́стая', 'чи́стое'],
+                  1,
+                  'ко́мната — она́ → -ая (6-hafta).'
+                ),
+                image: picture('chistyy'),
+              },
+              typed(
+                'Narx?',
+                ['85000', '85 000', 'во́семьдесят пять ты́сяч'],
+                '85 000 (6-hafta).',
+                'во́семьдесят пять ты́сяч'
+              ),
+              {
+                ...typed('Я хочу́ … . (ры́ба)', 'ры́бу', 'nimani? → -у (7-hafta).'),
+                image: picture('ryba'),
+              },
+              typed('Мы … плов. (есть)', 'еди́м', 'мы еди́м (7-hafta).'),
+              pick(
+                'Магази́н рабо́тает … девяти́ … шести́.',
+                ['с, до', 'в, на', 'от, у'],
+                0,
+                'с … до … (8-hafta).'
+              ),
+              pick('… пя́тницу я отдыха́ю.', ['В', 'На', 'С'], 0, 'Kun → в (8-hafta).'),
+              typed('Вчера́ она́ … до́ма. (быть)', 'была́', 'она́ → была́ (9-hafta).'),
+              typed(
+                'Они́ … плов. (пригото́вить, kecha)',
+                'пригото́вили',
+                'они́ → -ли (9- va 14-hafta).'
+              ),
+              {
+                ...pick(
+                  'Я … в Самарка́нд на по́езде.',
+                  ['иду́', 'е́ду'],
+                  1,
+                  'Transport → е́ду (10-hafta).'
+                ),
+                image: picture('poezd'),
+              },
+              pick(
+                'Nimani eshitdingiz?',
+                ['Поверни́те напра́во.', 'Поверни́те нале́во.', 'Иди́те пря́мо.'],
+                0,
+                "O'ngga buriling (10-hafta).",
+                'Поверни́те напра́во.'
+              ),
               pick(
                 'Вы́берите пра́вильный вариа́нт: Ка́ждый день я … в парк.',
                 ['иду́', 'хожу́', 'ушёл'],
                 1,
                 'Odat → хожу́.'
               ),
-              pick(
-                'Вы́берите пра́вильный вариа́нт: Да́йте, пожа́луйста, … .',
-                ['вода́', 'воды́', 'во́ду'],
-                2,
-                'nimani? → -у.'
-              ),
+              {
+                ...pick(
+                  'Вы́берите пра́вильный вариа́нт: Да́йте, пожа́луйста, … .',
+                  ['вода́', 'воды́', 'во́ду'],
+                  2,
+                  'nimani? → -у.'
+                ),
+                image: picture('voda'),
+              },
               pick('«часть» — bu…', ['qism', 'soat', 'matn'], 0, 'часть — qism. (час — soat!)'),
               pick(
                 'Nima qilish kerak?',
@@ -584,10 +817,34 @@ Ovozga yozing.
           },
         },
         {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 4,
+          data: {
+            copy: [
+              phrase('текст', 'matn'),
+              phrase('часть', 'qism'),
+              phrase('приме́р', 'misol'),
+              phrase('Напиши́те!', 'Yozing!'),
+              phrase('Послу́шайте!', 'Tinglang!'),
+            ],
+            dictation: [
+              phrase('Прочита́йте текст.', "Matnni o'qing."),
+              phrase('Вчера́ я была́ до́ма.', 'Kecha uyda edim. (ayol)'),
+              phrase('По́езд уже́ ушёл.', "Poyezd ketib bo'ldi."),
+            ],
+            own: {
+              task: 'Uch zamonda 5 ta gap yozing: kecha nima qildingiz (2 gap), bugun nima qilyapsiz (1 gap), ertaga nima qilasiz (2 gap).',
+              sample:
+                'Вчера́ я рабо́тал до шести́. Пото́м я гото́вил у́жин. Сего́дня я отдыха́ю. За́втра я пое́ду к бра́ту. Мы бу́дем игра́ть в футбо́л.',
+            },
+          },
+        },
+        {
           type: 'exercise',
           title: 'Bugun men…',
           minutes: 1,
-          body: `Bugun men: uch zamonda gapirdim va fe'llarni bitta jadvalda ko'rdim.
+          body: `Bugun men: fe'llarni bitta jadvalda ko'rdim, uch zamonda gapirib, ovozimni yozdim.
 
 **Ertaga:** oxirgi takror. Hujjat, telefon, sog'liq va ish. Dimaning yangi roli — juda og'ir bemor.`,
         },
@@ -603,7 +860,7 @@ Ovozga yozing.
         {
           type: 'quiz',
           title: 'Eslash',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               typed('Вчера́ мы … в кино́. (ходи́ть)', 'ходи́ли', 'borib keldik → ходи́ли.'),
@@ -733,7 +990,7 @@ Ovozga yozing.
         {
           type: 'grammar',
           title: 'Eng kerakli 12 qolip',
-          minutes: 6,
+          minutes: 5,
           body: `Qolipni bilsangiz, ichiga istalgan so'zni qo'yasiz. **Bu ro'yxatni ham saqlang.**
 
 | Vaziyat | Qolip |
@@ -758,7 +1015,7 @@ Ovozga yozing.
 - Я не понима́ю сло́во «…».
 - Как э́то по-ру́сски?
 
-> Imtihonda ham, hayotda ham bu to'rttasi — xato emas, balki **malaka**.`,
+> Imtihonda ham, hayotda ham bu to'rttasini aytish — xato emas, **malaka**.`,
           data: {
             hide: 'ru',
             words: [
@@ -770,18 +1027,171 @@ Ovozga yozing.
           },
         },
         {
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: BUILD,
+          data: build([
+            [
+              "Menga ma'lumotnoma kerak.",
+              'Мне нужна́ спра́вка.',
+              {
+                extra: 'ну́жен',
+                also: ['Спра́вка мне нужна́.', 'Мне спра́вка нужна́.', 'Нужна́ мне спра́вка.'],
+              },
+            ],
+            [
+              "Tomog'im uch kundan beri og'riyapti.",
+              'У меня́ три дня боли́т го́рло.',
+              {
+                extra: 'боля́т',
+                also: [
+                  'У меня́ боли́т го́рло три дня.',
+                  'У меня́ го́рло боли́т три дня.',
+                  'У меня́ три дня го́рло боли́т.',
+                  'Три дня у меня́ боли́т го́рло.',
+                ],
+              },
+            ],
+            [
+              "Yomg'ir yog'sa, uyda bo'lamiz.",
+              'Е́сли бу́дет дождь, мы бу́дем до́ма.',
+              {
+                extra: 'хотя́',
+                also: [
+                  'Мы бу́дем до́ма, е́сли бу́дет дождь.',
+                  'Е́сли дождь бу́дет, мы бу́дем до́ма.',
+                  'Е́сли бу́дет дождь, до́ма бу́дем мы.',
+                ],
+              },
+            ],
+            [
+              "U haydovchi bo'lib ishlamoqchi.",
+              'Он хо́чет рабо́тать води́телем.',
+              {
+                extra: 'води́тель',
+                also: ['Он хо́чет води́телем рабо́тать.', 'Води́телем он хо́чет рабо́тать.'],
+              },
+            ],
+            [
+              "Biz buyurtmani tekshirib bo'ldik.",
+              'Мы уже́ прове́рили зака́з.',
+              {
+                extra: 'проверя́ем',
+                also: [
+                  'Мы зака́з уже́ прове́рили.',
+                  'Зака́з мы уже́ прове́рили.',
+                  'Уже́ прове́рили мы зака́з.',
+                ],
+              },
+            ],
+          ]),
+        },
+        {
+          type: 'words',
+          title: "Ikkinchi to'lqin: 13- va 14-hafta",
+          minutes: 3,
+          body: SELF_TEST,
+          data: {
+            hide: 'ru',
+            words: [
+              word('У меня́ боли́т го́рло.', "Tomog'im og'riyapti."),
+              word('Я хочу́ записа́ться к врачу́.', 'Shifokor qabuliga yozilmoqchiman.'),
+              word('У вас есть что́-нибудь от ка́шля?', "Yo'talga qarshi biror narsa bormi?"),
+              word('За́втра меня́ не бу́дет.', "Ertaga men bo'lmayman."),
+              word('У меня́ есть о́пыт рабо́ты.', 'Ish tajribam bor.'),
+              word('Я ещё не сде́лал.', "Hali qilganim yo'q. (erkak)"),
+              word('Прове́рьте, пожа́луйста, зака́з.', 'Buyurtmani tekshiring, iltimos.'),
+            ],
+          },
+        },
+        {
+          type: 'drill',
+          title: "Quloq mashqi: kimga va nima bo'ldi?",
+          minutes: 2,
+          body: `Telefonda va shifokorda bitta bo'g'in muhim: **ему́** yoki **ей**, **откро́йте** yoki **закро́йте**.`,
+          data: drill('ему́ ей ну́жен нужна́ писа́л написа́л', [
+            ['Скажи́те ей, пожа́луйста.', 'ему́ ей им', 'ей'],
+            ['Он уже́ написа́л письмо́.', 'писа́л написа́л', 'написа́л'],
+            ['Мне нужна́ по́мощь.', 'ну́жен нужна́', 'нужна́'],
+            ['У неё боля́т зу́бы.', 'боли́т боля́т', 'боля́т'],
+            ['Закро́йте дверь!', 'откро́йте закро́йте', 'закро́йте'],
+            ['Он упа́л на у́лице.', 'упа́л уста́л', 'упа́л'],
+            ['Его́ не бу́дет в сре́ду.', 'был бу́дет', 'бу́дет'],
+          ]),
+        },
+        {
+          type: 'words',
+          title: 'Gapirish: besh vaziyat',
+          minutes: 5,
+          body: `Har vaziyatni o'qing, uch soniya o'ylang, **ruscha ayting** va ovozingizni yozing. Boshqacha aytsangiz ham bo'ladi: suhbatdosh sizni tushunsa bas.
+
+**O'zingizni baholang**, har biriga 1 ball:
+
+- Salom bor, notanish odamga «вы» dedim.
+- «Пожа́луйста» yoki «к сожале́нию» bor.
+- «Kimga» shakli to'g'ri: ему́, врачу́.
+- «Уже́» va «ещё не» ni to'g'ri ishlatdim.
+- To'xtab qolsam, «Одну́ мину́ту» dedim.`,
+          data: {
+            hide: 'ru',
+            record: true,
+            words: [
+              word(
+                'Алло́! К сожале́нию, его́ сейча́с нет. Что ему́ переда́ть?',
+                "1. Telefon: boshliqni so'rashyapti, u yo'q",
+                { voice: 'madina' }
+              ),
+              word(
+                'Здра́вствуйте! У меня́ три дня боли́т спина́.',
+                "2. Shifokor: belingiz uch kundan beri og'riyapti",
+                { voice: 'madina' }
+              ),
+              word(
+                'Я потеря́ла па́спорт. Мне нужна́ спра́вка.',
+                "3. Idora: pasport yo'qolgan, ma'lumotnoma kerak",
+                { voice: 'madina' }
+              ),
+              word(
+                'Зака́з я уже́ прове́рила, а отчёт ещё не сде́лала.',
+                "4. Ish: nima tayyor, nima hali yo'q",
+                { voice: 'madina' }
+              ),
+              word(
+                'Приходи́ к нам в суббо́ту! Е́сли бу́дет дождь, мы бу́дем до́ма.',
+                "5. Do'st: shanbaga taklif. Yomg'ir yog'sa-chi?",
+                { voice: 'madina' }
+              ),
+            ],
+          },
+        },
+        {
           type: 'quiz',
           title: 'Aralash mashq: 11–15-haftalar',
           minutes: 8,
           core: true,
-          body: "Izoh oxirida hafta raqami bor: xato qilsangiz, o'sha haftani qayta oching.",
+          body: "Oxirgi savollar imtihondagidek, ruscha ko'rsatma bilan. Izohda hafta raqami bor: xato qilsangiz, o'sha haftani qayta oching.",
           data: {
             questions: [
-              typed('У меня́ нет … . (па́спорт)', 'па́спорта', 'нет + -а (11-hafta).'),
+              {
+                ...typed('У меня́ нет … . (па́спорт)', 'па́спорта', 'нет + -а (11-hafta).'),
+                image: picture('pasport'),
+              },
               pick('Мне два́дцать два … .', ['год', 'го́да', 'лет'], 1, '2–4 → го́да (11-hafta).'),
               typed('Скажи́те … , пожа́луйста. (он)', 'ему́', 'кому́? → ему́ (12-hafta).'),
-              pick('Мне … спра́вка.', ['ну́жен', 'нужна́', 'ну́жно'], 1, 'спра́вка — она́ (12-hafta).'),
-              pick('У неё … зу́бы.', ['боли́т', 'боля́т'], 1, "ko'plik → боля́т (13-hafta)."),
+              {
+                ...pick(
+                  'Мне … спра́вка.',
+                  ['ну́жен', 'нужна́', 'ну́жно'],
+                  1,
+                  'спра́вка — она́ (12-hafta).'
+                ),
+                image: picture('spravka'),
+              },
+              {
+                ...pick('У неё … зу́бы.', ['боли́т', 'боля́т'], 1, "ko'plik → боля́т (13-hafta)."),
+                image: picture('zuby'),
+              },
               typed(
                 'вы: … , пожа́луйста! (подожда́ть → подожду́т)',
                 'подожди́те',
@@ -802,53 +1212,15 @@ Ovozga yozing.
                 "U ertaga bo'lmaydi (13-hafta).",
                 'Его́ не бу́дет за́втра.'
               ),
-            ],
-          },
-        },
-        {
-          type: 'words',
-          title: "Ikkinchi to'lqin: 13- va 14-hafta",
-          minutes: 6,
-          body: SELF_TEST,
-          data: {
-            hide: 'ru',
-            words: [
-              word('У меня́ боли́т го́рло.', "Tomog'im og'riyapti."),
-              word('Я хочу́ записа́ться к врачу́.', 'Shifokor qabuliga yozilmoqchiman.'),
-              word('У вас есть что́-нибудь от ка́шля?', "Yo'talga qarshi biror narsa bormi?"),
-              word('За́втра меня́ не бу́дет.', "Ertaga men bo'lmayman."),
-              word('У меня́ есть о́пыт рабо́ты.', 'Ish tajribam bor.'),
-              word('Я ещё не сде́лал.', "Hali qilganim yo'q. (erkak)"),
-              word('Прове́рьте, пожа́луйста, зака́з.', 'Buyurtmani tekshiring, iltimos.'),
-            ],
-          },
-        },
-        {
-          type: 'exercise',
-          title: 'Gapiring: besh vaziyat, besh daqiqa',
-          minutes: 5,
-          body: `Har vaziyatga bir daqiqa. O'qing, uch soniya o'ylang va gapiring:
-
-1. **Telefon.** Boshliqni so'rashyapti, u yo'q. Xabarni yozib oling.
-2. **Shifokor.** Belingiz uch kundan beri og'riyapti.
-3. **Idora.** Hujjatingiz yo'qolgan. Nima bo'ldi, nima kerak?
-4. **Ish.** Bugun nima qildingiz, nima hali tayyor emas?
-5. **Do'st.** Uni shanbaga taklif qiling. Yomg'ir yog'sa-chi?
-
-**Tekshiring:** har birida salom bormi? Muloyim so'z bormi? To'xtab qolganda «Одну́ мину́ту» dedingizmi?`,
-        },
-        {
-          type: 'quiz',
-          title: 'Imtihon shaklida: 4 savol',
-          minutes: 4,
-          data: {
-            questions: [
-              pick(
-                'Вы́берите пра́вильный вариа́нт: Он рабо́тает … .',
-                ['води́тель', 'води́теля', 'води́телем'],
-                2,
-                'кем? → -ем.'
-              ),
+              {
+                ...pick(
+                  'Вы́берите пра́вильный вариа́нт: Он рабо́тает … .',
+                  ['води́тель', 'води́теля', 'води́телем'],
+                  2,
+                  'кем? → -ем.'
+                ),
+                image: picture('voditel'),
+              },
               pick(
                 'Вы́берите пра́вильный вариа́нт: Я помога́ю … .',
                 ['сестра́', 'сестре́', 'сестру́'],
@@ -867,10 +1239,34 @@ Ovozga yozing.
           },
         },
         {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 4,
+          data: {
+            copy: [
+              phrase('экза́мен', 'imtihon'),
+              phrase('у́ровень', 'daraja'),
+              phrase('сертифика́т', 'sertifikat'),
+              phrase('балл', 'ball'),
+              phrase('оце́нка', 'baho'),
+            ],
+            dictation: [
+              phrase('За́втра у меня́ экза́мен.', 'Ertaga imtihonim bor.'),
+              phrase('Мне нужна́ ва́ша по́мощь.', 'Menga yordamingiz kerak.'),
+              phrase('Я уже́ всё сде́лал.', "Hammasini qilib bo'ldim. (erkak)"),
+            ],
+            own: {
+              task: "Kasal bo'ldingiz. Boshliqqa 4–5 gaplik xabar yozing: ertaga bo'lmaysiz, nima bo'ldi, qachon qaytasiz, savol bo'lsa nima qilish kerak.",
+              sample:
+                'Здра́вствуйте! К сожале́нию, за́втра меня́ не бу́дет. У меня́ боли́т го́рло, я пойду́ к врачу́. Я верну́сь в пя́тницу. Е́сли есть вопро́сы, позвони́те мне, пожа́луйста.',
+            },
+          },
+        },
+        {
           type: 'exercise',
           title: 'Bugun men…',
           minutes: 1,
-          body: `Bugun men: butun kursni takrorlab bo'ldim.
+          body: `Bugun men: 15 haftaning asosiy qoliplarini takrorlab bo'ldim va besh vaziyatda ovozimni yozdim.
 
 **Ertaga — sinov, 1-kun:** lug'at-grammatika, o'qish, tinglash. Qulaylik uchun: tinch joy, quloqchin, 45 daqiqa. Bugun kechqurun yangi narsa o'rganmang — yaxshi uxlang.`,
         },
@@ -897,9 +1293,9 @@ Ovozga yozing.
 | 4. Yozish | 10 ball | 7 |
 | 5. Gapirish | 10 ball | 7 |
 
-Rasmiy imtihonda ham **har bir** qismdan kamida 66 foiz kerak.
+Har to'g'ri javob — **1 ball**. Yarim ball yo'q. Qismlar alohida hisoblanadi: bittasi a'lo bo'lsa ham, boshqasining kamini yopmaydi. Rasmiy imtihonda ham shunday, chegara odatda 66 foiz atrofida.
 
-**Qoidalar:** lug'at va eski darslarni ochmang; «Tekshirish» tugmasini hamma savolga javob bergandan keyin bosing; **birinchi** natijani daftarga yozing.
+**Qoidalar:** lug'at va eski darslarni ochmang; «Tekshirish» tugmasini hamma savolga javob bergandan keyin bosing; ballga faqat **birinchi** natija kiradi — uni daftarga yozing.
 
 ${NOT_OFFICIAL}`,
         },
@@ -908,7 +1304,7 @@ ${NOT_OFFICIAL}`,
           title: "1-qism. Lug'at va grammatika: 20 savol",
           minutes: 15,
           core: true,
-          body: "Вы́берите пра́вильный вариа́нт. *(To'g'ri variantni tanlang.)*",
+          body: "Вы́берите пра́вильный вариа́нт. *(To'g'ri variantni tanlang.)* Chegara — 14 ball. Rasm faqat vaziyatni ko'rsatadi, javobni emas.",
           data: {
             questions: [
               pick(
@@ -917,25 +1313,34 @@ ${NOT_OFFICIAL}`,
                 1,
                 'она́ → -ет (4-hafta).'
               ),
-              pick('Э́то … кни́га.', ['мой', 'моё', 'моя́'], 2, 'кни́га — она́ (3-hafta).'),
+              {
+                ...pick('Э́то … кни́га.', ['мой', 'моё', 'моя́'], 2, 'кни́га — она́ (3-hafta).'),
+                image: picture('kniga'),
+              },
               pick(
                 'Мы живём в … .',
                 ['Самарка́нд', 'Самарка́нде', 'Самарка́нда'],
                 1,
                 'где? → -е (5-hafta).'
               ),
-              pick(
-                'Я хочу́ купи́ть … .',
-                ['ку́рица', 'ку́рицу', 'ку́рицы'],
-                1,
-                'nimani? → -у (7-hafta).'
-              ),
-              pick(
-                'У нас … кварти́ра.',
-                ['большо́й', 'большо́е', 'больша́я'],
-                2,
-                'она́ → -ая (6-hafta).'
-              ),
+              {
+                ...pick(
+                  'Я хочу́ купи́ть … .',
+                  ['ку́рица', 'ку́рицу', 'ку́рицы'],
+                  1,
+                  'nimani? → -у (7-hafta).'
+                ),
+                image: picture('kuritsa'),
+              },
+              {
+                ...pick(
+                  'У нас … кварти́ра.',
+                  ['большо́й', 'большо́е', 'больша́я'],
+                  2,
+                  'она́ → -ая (6-hafta).'
+                ),
+                image: picture('kvartira'),
+              },
               pick('Сейча́с пять … .', ['час', 'часа́', 'часо́в'], 2, '5 → часо́в (8-hafta).'),
               pick('… сре́ду у меня́ уро́к.', ['В', 'На', 'О'], 0, 'Kun → в (8-hafta).'),
               pick(
@@ -950,12 +1355,15 @@ ${NOT_OFFICIAL}`,
                 0,
                 'Odat + piyoda → хожу́ (10-hafta).'
               ),
-              pick(
-                'За́втра мы … в Бухару́ на по́езде.',
-                ['идём', 'е́дем', 'хо́дим'],
-                1,
-                'Transport → е́дем (10-hafta).'
-              ),
+              {
+                ...pick(
+                  'За́втра мы … в Бухару́ на по́езде.',
+                  ['идём', 'е́дем', 'хо́дим'],
+                  1,
+                  'Transport → е́дем (10-hafta).'
+                ),
+                image: picture('poezd'),
+              },
               pick('В ко́мнате нет … .', ['окно́', 'окна́', 'окну́'], 1, 'нет + -а (11-hafta).'),
               pick('Мое́й ма́ме со́рок пять … .', ['лет', 'го́да', 'год'], 0, '5 → лет (11-hafta).'),
               pick('Я ча́сто звоню́ … .', ['друг', 'дру́га', 'дру́гу'], 2, 'кому́? → -у (12-hafta).'),
@@ -966,24 +1374,33 @@ ${NOT_OFFICIAL}`,
                 2,
                 "ko'plik → боля́т (13-hafta)."
               ),
-              pick(
-                '…, пожа́луйста, дверь!',
-                ['Закро́йте', 'Закрыва́ет', 'Закры́л'],
-                0,
-                'Buyruq, вы (13-hafta).'
-              ),
-              pick(
-                'Мой оте́ц рабо́тает … .',
-                ['по́вар', 'по́вара', 'по́варом'],
-                2,
-                'кем? → -ом (14-hafta).'
-              ),
-              pick(
-                'Я пью ко́фе … .',
-                ['с молоко́м', 'с молока́', 'молоко́'],
-                0,
-                'с чем? → -ом (14-hafta).'
-              ),
+              {
+                ...pick(
+                  '…, пожа́луйста, дверь!',
+                  ['Закро́йте', 'Закрыва́ет', 'Закры́л'],
+                  0,
+                  'Buyruq, вы (13-hafta).'
+                ),
+                image: picture('dver'),
+              },
+              {
+                ...pick(
+                  'Мой оте́ц рабо́тает … .',
+                  ['по́вар', 'по́вара', 'по́варом'],
+                  2,
+                  'кем? → -ом (14-hafta).'
+                ),
+                image: picture('povar'),
+              },
+              {
+                ...pick(
+                  'Я пью ко́фе … .',
+                  ['с молоко́м', 'с молока́', 'молоко́'],
+                  0,
+                  'с чем? → -ом (14-hafta).'
+                ),
+                image: picture('kofe'),
+              },
               pick(
                 'Он до́лго … кни́гу и наконе́ц прочита́л её.',
                 ['прочита́л', 'чита́л', 'чита́ет'],
@@ -1003,7 +1420,7 @@ ${NOT_OFFICIAL}`,
           type: 'quiz',
           title: "2-qism. O'qish: 8 savol",
           minutes: 12,
-          body: `Прочита́йте текст. *(Matnni o'qing. Urg'u belgilari yo'q — imtihondagidek.)*
+          body: `Прочита́йте текст. *(Matnni o'qing. Urg'u belgilari yo'q — imtihondagidek.)* Chegara — 6 ball. Avval matnni oxirigacha bir marta o'qing, keyin savollarga o'ting.
 
 > Привет, Анвар!
 >
@@ -1021,7 +1438,7 @@ ${NOT_OFFICIAL}`,
 >
 > До встречи! Тимур
 
-*(моро́женое — muzqaymoq; хозя́йка — uy egasi, ayol)*`,
+*(моро́женое — muzqaymoq; снять ко́мнату — xona ijaraga olmoq; секре́т — sir)*`,
           data: {
             questions: [
               pick(
@@ -1078,7 +1495,7 @@ ${NOT_OFFICIAL}`,
           type: 'quiz',
           title: '3-qism. Tinglash: 10 savol',
           minutes: 12,
-          body: "Послу́шайте и вы́берите отве́т. *(Tinglang va javobni tanlang.)* Imtihondagidek: har yozuvni **ikki martadan ko'p tinglamang**.",
+          body: "Послу́шайте и вы́берите отве́т. *(Tinglang va javobni tanlang.)* Imtihondagidek: har yozuvni **ikki martadan ko'p tinglamang**. Chegara — 7 ball.",
           data: {
             questions: [
               pick(
@@ -1172,12 +1589,12 @@ ${NOT_OFFICIAL}`,
 **Chegaradan past bo'lsa — nima qilish kerak?**
 
 - **Grammatika:** xato javoblar izohidagi hafta raqamlarini yozib chiqing. Eng ko'p takrorlangan ikki haftani qayta oching.
-- **O'qish:** 9-, 11- va 14-haftalarning 4–5-kunlaridagi matnlarni qayta o'qing.
-- **Tinglash:** 3-kunlardagi tinglash mashqlarini **matnga qaramay** qaytaring.
+- **O'qish:** 9-, 11- va 14-haftalardagi «O'qing» matnlarini qayta o'qing.
+- **Tinglash:** har kuni bitta eski epizodni **matnga qaramay** tinglang va «Quloq mashqi»larni qaytaring.
 
 Shoshilmang: past natija — kurs tugadi degani emas, qayerga qarash kerakligini ko'rsatadi.
 
-**Ertaga:** yozish va gapirish. Telefon ovoz yozuvchisini tayyorlab qo'ying.`,
+**Ertaga:** yozish va gapirish. Daftar, qalam va jim xona tayyorlang: ovozingizni shu sahifaning o'zida yozasiz.`,
         },
       ],
     },
@@ -1186,16 +1603,18 @@ Shoshilmang: past natija — kurs tugadi degani emas, qayerga qarash kerakligini
       slug: 'sinov-yozish-va-gapirish',
       title: 'Sinov 2: yozish va gapirish',
       summary:
-        "Xat, monolog va uchta vaziyat. Bu qismlarni dastur tekshirmaydi: o'zingizni aniq ro'yxat bo'yicha baholaysiz.",
+        "Daftarga xat, ovozga monolog va uchta vaziyat. Bu qismlarni dastur tekshirmaydi: o'zingizni aniq ro'yxat bo'yicha baholaysiz.",
       items: [
         {
-          type: 'exercise',
+          type: 'notebook',
           title: '4-qism. Yozish: xat',
-          minutes: 14,
+          minutes: 16,
           core: true,
-          body: `**Зада́ние.** Напиши́те письмо́ дру́гу. *(Do'stingizga xat yozing: 7–10 gap, 10 daqiqa, lug'atsiz.)*
+          body: `**Зада́ние.** Послу́шайте вопро́сы и напиши́те письмо́ дру́гу. *(Do'stingiz savollarini tinglang va unga xat yozing.)*
 
-Do'stingiz so'radi: «Как твои дела? Где ты живёшь и работаешь? Что ты делаешь в свободное время? Когда мы встретимся?» Xatda **hammasiga** javob bering:
+Do'stingiz Anvar ovozli xabarda to'rtta savol berdi. Avval ularni eshitib yozing (4 daqiqa, ball berilmaydi), keyin lug'atsiz xat yozing: 7–10 gap, 10 daqiqa.
+
+**Xat rejasi:**
 
 1. salom va ahvol;
 2. qayerda va kim bilan yashaysiz;
@@ -1205,94 +1624,133 @@ Do'stingiz so'radi: «Как твои дела? Где ты живёшь и ра
 6. uchrashuv taklifi: kun, soat, joy;
 7. xayrlashuv.
 
-**Avval yozing, keyin pastga qarang!**
+**Baholang, 10 ball.** Chegara — 7:
 
----
-
-**Namuna (9 gap):**
-
-> Привет, Анвар! У меня всё хорошо. Я живу в Ташкенте с семьёй. Я работаю водителем. Мне нравится моя работа, но я часто устаю. В свободное время я играю в футбол и смотрю фильмы. На прошлой неделе я ездил в Самарканд: там очень красиво! Давай встретимся в субботу в шесть часов у метро. Жду ответа! Тимур
-
-**Baholash, 10 ball:**
-
-- yetti banddan har biri bor — **1 balldan** (7 ball)
-- uchta zamon ham ishlatilgan — **1 ball**
+- rejadagi yetti banddan har biri bor — **1 balldan** (7 ball)
+- uchala zamon ham ishlatilgan — **1 ball**
 - qo'shimchalarda 5 tadan kam xato — **1 ball**
-- gaplar bog'langan: но, поэтому, потому что, если — **1 ball**`,
-        },
-        {
-          type: 'exercise',
-          title: '5-qism. Gapirish: monolog',
-          minutes: 13,
-          body: `**Зада́ние.** Расскажи́те о себе́. *(O'zingiz haqingizda: kamida 7 gap, 1,5–2 daqiqa.)*
-
-**Tayyorgarlik — 4 daqiqa.** Qog'ozga faqat **tayanch so'zlar** yozing, to'liq gap emas:
-
-- и́мя, во́зраст, го́род
-- семья́
-- рабо́та и́ли учёба
-- обы́чный день
-- что нра́вится
-- пла́ны
-
-*(во́зраст — yosh; учёба — o'qish)*
-
-**Gapiring — 2 daqiqa.** Ovozga yozing. To'xtamang, qaytadan boshlamang.
-
-**Tinglang va baholang — 4 daqiqa.** Har bandga 1 ball, jami 4:
-
-- 7 va undan ko'p gap aytdim
-- kamida ikkita zamon bor edi
-- 5 soniyadan uzoq to'xtamadim
-- o'zimni tinglab, hamma so'zni tushundim (talaffuz)
-
-**Yana bir marta — 3 daqiqa.** Bitta kamchilikni tuzatib, qayta yozing. Ballga **birinchi** yozuv kiradi, ikkinchisi — o'sishingiz uchun.`,
-        },
-        {
-          type: 'exercise',
-          title: '5-qism. Gapirish: uchta vaziyat',
-          minutes: 8,
-          body: `Har vaziyatni o'qing, **yarim daqiqa** o'ylang, keyin gapiring. Kamida 3 gap. Ovozga yozing.
-
-**1. Do'konda.** Do'stingizga sovg'a olmoqchisiz. Sotuvchidan so'rang: nima bor, qancha turadi, karta bilan to'lasa bo'ladimi.
-
-**2. Ko'chada.** Shifoxonaga borishingiz kerak. O'tkinchidan yo'lni so'rang va tushunganingizni **qaytarib ayting**.
-
-**3. Telefonda.** Uchrashuvga kechikyapsiz. Qo'ng'iroq qiling: kechirim so'rang, sababini ayting, qachon yetib borishingizni ayting.
-
-**Baholang.** Har vaziyat — 2 ball, jami 6:
-
-- 1 ball — vazifa bajarildi (suhbatdosh nima kerakligini tushunadi)
-- 1 ball — muloyim: salom, «пожа́луйста» yoki «извини́те» bor
-
-Tugatgach, quyidagi namunalarni oching.`,
+- gaplar bog'langan: но, поэ́тому, потому́ что, е́сли — **1 ball**`,
+          data: {
+            dictation: [
+              phrase('Как твои́ дела́?', 'Ishlaring qalay?'),
+              phrase('Где ты живёшь и рабо́таешь?', 'Qayerda yashaysan va ishlaysan?'),
+              phrase('Что ты де́лаешь в свобо́дное вре́мя?', "Bo'sh vaqtingda nima qilasan?"),
+              phrase('Когда́ мы встре́тимся?', 'Qachon uchrashamiz?'),
+            ],
+            own: {
+              task: "Anvarga xat yozing: yetti band, 7–10 gap. Namunani faqat o'zingiz yozib bo'lgandan keyin oching, keyin ballingizni hisoblang.",
+              sample:
+                'Приве́т, Анва́р! У меня́ всё хорошо́. Я живу́ в Ташке́нте с семьёй. Я рабо́таю води́телем. Мне нра́вится моя́ рабо́та, но я ча́сто устаю́. В свобо́дное вре́мя я игра́ю в футбо́л и смотрю́ фи́льмы. На про́шлой неде́ле я е́здил в Самарка́нд: там о́чень краси́во! Я ско́ро бу́ду в твоём го́роде, поэ́тому дава́й встре́тимся в суббо́ту в шесть часо́в у метро́. Жду отве́та! Тиму́р',
+            },
+          },
         },
         {
           type: 'words',
-          title: 'Vaziyatlar: namuna javoblar',
-          minutes: 4,
-          body: "Faqat **o'zingiz gapirib bo'lgandan keyin** oching. Boshqacha aytgan bo'lsangiz ham, ma'no tushunarli bo'lsa — to'g'ri.",
+          title: '5-qism. Gapirish: monolog',
+          minutes: 12,
+          core: true,
+          body: `**Зада́ние.** Расскажи́те о себе́. *(O'zingiz haqingizda gapiring: kamida 7 gap, 1,5–2 daqiqa.)*
+
+1. **Tayyorgarlik — 3 daqiqa.** Rejani o'qing. Daftarga faqat **tayanch so'zlar** yozing, to'liq gap emas. Namunani ochmang!
+2. **Yozing — 2 daqiqa.** Birinchi gap tagidagi tugmani bosib, **butun hikoyani bitta yozuvda** ayting. To'xtamang, qaytadan boshlamang.
+3. **Tinglab, baholang.** Keyin namunani oching.
+4. **Yana bir marta.** Bitta kamchilikni tuzatib, qayta yozing. Ballga **birinchi** yozuv kiradi, ikkinchisi — o'sishingiz uchun.
+
+**O'zingizni baholang**, har biriga 1 ball, jami 4:
+
+- 7 va undan ko'p gap aytdim.
+- Kamida ikkita zamon bor edi.
+- 5 soniyadan uzoq to'xtamadim.
+- O'zimni tinglab, hamma so'zni tushundim.`,
           data: {
             hide: 'ru',
+            record: true,
+            words: [
+              word(
+                'Здра́вствуйте! Меня́ зову́т Мади́на, мне два́дцать два го́да.',
+                '1. Salom, ism, yosh',
+                { voice: 'madina' }
+              ),
+              word(
+                'Я из Ташке́нта. Я живу́ с семьёй: ма́ма, па́па, брат и сестра́.',
+                '2. Shahar va oila',
+                { voice: 'madina' }
+              ),
+              word('Я рабо́таю и учу́ ру́сский язы́к.', "3. Ish yoki o'qish", { voice: 'madina' }),
+              word(
+                'Обы́чно я встаю́ в семь часо́в и е́ду на рабо́ту на метро́.',
+                '4. Oddiy kuningiz, soat bilan',
+                { voice: 'madina' }
+              ),
+              word(
+                'На про́шлой неде́ле я была́ в гостя́х у ба́бушки.',
+                "5. O'tgan hafta nima qildingiz",
+                { voice: 'madina' }
+              ),
+              word(
+                'В свобо́дное вре́мя я люблю́ гото́вить и слу́шать му́зыку.',
+                "6. Bo'sh vaqtda nima yoqadi",
+                { voice: 'madina' }
+              ),
+              word('Е́сли у меня́ бу́дет о́тпуск, я пое́ду в Самарка́нд.', '7. Rejangiz', {
+                voice: 'madina',
+              }),
+            ],
+          },
+        },
+        {
+          type: 'words',
+          title: '5-qism. Gapirish: uchta vaziyat',
+          minutes: 10,
+          body: `Uchta vaziyat, har birida ikki qadam. Vaziyatni o'qing, **yarim daqiqa** o'ylang, keyin gapiring va ovozingizni yozing. Namunani faqat o'zingiz gapirib bo'lgandan keyin oching: boshqacha aytgan bo'lsangiz ham, ma'no tushunarli bo'lsa — to'g'ri.
+
+**O'zingizni baholang.** Har vaziyatga 2 ball, jami 6:
+
+- 1 ball — vazifa bajarildi: suhbatdosh nima kerakligini tushunadi.
+- 1 ball — muloyim: salom, «пожа́луйста» yoki «извини́те» bor.
+
+Monolog (4) + vaziyatlar (6) = **10 ball**. Chegara — 7.`,
+          data: {
+            hide: 'ru',
+            record: true,
             words: [
               word(
                 'Здра́вствуйте! Я ищу́ пода́рок для дру́га. Что у вас есть?',
-                "1. Salom + do'stga sovg'a qidiryapman + nima bor?"
+                "1-vaziyat, do'konda. Do'stingizga sovg'a qidiryapsiz: salom va nima borligini so'rang",
+                { voice: 'madina' }
               ),
-              word('Ско́лько э́то сто́ит? Мо́жно ка́ртой?', '1. Narxi + karta'),
-              word('Извини́те, как пройти́ в больни́цу?', "2. Kechirasiz + yo'l"),
-              word('Пря́мо и нале́во? Спаси́бо большо́е!', '2. Qaytarish + rahmat'),
-              word('Алло́! Извини́те, я опа́здываю: авто́буса нет.', '3. Kechirim + sabab'),
-              word('Я бу́ду че́рез два́дцать мину́т.', '3. Qachon yetaman'),
+              word(
+                'Ско́лько э́то сто́ит? Мо́жно ка́ртой?',
+                "Narxini so'rang va karta bilan to'lasa bo'ladimi",
+                { voice: 'madina' }
+              ),
+              word(
+                'Извини́те, скажи́те, пожа́луйста, как пройти́ в больни́цу?',
+                "2-vaziyat, ko'chada. O'tkinchidan shifoxonaga yo'l so'rang",
+                { voice: 'madina' }
+              ),
+              word(
+                'Пря́мо, пото́м нале́во? Спаси́бо большо́е!',
+                "«To'g'riga, keyin chapga» deyishdi: qaytarib ayting va rahmat deng",
+                { voice: 'madina' }
+              ),
+              word(
+                'Алло́! Извини́те, я опа́здываю: авто́буса нет.',
+                '3-vaziyat, telefonda. Uchrashuvga kechikyapsiz: kechirim va sabab',
+                { voice: 'madina' }
+              ),
+              word('Я бу́ду че́рез два́дцать мину́т.', 'Qachon yetib borishingizni ayting', {
+                voice: 'madina',
+              }),
             ],
           },
         },
         {
           type: 'exercise',
           title: 'Umumiy natija',
-          minutes: 5,
+          minutes: 6,
           core: true,
-          body: `**Besh qismni bir jadvalga yig'ing:**
+          body: `**Besh qismni bir jadvalga yig'ing.** Birinchi uchtasi — kecha daftarga yozgan ballingiz:
 
 | Qism | Ballim | Chegara |
 |---|---|---|
@@ -1304,7 +1762,7 @@ Tugatgach, quyidagi namunalarni oching.`,
 
 **Nechta qismda chegaradan o'tdingiz?**
 
-- **5 ta** — A1 vaziyatlariga tayyorsiz. Rasmiy imtihonni o'ylab ko'rsa bo'ladi.
+- **5 ta** — kurs materialini yaxshi egalladingiz. Rasmiy imtihonni o'ylab ko'rsa bo'ladi: avval markazning o'z namuna testini ishlang. Bu natija o'tishga **kafolat emas**.
 - **3–4 ta** — yaxshi asos. Zaif qismga **2 hafta**, kuniga 20 daqiqa.
 - **0–2 ta** — shoshilmang. **4 hafta** takror: har hafta kursning to'rt haftasini «Qisqa kun» rejimida o'ting, keyin sinovni qaytaring.
 
@@ -1316,7 +1774,7 @@ ${NOT_OFFICIAL}`,
           type: 'exercise',
           title: 'Bugun men…',
           minutes: 1,
-          body: `Bugun men: ruscha xat yozdim va o'zim haqimda ikki daqiqa gapirdim. 16 hafta oldin siz «метро» so'zini o'qigan edingiz.
+          body: `Bugun men: ruscha xat yozdim, o'zim haqimda gapirdim va uchta vaziyatdan o'tdim. 16 hafta oldin siz «метро» so'zini o'qigan edingiz.
 
 **Ertaga:** shanba, 20-iyun. Jasurning imtihoni. Bu safar uning o'rnida **siz** qaror qilasiz.`,
         },
@@ -1327,7 +1785,7 @@ ${NOT_OFFICIAL}`,
       slug: 'jasurning-imtihoni',
       title: 'Jasurning imtihoni',
       summary:
-        "Serial yakuni. Beshta vaziyat, beshta qaror — hammasini siz qabul qilasiz. Jasur administrator bo'ladimi?",
+        "Serial yakuni. Beshta vaziyat, beshta qaror — hammasini siz qabul qilasiz. Jasur administrator bo'ladimi? Oxirida hikoya bo'yicha test.",
       items: [
         {
           type: 'dialog',
@@ -1442,10 +1900,10 @@ ${NOT_OFFICIAL}`,
         {
           type: 'dialog',
           title: '81-epizod. 3-qaror: 7-xonadagi bola',
-          minutes: 4,
+          minutes: 3,
           body: `11:15. Zinadan yugurgan qadam tovushi.
 
-**Yordamchi so'zlar** (yodlash shart emas): **ребёнок** — bola; **горя́чий** — issiq, qaynoq; **помоги́те** — yordam bering.`,
+**Yordamchi so'zlar** (yodlash shart emas): **помоги́те** — yordam bering; **высо́кий** — baland; **ды́шит** — nafas oladi.`,
           data: {
             scenes: [
               {
@@ -1482,7 +1940,7 @@ ${NOT_OFFICIAL}`,
               "Nafas qiyin bo'lsa, vaqt yo'q: tez yordam + kim, nima bo'ldi, manzil. Dorini administrator emas, shifokor beradi."
             ),
             after:
-              "Tez yordam sakkiz daqiqada keldi. Shifokor bolani tekshirib, onaga dedi: «Вы вовремя позвонили». Rustam aka bu safar hech narsa yozmadi. U o'rnidan turib, tomog'ini qirdi va yana o'tirdi.",
+              "Tez yordam sakkiz daqiqada keldi. Shifokor bolani tekshirib, onaga dedi: «Вы вовремя позвонили». Rustam aka daftarga ikkita so'z yozdi, o'rnidan turib, tomog'ini qirdi va yana o'tirdi.",
           },
         },
         {
@@ -1539,17 +1997,23 @@ ${NOT_OFFICIAL}`,
         {
           type: 'quiz',
           title: '5-qaror: xabarni siz yozasiz',
-          minutes: 4,
-          body: `19:00. Smena tugadi. Jasur Rustam akaga hisobot yozyapti, lekin qo'li titrayapti. **Bo'sh joylarni siz to'ldiring.**
+          minutes: 3,
+          body: `19:00. Smena tugadi. Jasur Rustam akaga hisobot yozyapti, lekin qo'li titrayapti. 6 tadan 4 ta to'g'ri — bitta to'g'ri qaror. **Bo'sh joylarni siz to'ldiring.**
 
 > **Отчёт. 20 июня. Администратор (?): Жасур**`,
           data: {
             questions: [
               typed('У́тром … госпожа́ Орло́ва. (прие́хать)', 'прие́хала', 'она́ + poyezd → прие́хала.'),
               typed('Я дал ей чай, потому́ что ко́мната ещё … была́ гото́ва.', 'не', 'ещё не.'),
-              typed('Я позвони́л … . (врач)', 'врачу́', 'кому́? → -у.'),
+              {
+                ...typed('Я позвони́л … . (врач)', 'врачу́', 'кому́? → -у.'),
+                image: picture('vrach'),
+              },
               typed('У ребёнка была́ высо́кая … . (harorat)', 'температу́ра', 'температу́ра.'),
-              typed('Ма́стер уже́ … душ. (почини́ть)', 'почини́л', 'уже́ → natija.'),
+              {
+                ...typed('Ма́стер уже́ … душ. (почини́ть)', 'почини́л', 'уже́ → natija.'),
+                image: picture('dush'),
+              },
               typed('За́втра я … рабо́тать с девяти́. (быть)', 'бу́ду', 'бу́ду + -ть.'),
             ],
           },
@@ -1557,7 +2021,7 @@ ${NOT_OFFICIAL}`,
         {
           type: 'dialog',
           title: '83-epizod: «Кто там?»',
-          minutes: 6,
+          minutes: 5,
           core: true,
           body: `**Qarorlaringizni sanang** (to'rtta tanlov va hisobot: 6 tadan 4 ta to'g'ri bo'lsa — bitta qaror hisoblanadi):
 
@@ -1565,7 +2029,7 @@ ${NOT_OFFICIAL}`,
 - **2–3 ta** — Rustam aka: «Ещё одна неделя, и ты готов». Bir haftadan keyin shu kunni qayta o'ting — keyin yakunni oching.
 - **0–1 ta** — Rustam aka: «Не спеши. Я подожду». U rostdan ham kutadi. Avval 4-kundagi tavsiya bo'yicha takrorlang.
 
-**Yordamchi so'zlar** (yodlash shart emas): **поздравля́ю** — tabriklayman; **страни́ца** — sahifa; **го́рдость** — g'urur.`,
+**Yordamchi so'zlar** (yodlash shart emas): **поздравля́ю** — tabriklayman; **тетра́дь** — daftar; **нарисо́ван** — chizilgan; **це́лый** — butun; **не бо́йся** — qo'rqma.`,
           data: {
             scenes: [
               {
@@ -1585,7 +2049,7 @@ ${NOT_OFFICIAL}`,
                   ),
                   line(
                     'rustam',
-                    'Мне бы́ло ску́чно. Ты всё де́лал сам. Поздравля́ю, администра́тор.',
+                    'Мне бы́ло ску́чно. Ты всё сде́лал сам. Поздравля́ю, администра́тор.',
                     "Zerikdim. Hammasini o'zing qilding. Tabriklayman, administrator."
                   ),
                 ],
@@ -1631,8 +2095,8 @@ ${NOT_OFFICIAL}`,
         {
           type: 'words',
           title: 'Epilog: xostel chatidan',
-          minutes: 4,
-          body: "Kechqurun chatga xabarlar tushdi. O'qing, tinglang, keyin tarjimani oching.",
+          minutes: 3,
+          body: "Kechqurun chatga xabarlar tushdi. O'qing, tinglang, keyin tarjimani oching. **Пла́чет** — yig'layapti; **че́стно** — rostdan.",
           data: {
             hide: 'uz',
             words: [
@@ -1649,7 +2113,7 @@ ${NOT_OFFICIAL}`,
                 'Ira: «Avgustda kelaman. Pasport bilan!»'
               ),
               word(
-                'Серге́й Петро́вич: «Нам нужны́ де́сять мест в сентябре́. Говори́ть бу́ду то́лько с Жасу́ром».',
+                'Серге́й Петро́вич: «Нам ну́жно де́сять мест в сентябре́. Говори́ть бу́ду то́лько с Жасу́ром».',
                 "Sergey Petrovich: «Sentabrda bizga o'nta joy kerak. Faqat Jasur bilan gaplashaman»."
               ),
               word(
@@ -1663,6 +2127,87 @@ ${NOT_OFFICIAL}`,
             ],
           },
         },
+        {
+          type: 'quiz',
+          title: 'Hikoyani tushundingizmi?',
+          minutes: 4,
+          body: "Butun kun bo'yicha 8 savol. 6 va undan ko'p to'g'ri javob — ruscha hikoyani mustaqil tushunyapsiz. Kam bo'lsa, epizodni matnsiz yana bir marta tinglang.",
+          data: {
+            questions: [
+              pick(
+                'Почему́ го́стья Орло́ва ждала́?',
+                ['Ко́мната ещё не была́ гото́ва.', 'Она́ потеря́ла па́спорт.', 'По́езд опозда́л.'],
+                0,
+                'Poyezd erta keldi, xona esa hali tayyor emas edi.'
+              ),
+              typed(
+                'Telefondagi mehmonga xona qaysi oyda kerak? Ruscha yozing.',
+                ['ию́ль', 'ию́ля', 'в ию́ле'],
+                "Jasur sanani qayta so'radi: yigirma beshinchi iyul. Taxmin qilsa, adashardi."
+              ),
+              pick(
+                'Ско́лько лет ребёнку?',
+                ['Три го́да', 'Четы́ре го́да', 'Оди́н год'],
+                0,
+                '«Ему́ три го́да.»'
+              ),
+              pick(
+                'Чего́ не́ было в ду́ше?',
+                ['Горя́чей воды́', 'Све́та', 'Полоте́нца'],
+                0,
+                '«В ду́ше нет горя́чей воды́!»'
+              ),
+              pick(
+                'Кто пел но́чью?',
+                ['А́нна Серге́евна', 'Ди́ма', 'Сосе́д'],
+                0,
+                '«Э́то не сосе́д. Э́то А́нна Серге́евна.»'
+              ),
+              {
+                ...pick(
+                  'Кем тепе́рь рабо́тает Жасу́р?',
+                  ['Администра́тором', 'Ма́стером', 'Врачо́м'],
+                  0,
+                  "«Поздравля́ю, администра́тор.» Usta bo'lgan — akasi Sardor."
+                ),
+                image: picture('jasur'),
+              },
+              typed(
+                "Kamola eshik oldida. Jasur nima deb so'radi? «… там?»",
+                ['кто'],
+                '«Кто там?» — kursning birinchi savoli.'
+              ),
+              pick(
+                'Камо́ла пришла́ в хо́стел, потому́ что она́…',
+                ['и́щет рабо́ту', 'сестра́ Жасу́ра', 'забы́ла ключ'],
+                0,
+                '«Я… рабо́та… Не говорю́ по-ру́сски.»'
+              ),
+            ],
+          },
+        },
+        {
+          type: 'exercise',
+          title: 'Rolda gapirish: siz — administrator',
+          body: `Ixtiyoriy mashq. 82-epizodni oching, «Rolda gapirish» ni bosing va **Jasurni** tanlang. G'azablangan mijozga xotirjam javob bering: kechirim → aniq muddat → hozirgi yechim.`,
+        },
+        {
+          type: 'notebook',
+          title: 'Yozish: Jasurga tabrik',
+          body: 'Ixtiyoriy mashq.',
+          data: {
+            dictation: [
+              phrase('Поздравля́ю, колле́га!', 'Tabriklayman, hamkasb!'),
+              phrase('Ты всё сде́лал сам.', "Hammasini o'zing qilding."),
+              phrase('До встре́чи в а́вгусте!', "Avgustda ko'rishguncha!"),
+            ],
+            own: {
+              task: "Xostel chatiga siz ham yozing: Jasurga 3–4 gaplik tabrik. Nima yaxshi bo'ldi va unga nima tilaysiz?",
+              sample:
+                'Приве́т, Жасу́р! Поздравля́ю! Ты всё сде́лал хорошо́. Тепе́рь ты администра́тор. До встре́чи!',
+            },
+          },
+        },
       ],
     },
     // ------------------------------------------------------------------ 7-kun
@@ -1670,14 +2215,14 @@ ${NOT_OFFICIAL}`,
       slug: 'nazorat-16-yakuniy',
       title: 'Yakuniy natija va keyingi qadam',
       summary:
-        "Oxirgi 15 savol, «qila olaman» ro'yxati, yakuniy missiya va bundan keyin nima qilish rejasi.",
+        "Oxirgi 15 savol, yakuniy ovoz yozuvi, to'rt oylik natijani solishtirish va bundan keyin nima qilish rejasi.",
       items: [
         {
           type: 'quiz',
           title: 'Oxirgi nazorat: 15 savol',
           minutes: 12,
           core: true,
-          body: `Har haftadan bittadan savol: 1-haftadan 15-haftagacha. 15 tadan 11 ta va undan ko'p — kurs o'zlashtirildi.
+          body: `Har haftadan bittadan savol: 1-haftadan 15-haftagacha. 15 tadan 11 ta va undan ko'p — kurs materiali asosan o'zlashtirildi. Izohda hafta raqami bor: xato qilsangiz, o'sha haftani takrorlang.
 
 ${NOT_OFFICIAL}`,
           data: {
@@ -1694,24 +2239,47 @@ ${NOT_OFFICIAL}`,
                 0,
                 'Отку́да? → из (2-hafta).'
               ),
-              pick(
-                '… э́то телефо́н? — Мой.',
-                ['Чей', 'Чья', 'Чьё'],
-                0,
-                'телефо́н — он → чей (3-hafta).'
-              ),
+              {
+                ...pick(
+                  '… э́то телефо́н? — Мой.',
+                  ['Чей', 'Чья', 'Чьё'],
+                  0,
+                  'телефо́н — он → чей (3-hafta).'
+                ),
+                image: picture('telefon'),
+              },
               typed('Ты … по-англи́йски? (говори́ть)', 'говори́шь', 'ты → -ишь (4-hafta).'),
-              typed('Ключ на … . (стол)', 'столе́', 'где? → -е (5-hafta).'),
-              pick('Э́то … окно́.', ['большо́й', 'больша́я', 'большо́е'], 2, 'окно́ — оно́ (6-hafta).'),
-              typed('Он … чай. (пить)', 'пьёт', 'он пьёт (7-hafta).'),
+              {
+                ...typed('Ключ на … . (стол)', 'столе́', 'где? → -е (5-hafta).'),
+                image: picture('stol'),
+              },
+              {
+                ...pick(
+                  'Э́то … окно́.',
+                  ['большо́й', 'больша́я', 'большо́е'],
+                  2,
+                  'окно́ — оно́ (6-hafta).'
+                ),
+                image: picture('okno'),
+              },
+              {
+                ...typed('Он … чай. (пить)', 'пьёт', 'он пьёт (7-hafta).'),
+                image: picture('chay'),
+              },
               typed(
                 'Soat necha?',
                 ['11', 'оди́ннадцать', 'оди́ннадцать часо́в', '11:00'],
                 '11:00 (8-hafta).',
                 'Сейча́с оди́ннадцать часо́в.'
               ),
-              pick('Вчера́ мы … в теа́тре.', ['был', 'была́', 'бы́ли'], 2, 'мы → бы́ли (9-hafta).'),
-              typed('Я иду́ в … . (апте́ка)', 'апте́ку', 'куда́? → -у (10-hafta).'),
+              {
+                ...pick('Вчера́ мы … в теа́тре.', ['был', 'была́', 'бы́ли'], 2, 'мы → бы́ли (9-hafta).'),
+                image: picture('teatr'),
+              },
+              {
+                ...typed('Я иду́ в … . (апте́ка)', 'апте́ку', 'куда́? → -у (10-hafta).'),
+                image: picture('apteka'),
+              },
               typed('ко́фе без … (молоко́)', 'молока́', 'без + -а (11-hafta).'),
               pick(
                 'Nimani eshitdingiz?',
@@ -1726,7 +2294,10 @@ ${NOT_OFFICIAL}`,
                 0,
                 'Не тро́гайте — tegmang (13–14-hafta).'
               ),
-              typed('Я пишу́ … . (ру́чка)', 'ру́чкой', 'asbob, «с» siz → -ой (14-hafta).'),
+              {
+                ...typed('Я пишу́ … . (ру́чка)', 'ру́чкой', 'asbob, «с» siz → -ой (14-hafta).'),
+                image: picture('ruchka'),
+              },
               pick(
                 'Мы пойдём гуля́ть, … идёт дождь.',
                 ['хотя́', 'что́бы', 'что'],
@@ -1739,7 +2310,7 @@ ${NOT_OFFICIAL}`,
         {
           type: 'exercise',
           title: "«Qila olaman» ro'yxati",
-          minutes: 5,
+          minutes: 4,
           body: `Har qatorni **ovoz chiqarib sinang**: bitta gap ayting. Aytolsangiz — belgilang ✓, qiynalsangiz — hafta raqamini yozib qo'ying.
 
 **Odamlar bilan**
@@ -1765,7 +2336,7 @@ ${NOT_OFFICIAL}`,
 - O'zim haqimda 10 gap aytaman (14)
 - Ish tugadimi yoki yo'qmi — hisobot beraman (14)
 
-**11 tadan 8 tasi ✓ bo'lsa** — kurs maqsadiga yetdingiz.`,
+**11 tadan 8 tasi ✓ bo'lsa** — kursning maqsadi bajarildi. Qolganlari — keyingi oyning rejasi.`,
         },
         // ---------------------------------------------- Kundalik hayot
         {
@@ -1827,24 +2398,62 @@ ${NOT_OFFICIAL}`,
           },
         },
         {
-          type: 'exercise',
-          title: 'Yakuniy missiya: butun bir kun ruscha',
-          minutes: 10,
+          type: 'words',
+          title: 'Yakuniy gapirish: butun bir kun ruscha',
+          minutes: 9,
           goal: 'life',
-          body: `Tasavvur qiling: yangi shahar, birinchi kuningiz. **To'xtamasdan** olti vaziyatdan o'ting. Har biriga bir daqiqadan ko'p emas, o'rtada bir necha soniya o'ylang:
+          body: `Yangi shahar, birinchi kuningiz: ertalabdan kechgacha yetti vaziyat. O'zbekcha rejaga qarab gapiring va ovozingizni yozing. Ism, kun va soat **o'zingizniki** bo'lsin. Keyin Madinaning namunasini ochib, solishtiring. Iloji bo'lsa, yana bir marta haqiqiy odam bilan o'ynang.
 
-1. **Ertalab.** Qo'shni bilan tanishuv.
-2. **Do'kon.** Uchta narsa, narx, to'lov.
-3. **Yo'l.** Metroga qanday borish — so'rang va qaytaring.
-4. **Dorixona.** Boshingiz og'riyapti.
-5. **Telefon.** Onangizga: nima qildingiz, ertaga nima qilasiz.
-6. **Kechqurun.** Qo'shnini shanbaga oshga taklif qiling.
+**Tinglab, baholang** (5 ball):
 
-**Boshidan oxirigacha bitta ovoz yozuvi.** Iloji bo'lsa, savollarni ruscha biladigan odam bersin.
+- Hamma vaziyatdan to'xtamay o'tdim.
+- Suhbatdosh nima kerakligini tushunadi.
+- Kamida ikkita zamon bor edi.
+- Salom va muloyim so'zlar bor.
+- 5 soniyadan uzoq to'xtamadim.
 
-**O'zingizni baholang**, har vaziyatga 1 ball: suhbatdosh nima kerakligini tushunardimi?
-
-**6 tadan 5 ta** — missiya bajarildi. Yozuvni saqlang: olti oydan keyin qayta tinglaysiz va kulasiz.`,
+Ballingizni daftarga yozing: keyingi mashqda 4-, 8- va 12-haftadagi natijangiz bilan solishtirasiz.`,
+          data: {
+            hide: 'ru',
+            record: true,
+            words: [
+              word(
+                'Здра́вствуйте! Я ва́ша но́вая сосе́дка, Мади́на. Я из Узбекиста́на.',
+                "1. Ertalab. Qo'shni bilan tanishing",
+                { voice: 'madina' }
+              ),
+              word(
+                'Да́йте, пожа́луйста, хлеб, молоко́ и ры́бу. Ско́лько э́то сто́ит?',
+                "2. Do'kon. Uchta narsa va narx",
+                { voice: 'madina' }
+              ),
+              word(
+                'Извини́те, как пройти́ к метро́? Пря́мо и напра́во? Спаси́бо!',
+                "3. Ko'cha. Metroga yo'l so'rang, javobni qaytaring",
+                { voice: 'madina' }
+              ),
+              word(
+                'Здра́вствуйте! У меня́ боли́т голова́. Что у вас есть?',
+                "4. Dorixona. Boshingiz og'riyapti",
+                { voice: 'madina' }
+              ),
+              word(
+                'Ма́ма, приве́т! Сего́дня я была́ в це́нтре, а за́втра пойду́ на рабо́ту.',
+                '5. Telefon. Onangizga: bugun nima qildingiz, ertaga nima qilasiz',
+                { voice: 'madina' }
+              ),
+              word(
+                'Приходи́те к нам в суббо́ту в шесть часо́в на плов!',
+                "6. Kechqurun. Qo'shnini oshga taklif qiling",
+                { voice: 'madina' }
+              ),
+              word(
+                'Е́сли бу́дет тепло́, пойдём гуля́ть в парк.',
+                "7. Ob-havo yaxshi bo'lsa, nima qilasizlar",
+                { voice: 'madina' }
+              ),
+            ],
+          },
         },
         // ---------------------------------------------- Ish
         {
@@ -1906,24 +2515,100 @@ ${NOT_OFFICIAL}`,
           },
         },
         {
-          type: 'exercise',
-          title: 'Yakuniy missiya: butun bir ish kuni ruscha',
-          minutes: 10,
+          type: 'words',
+          title: 'Yakuniy gapirish: butun bir ish kuni ruscha',
+          minutes: 9,
           goal: 'work',
-          body: `Tasavvur qiling: yangi ish, birinchi kuningiz. **To'xtamasdan** olti vaziyatdan o'ting. Har biriga bir daqiqadan ko'p emas, o'rtada bir necha soniya o'ylang:
+          body: `Yangi ish, birinchi kuningiz: ertalabdan kechgacha yetti vaziyat. O'zbekcha rejaga qarab gapiring va ovozingizni yozing. Ism, soat va vazifa **o'zingizniki** bo'lsin. Keyin Madinaning namunasini ochib, solishtiring. Iloji bo'lsa, yana bir marta haqiqiy odam bilan o'ynang.
 
-1. **Ertalab.** Jamoa bilan tanishuv: ism, tajriba, nimani bilasiz.
-2. **Topshiriq.** Boshliqdan vazifani oling va **qaytarib ayting**.
-3. **Telefon.** Mijoz boshliqni so'rayapti, u yo'q.
-4. **Muammo.** Biror narsa ishlamayapti. Xavfsizlik + kimga aytasiz?
-5. **Hamkasb.** Birga tushlikka taklif qiling.
-6. **Kechqurun.** Hisobot: nima tayyor, nima hali yo'q, ertaga nima qilasiz.
+**Tinglab, baholang** (5 ball):
 
-**Boshidan oxirigacha bitta ovoz yozuvi.** Iloji bo'lsa, savollarni ruscha biladigan odam bersin.
+- Hamma vaziyatdan to'xtamay o'tdim.
+- Suhbatdosh nima kerakligini tushunadi.
+- Kamida ikkita zamon bor edi.
+- Salom va muloyim so'zlar bor.
+- 5 soniyadan uzoq to'xtamadim.
 
-**O'zingizni baholang**, har vaziyatga 1 ball: suhbatdosh nima kerakligini tushunardimi?
+Ballingizni daftarga yozing: keyingi mashqda 4-, 8- va 12-haftadagi natijangiz bilan solishtirasiz.`,
+          data: {
+            hide: 'ru',
+            record: true,
+            words: [
+              word(
+                'До́брое у́тро! Я но́вый сотру́дник, Мади́на. У меня́ есть о́пыт рабо́ты.',
+                '1. Ertalab. Jamoa bilan tanishing, tajribangizni ayting',
+                { voice: 'madina' }
+              ),
+              word(
+                'Поня́тно: прове́рить зака́зы и позвони́ть клие́нту. Я всё сде́лаю до обе́да.',
+                '2. Topshiriq. Vazifani qaytaring va muddatni ayting',
+                { voice: 'madina' }
+              ),
+              word(
+                'Алло́! К сожале́нию, дире́ктора сейча́с нет. Что ему́ переда́ть?',
+                "3. Telefon. Direktorni so'rashyapti, u yo'q",
+                { voice: 'madina' }
+              ),
+              word(
+                'Осторо́жно, не тро́гайте! Розе́тка не рабо́тает, ну́жен ма́стер.',
+                '4. Muammo. Rozetka buzilgan: ogohlantiring, kim kerak',
+                { voice: 'madina' }
+              ),
+              word('Дава́йте пообе́даем вме́сте в час!', '5. Hamkasb. Birga tushlikka taklif qiling', {
+                voice: 'madina',
+              }),
+              word(
+                'Зака́зы я уже́ прове́рила, а отчёт ещё не гото́в.',
+                "6. Kechqurun. Nima tayyor, nima hali yo'q",
+                { voice: 'madina' }
+              ),
+              word('За́втра я бу́ду рабо́тать с девяти́ и сде́лаю отчёт.', '7. Ertangi reja', {
+                voice: 'madina',
+              }),
+            ],
+          },
+        },
+        {
+          type: 'exercise',
+          title: "To'rt oy: ovozingizni solishtiring",
+          minutes: 4,
+          core: true,
+          body: `**Vaqt mashinasi.** Eski yozuvlaringizni oching va ketma-ket tinglang. Yozuv saqlanmagan bo'lsa, ballarni solishtiring:
 
-**6 tadan 5 ta** — missiya bajarildi. Yozuvni saqlang: olti oydan keyin qayta tinglaysiz va kulasiz.`,
+- **4-hafta, 7-kun:** «Og'zaki nazorat: 7 gap»
+- **8-hafta, 7-kun:** «5-qism. Gapirish: mening oddiy kunim»
+- **12-hafta, 7-kun:** «Og'zaki nazorat»: telefon suhbati yoki ish qo'ng'irog'i
+- **Bugun:** «Yakuniy gapirish»
+
+| Savol | 4-hafta | 8-hafta | 12-hafta | Bugun |
+|---|---|---|---|---|
+| Necha ball (5 dan)? | … | … | … | … |
+| Qayerda to'xtab qoldim? | … | … | … | … |
+| Qaysi zamonlar bor edi? | hozirgi | hozirgi | … | … |
+
+**Ball o'smagan bo'lsa ham, xafa bo'lmang:** topshiriq har safar qiyinlashgan. To'rtinchi haftada faqat o'zingiz haqingizda gapirgan edingiz, bugun esa yetti xil odam bilan gaplashdingiz.
+
+Bugungi yozuvni saqlang: olti oydan keyin qayta tinglaysiz.`,
+        },
+        {
+          type: 'notebook',
+          title: "Yozish: o'zimga xat",
+          minutes: 4,
+          data: {
+            dictation: [
+              phrase('Я понима́ю и говорю́ по-ру́сски.', 'Ruscha tushunaman va gapiraman.'),
+              phrase(
+                'Я ещё де́лаю оши́бки, но говорю́ ка́ждый день.',
+                'Hali xato qilaman, lekin har kuni gapiraman.'
+              ),
+              phrase('Я бу́ду учи́ться да́льше.', "O'qishda davom etaman."),
+            ],
+            own: {
+              task: "O'zingizga xat: 5 ta gap. To'rt oy oldin nimani bilmas edingiz, endi nima qila olasiz va ertaga nima qilasiz? Sanani ham yozing.",
+              sample:
+                'Ра́ньше я не понима́л по-ру́сски. Тепе́рь я говорю́ по телефо́ну и покупа́ю биле́ты. Я ещё де́лаю оши́бки, но э́то не пробле́ма. За́втра я бу́ду говори́ть с колле́гой. Я бу́ду учи́ться да́льше!',
+            },
+          },
         },
         {
           type: 'exercise',
@@ -1933,26 +2618,23 @@ ${NOT_OFFICIAL}`,
 
 | Qachon | Nima | Vaqt |
 |---|---|---|
-| Har kuni | 5 ta gapni ovoz chiqarib | 5 daqiqa |
-| Haftada 2 marta | sekin ruscha video | 15 daqiqa |
-| Haftada 1 marta | bir odam bilan suhbat | 20 daqiqa |
+| Har kuni | «So'zlarni takrorlash» va 5 ta gap ovoz chiqarib | 5 daqiqa |
+| Haftada 2 marta | sekin ruscha video yoki eski epizod matnsiz | 15 daqiqa |
+| Haftada 1 marta | bir odam bilan ruscha suhbat | 20 daqiqa |
 
-**Sinov natijangizga qarab:**
+**Sinov natijangizga qarab birinchi oy:**
 
-- **5 qismdan 5 tasi** — A2 ga o'ting. Bu kursning A2 davomi hali tayyor emas; bepul boshlash uchun Pushkin institutining rasmiy portali bor: pushkininstitute.ru.
-- **3–4 qism** — ikki hafta takror, keyin sinovni qaytaring.
-- **0–2 qism** — to'rt hafta takror. Kurs shu yerda, u kutadi.
+- **5 qismdan 5 tasi** — A2 darajasini boshlang. Bizda A2 kursi hali yo'q; Pushkin institutining portalidan boshlasa bo'ladi: pushkininstitute.ru.
+- **3–4 qism** — zaif qismga ikki hafta takror, keyin sinovni qaytaring.
+- **0–2 qism** — to'rt hafta takror, har haftada kursning to'rt haftasi. Kurs shu yerda, u kutadi.
 
-**Kurs haqida fikringiz.** To'rt savolga qisqa javob yozing va kursni sizga bergan odamga yuboring:
+${NOT_OFFICIAL} Kurs ham A1 darajasiga kafolat bermaydi: buni faqat rasmiy imtihon ko'rsatadi.
 
-1. Qaysi hafta eng foydali bo'ldi?
-2. Qayerda zerikdingiz yoki qiynaldingiz?
-3. Qaysi ovoz yoki gap tushunarsiz edi?
-4. Haqiqiy hayotda ruscha qayerda ishlatdingiz?
+**Fikringiz kerak.** Qaysi hafta foydali bo'ldi, qayerda qiynaldingiz, qaysi ovoz tushunarsiz edi? Bo'lim burchagidagi izoh belgisini bosib yozing.
 
-**Oxirgi so'z.** 112 kun oldin eshik taqilladi va kimdir so'radi: «Кто там?» Endi siz javob bera olasiz — ruscha.
+**Oxirgi so'z.** 16 hafta oldin eshik taqilladi va Jasur so'radi: «Кто там?» O'shanda siz bu ikki so'zni harflab o'qigan edingiz. Bugun ruscha xat yozasiz, telefonda gaplashasiz va yo'l so'raysiz. Buni hech kim siz uchun qilmadi — o'zingiz qildingiz.
 
-**Поздравля́ем! Вы молоде́ц!**`,
+**Поздравля́ем! Вы молоде́ц!** *(Tabriklaymiz! Barakalla!)*`,
         },
       ],
     },
