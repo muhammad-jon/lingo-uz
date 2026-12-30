@@ -4,11 +4,24 @@ import { WEEK_5 } from './week-5.js';
 import { WEEK_6 } from './week-6.js';
 import { WEEK_7 } from './week-7.js';
 import { WEEK_8 } from './week-8.js';
+import { WEEK_9 } from './week-9.js';
+import { WEEK_10 } from './week-10.js';
+import { WEEK_11 } from './week-11.js';
+import { WEEK_12 } from './week-12.js';
 
 /** Saytda eng kattasi 140px ko'rinadi, telefon ekrani uchun zaxirasi bilan */
 const SIZE = 320;
 
-const WEEKS = { 5: WEEK_5, 6: WEEK_6, 7: WEEK_7, 8: WEEK_8 };
+const WEEKS = {
+  5: WEEK_5,
+  6: WEEK_6,
+  7: WEEK_7,
+  8: WEEK_8,
+  9: WEEK_9,
+  10: WEEK_10,
+  11: WEEK_11,
+  12: WEEK_12,
+};
 const week = new URLSearchParams(location.search).get('week');
 const scenes = week ? WEEKS[week] : Object.assign({}, S, ...Object.values(WEEKS));
 const names = Object.keys(scenes);
