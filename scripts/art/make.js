@@ -3,14 +3,16 @@
  *
  *   cd scripts/art && npm install && npm start
  *   Chrome'da http://127.0.0.1:3055 ni oching: hamma rasm qayta chizilib, papkaga saqlanadi.
+ *   Faqat bitta hafta rasmlari: http://127.0.0.1:3055/?week=5
  *
- * Yangi rasm: scenes.js ga qo'shing, so'zga content/russian/pictures.ts da bog'lang.
+ * Yangi rasm: week-N.js ga (umumiysi scenes.js ga) qo'shing, so'zga content/russian/pictures.ts da bog'lang.
  */
 import { build } from 'esbuild';
 import { createServer } from 'node:http';
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
+const PORT = Number(process.env.PORT ?? 3055);
 const here = (path) => fileURLToPath(new URL(path, import.meta.url));
 
 createServer(async (request, response) => {
@@ -36,4 +38,4 @@ createServer(async (request, response) => {
       '<!doctype html><link rel="icon" href="data:,"><body><script type="module" src="/main.js"></script>'
     );
   }
-}).listen(3055, '127.0.0.1', () => console.log('http://127.0.0.1:3055'));
+}).listen(PORT, '127.0.0.1', () => console.log(`http://127.0.0.1:${PORT}`));

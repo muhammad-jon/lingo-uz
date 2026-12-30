@@ -20,7 +20,7 @@ import {
 } from './kit.js';
 import { person, glasses, badge, cat } from './people.js';
 const PI = Math.PI;
-const cloud = (g, x, y, s) => {
+export const cloud = (g, x, y, s) => {
   const w = mat('#fff', { rough: 0.7, clear: 0 });
   [
     [0, 0, 0.26],
@@ -29,21 +29,21 @@ const cloud = (g, x, y, s) => {
     [0.1, 0.13, 0.2],
   ].forEach(([a, b, r]) => add(g, sph(r * s), w, [x + a * s, y + b * s, 0.45]));
 };
-const book = (g, c = '#e8413c') => {
+export const book = (g, c = '#e8413c') => {
   const b = group(g, [0.12, -1.0, 0.72], [-0.12, -0.2, 0.08]);
   add(b, box(0.7, 0.62, 0.16, 0.03), '#fffaf0', [0.02, 0, 0]);
   add(b, box(0.74, 0.68, 0.05, 0.03), c, [0, 0, 0.09]);
   add(b, box(0.42, 0.08, 0.02, 0.02), '#fff', [0, 0.12, 0.12]);
   add(b, sph(0.11), '#f2b88f', [-0.38, -0.12, 0.06]);
 };
-const mint = ['#eefaf3', '#a5dcc0'],
+export const mint = ['#eefaf3', '#a5dcc0'],
   sky = ['#eef8ff', '#a4d3f4'],
   sun = ['#fff8e6', '#ffd892'],
   rose = ['#fff0f3', '#ffbdc9'],
   lilac = ['#f6f1ff', '#cdbcf5'],
   sand = ['#fff6ec', '#f6cfa8'];
-const P = (bg, o) => ({ bg, person: true, build: (g) => person(g, o) });
-const cup = (g, m) =>
+export const P = (bg, o) => ({ bg, person: true, build: (g) => person(g, o) });
+export const cup = (g, m) =>
   add(
     g,
     turn([
@@ -62,8 +62,8 @@ const cup = (g, m) =>
     m,
     [0, -0.6, 0]
   );
-const glassM = (o = 0.34) => mat('#dff3ff', { opacity: o, rough: 0.06, clear: 1 });
-const tree = (g, x, z, s = 1, c = '#3dba6f') => {
+export const glassM = (o = 0.34) => mat('#dff3ff', { opacity: o, rough: 0.06, clear: 1 });
+export const tree = (g, x, z, s = 1, c = '#3dba6f') => {
   add(g, cyl(0.08 * s, 0.11 * s, 0.6 * s, 0.02), '#9a6338', [x, 0.3 * s, z]);
   [
     [0, 0.85, 0.42],
@@ -72,7 +72,7 @@ const tree = (g, x, z, s = 1, c = '#3dba6f') => {
     [0.02, 1.14, 0.3],
   ].forEach(([a, b, r]) => add(g, sph(r * s), mat(c, { rough: 0.6 }), [x + a * s, b * s, z]));
 };
-const house = (g, x, z, w, h, d, c, n = 3) => {
+export const house = (g, x, z, w, h, d, c, n = 3) => {
   add(g, box(w, h, d, 0.05), mat(c, { rough: 0.5 }), [x, h / 2, z]);
   for (let i = 0; i < n; i++)
     for (let j = 0; j < 2; j++)
@@ -83,9 +83,9 @@ const house = (g, x, z, w, h, d, c, n = 3) => {
         [x + (j - 0.5) * w * 0.44, h * (0.14 + ((i + 0.35) / n) * 0.92), z + d / 2]
       );
 };
-const hill = (g, c) =>
+export const hill = (g, c) =>
   add(g, sph(1.3), mat(c, { rough: 0.7, clear: 0 }), [0, -1.62, 0], [0, 0, 0], [1.25, 0.75, 0.6]);
-const rays = (g, y, r, from, to, n) => {
+export const rays = (g, y, r, from, to, n) => {
   for (let i = 0; i <= n; i++) {
     const a = from + ((to - from) * i) / n;
     add(
@@ -97,7 +97,7 @@ const rays = (g, y, r, from, to, n) => {
     );
   }
 };
-const star = (g, x, y, z, r, c = '#ffd54a') =>
+export const star = (g, x, y, z, r, c = '#ffd54a') =>
   add(
     g,
     poly(
@@ -112,7 +112,7 @@ const star = (g, x, y, z, r, c = '#ffd54a') =>
     mat(c, { glow: 0.3 }),
     [x, y, z]
   );
-const crescent = (r, d = 0.1, b = 0.04) =>
+export const crescent = (r, d = 0.1, b = 0.04) =>
   ext(
     (s) => {
       s.absarc(0, 0, r, PI * 0.28, PI * 1.72, false);
@@ -123,7 +123,7 @@ const crescent = (r, d = 0.1, b = 0.04) =>
     b
   );
 /** Tayoqdagi hilpirayotgan bayroq */
-const flag = (g, draw) => {
+export const flag = (g, draw) => {
   const c = document.createElement('canvas');
   c.width = 1200;
   c.height = 800;
@@ -142,7 +142,7 @@ const flag = (g, draw) => {
   add(g, sph(0.1), gold(), [0, 1.3, 0]);
   add(g, cyl(0.3, 0.36, 0.14, 0.05), mat('#e3e7ee'), [0, -1.24, 0]);
 };
-const two = (bg, a, b) => ({
+export const two = (bg, a, b) => ({
   bg,
   person: true,
   build: (g) => {
@@ -150,8 +150,14 @@ const two = (bg, a, b) => ({
     person(group(g, [0.5, -0.4, 0.1], [0, -0.18, -0.03], 0.72), b);
   },
 });
-const JASUR = { hair: '#2c201d', style: 'short', top: '#1f9d74', collar: '#ffffff', front: badge };
-const DIMA = {
+export const JASUR = {
+  hair: '#2c201d',
+  style: 'short',
+  top: '#1f9d74',
+  collar: '#ffffff',
+  front: badge,
+};
+export const DIMA = {
   hair: '#c98a3f',
   brow: '#a66f2a',
   skin: '#f9c9a6',
@@ -175,8 +181,14 @@ const DIMA = {
       )
     ),
 };
-const NILUFAR = { gender: 'f', hair: '#2a1c1c', style: 'long', top: '#ef5d87', skin: '#f2b88f' };
-const MADINA = {
+export const NILUFAR = {
+  gender: 'f',
+  hair: '#2a1c1c',
+  style: 'long',
+  top: '#ef5d87',
+  skin: '#f2b88f',
+};
+export const MADINA = {
   gender: 'f',
   hair: '#3a241c',
   style: 'braids',
@@ -184,7 +196,7 @@ const MADINA = {
   skin: '#eeb083',
   mouth: 'open',
 };
-const LENA = {
+export const LENA = {
   gender: 'f',
   hair: '#f0c56a',
   brow: '#c2943c',
@@ -194,7 +206,7 @@ const LENA = {
   skin: '#fbd0b0',
   front: badge,
 };
-const OLGA = {
+export const OLGA = {
   gender: 'f',
   hair: '#c4522a',
   brow: '#97401f',
@@ -202,7 +214,7 @@ const OLGA = {
   top: '#18a5a7',
   skin: '#fbcdae',
 };
-const tie = (c) => (g) => {
+export const tie = (c) => (g) => {
   add(g, box(0.12, 0.1, 0.07, 0.03), c, [0, -0.64, 0.36]);
   add(
     g,
@@ -222,7 +234,7 @@ const tie = (c) => (g) => {
     [-0.24, 0, 0]
   );
 };
-const visor =
+export const visor =
   (c, brim = c) =>
   (h) => {
     add(
@@ -242,7 +254,7 @@ const visor =
       [1.05, 1, 0.75]
     );
   };
-const coat = (inner) => (g) => {
+export const coat = (inner) => (g) => {
   add(
     g,
     poly(
@@ -278,7 +290,7 @@ const coat = (inner) => (g) => {
     )
   );
 };
-const VIKTOR = {
+export const VIKTOR = {
   hair: '#9a9aa3',
   style: 'bald',
   skin: '#f5c3a0',
@@ -287,7 +299,7 @@ const VIKTOR = {
   mustache: true,
   front: tie('#c8323e'),
 };
-const ANNA = {
+export const ANNA = {
   hair: '#d8d3dc',
   brow: '#a79fae',
   style: 'bun',
@@ -1578,17 +1590,35 @@ export const S = {
 
 // ---------------------------------------------------------------------- 3-hafta: oila va narsalar
 
-const HEART = (g, y = -0.8) => {
+export const HEART = (g, y = -0.8) => {
   const r = mat('#e8283f', { rough: 0.25, clear: 0.8 });
   [-1, 1].forEach((s) =>
     add(g, sph(0.12), r, [s * 0.085, y, 0.5], [0, 0, s * 0.5], [0.95, 1.1, 0.5])
   );
   add(g, sph(0.12), r, [0, y - 0.08, 0.5], [0, 0, 0], [0.85, 1.15, 0.5]);
 };
-const FATHER = { hair: '#2b1f1c', style: 'short', top: '#3f6fd8', skin: '#eeb083', mustache: true };
-const MOTHER = { gender: 'f', hair: '#3a241c', style: 'long', top: '#e8708f', skin: '#f0b48a' };
-const BOY = { hair: '#33231f', style: 'short', top: '#ffb52e', skin: '#f2b88f', mouth: 'open' };
-const GIRL = {
+export const FATHER = {
+  hair: '#2b1f1c',
+  style: 'short',
+  top: '#3f6fd8',
+  skin: '#eeb083',
+  mustache: true,
+};
+export const MOTHER = {
+  gender: 'f',
+  hair: '#3a241c',
+  style: 'long',
+  top: '#e8708f',
+  skin: '#f0b48a',
+};
+export const BOY = {
+  hair: '#33231f',
+  style: 'short',
+  top: '#ffb52e',
+  skin: '#f2b88f',
+  mouth: 'open',
+};
+export const GIRL = {
   gender: 'f',
   hair: '#3a241c',
   style: 'braids',
@@ -1597,7 +1627,7 @@ const GIRL = {
   mouth: 'open',
 };
 /** Kattasi orqada, kichigi oldinda */
-const duo = (bg, big, small) => ({
+export const duo = (bg, big, small) => ({
   bg,
   person: true,
   build: (g) => {
@@ -1606,14 +1636,14 @@ const duo = (bg, big, small) => ({
   },
 });
 
-const table = (g, c = '#c98247') => {
+export const table = (g, c = '#c98247') => {
   add(g, box(2.3, 0.14, 1.3, 0.06), c, [0, 0.55, 0]);
   add(g, box(2.0, 0.2, 1.05, 0.04), '#a9652f', [0, 0.42, 0]);
   [-1, 1].forEach((x) =>
     [-1, 1].forEach((z) => add(g, cyl(0.09, 0.065, 1.2, 0.03), c, [x * 0.98, -0.2, z * 0.5]))
   );
 };
-const bag = (g) => {
+export const bag = (g) => {
   const m = mat('#2f7de0', { rough: 0.5 });
   add(g, box(2.1, 1.15, 0.95, 0.34), m);
   add(g, box(1.1, 0.6, 0.16, 0.08), '#2465bd', [0, -0.18, 0.47]);
@@ -1637,14 +1667,14 @@ const bag = (g) => {
     );
   });
 };
-const tome = (g) => {
+export const tome = (g) => {
   add(g, box(1.35, 1.8, 0.34, 0.03), '#fffaf0', [0.05, 0, 0]);
   [-1, 1].forEach((s) => add(g, box(1.5, 1.95, 0.07, 0.03), '#e8413c', [0, 0, s * 0.2]));
   add(g, box(0.09, 1.95, 0.46, 0.04), '#c22f2b', [-0.73, 0, 0]);
   add(g, box(0.9, 0.34, 0.03, 0.02), '#ffd23f', [0.02, 0.45, 0.24]);
   add(g, box(0.6, 0.07, 0.03, 0.02), '#fff', [0.02, 0.08, 0.24]);
 };
-const pen = (g) => {
+export const pen = (g) => {
   add(g, cyl(0.15, 0.15, 1.7, 0.03), mat('#2f6be0', { rough: 0.25, clear: 0.9 }));
   add(g, cyl(0.155, 0.155, 0.12, 0.03), gold(), [0, -0.75, 0]);
   add(g, cyl(0.14, 0.03, 0.36, 0.01), steel(), [0, -1.0, 0]);
@@ -2007,9 +2037,9 @@ Object.assign(S, {
 
 // ---------------------------------------------------------------------- 4-hafta: fe'llar, vaqt va ish
 
-const white = () => mat('#ffffff', { rough: 0.35, clear: 0.6 });
+export const white = () => mat('#ffffff', { rough: 0.35, clear: 0.6 });
 /** Qahramon yonidagi pufak: gap yoki o'y */
-const bubble = (g, draw, thought) => {
+export const bubble = (g, draw, thought) => {
   const b = group(g, [0.62, 0.72, 0.1]);
   add(b, sph(0.44), white(), [0, 0, 0], [0, 0, 0], [1.15, 0.85, 0.3]);
   if (thought) {
@@ -2031,17 +2061,17 @@ const bubble = (g, draw, thought) => {
     );
   draw(b);
 };
-const plate = (g, r = 1.15) => {
+export const plate = (g, r = 1.15) => {
   add(g, cyl(r, r * 0.72, 0.14, 0.06), white());
   add(g, tor(r * 0.93, 0.05), '#8fd0ff', [0, 0.07, 0], [PI / 2, 0, 0]);
 };
-const fork = (g, p, r) => {
+export const fork = (g, p, r) => {
   const n = group(g, p, r);
   add(n, box(0.07, 0.05, 1.0, 0.02), steel(), [0, 0, 0.3]);
   add(n, box(0.26, 0.05, 0.12, 0.02), steel(), [0, 0, -0.24]);
   [-0.095, 0, 0.095].forEach((x) => add(n, box(0.045, 0.05, 0.36, 0.02), steel(), [x, 0, -0.44]));
 };
-const apple = (g, p, s = 1) => {
+export const apple = (g, p, s = 1) => {
   const n = group(g, p, [0, 0, 0], s);
   add(
     n,
@@ -2054,13 +2084,13 @@ const apple = (g, p, s = 1) => {
   add(n, cap(0.025, 0.14), '#7b4a2b', [0.02, 0.4, 0], [0, 0, -0.2]);
   add(n, sph(0.1), '#3dba6f', [0.13, 0.43, 0], [0, 0, 0.5], [1.4, 0.4, 0.7]);
 };
-const calendar = (g, draw) => {
+export const calendar = (g, draw) => {
   add(g, box(2.1, 2.0, 0.22, 0.12), white());
   add(g, box(2.12, 0.5, 0.26, 0.1), '#ef4f5f', [0, 0.78, 0]);
   [-0.6, 0.6].forEach((x) => add(g, tor(0.13, 0.045), steel(), [x, 1.04, 0], [0, PI / 2, 0]));
   for (let i = 0; i < 7; i++) draw(g, i, [-0.78 + (i % 4) * 0.52, i < 4 ? 0.2 : -0.45, 0.13]);
 };
-const tick = (g, c, p, s) =>
+export const tick = (g, c, p, s) =>
   add(
     g,
     poly(
@@ -2081,7 +2111,7 @@ const tick = (g, c, p, s) =>
     s
   );
 
-const SVETA = {
+export const SVETA = {
   gender: 'f',
   hair: '#6b3a24',
   style: 'bun',
@@ -2677,13 +2707,13 @@ Object.assign(S, {
 
 // ---------------------------------------------------------------------- Haftalik nishonlar
 
-const heart = (s) => {
+export const heart = (s) => {
   s.moveTo(0, -0.8);
   s.bezierCurveTo(-1.5, 0.1, -0.9, 1.15, 0, 0.45);
   s.bezierCurveTo(0.9, 1.15, 1.5, 0.1, 0, -0.8);
 };
 
-const letters = (g) => {
+export const letters = (g) => {
   [
     ['А', '#ef4f5f', -0.62, 0.12],
     ['Я', '#3f8cff', 0.62, -0.12],
@@ -2693,7 +2723,7 @@ const letters = (g) => {
     label(b, text, 0.9, 0.9, { size: 0.95 }, [0, 0, 0.26]);
   });
 };
-const speech = (g) => {
+export const speech = (g) => {
   const bubble = (p, color, side) => {
     const b = group(g, p);
     add(b, box(1.5, 0.95, 0.3, 0.3), color);
@@ -2717,7 +2747,7 @@ const speech = (g) => {
   const b = bubble([0.35, -0.4, 0.3], '#22b573', 1);
   [-0.36, 0, 0.36].forEach((x) => add(b, sph(0.11), '#fff', [x, 0, 0.17]));
 };
-const family = (g) => {
+export const family = (g) => {
   add(g, ext(heart, 0.3, 0.16), mat('#ff4d67', { rough: 0.25, clear: 0.9 }));
   add(
     g,
@@ -2728,7 +2758,7 @@ const family = (g) => {
     0.45
   );
 };
-const clock = (g) => {
+export const clock = (g) => {
   add(g, cyl(1, 1, 0.3, 0.1), '#ef4f5f', [0, 0, 0], [PI / 2, 0, 0]);
   add(g, cyl(0.8, 0.8, 0.1, 0.04), '#fffaf0', [0, 0, 0.14], [PI / 2, 0, 0]);
   for (let i = 0; i < 12; i++) {
@@ -2740,7 +2770,7 @@ const clock = (g) => {
   add(g, sph(0.09), gold(), [0, 0, 0.27]);
   [-1, 1].forEach((s) => add(g, sph(0.3), gold(), [s * 0.72, 0.88, 0], [0, 0, 0], [1, 0.8, 0.7]));
 };
-const pot = (g) => {
+export const pot = (g) => {
   add(
     g,
     turn([
@@ -2758,14 +2788,14 @@ const pot = (g) => {
   add(g, sph(0.13), gold(), [0, 0.84, 0]);
   [-1, 1].forEach((s) => add(g, tor(0.2, 0.07), '#2f6fd6', [s * 0.98, 0.1, 0]));
 };
-const bell = (g) => {
+export const bell = (g) => {
   add(g, cyl(1, 1.05, 0.22, 0.08), '#7a4a2b', [0, -0.55, 0]);
   add(g, sph(0.88, 0, PI * 2, 0, PI / 2), gold(), [0, -0.42, 0], [0, 0, 0], [1, 1.05, 1]);
   add(g, tor(0.88, 0.07), gold(), [0, -0.4, 0], [PI / 2, 0, 0]);
   add(g, cyl(0.12, 0.12, 0.24, 0.04), '#c3cad6', [0, 0.58, 0]);
   add(g, sph(0.17), '#ef4f5f', [0, 0.74, 0], [0, 0, 0], [1, 0.7, 1]);
 };
-const weather = (g) => {
+export const weather = (g) => {
   add(g, sph(0.62), mat('#ffc62e', { rough: 0.3, clear: 0.7, glow: 0.15 }), [0.3, 0.32, 0]);
   for (let i = 0; i < 10; i++) {
     const a = (i * PI) / 5;
@@ -2785,7 +2815,7 @@ const weather = (g) => {
     [0.6, -0.52, 0.28],
   ].forEach(([x, y, r]) => add(g, sph(r), w, [x, y, 0.5]));
 };
-const trophy = (g) => {
+export const trophy = (g) => {
   add(
     g,
     turn([
@@ -2804,12 +2834,12 @@ const trophy = (g) => {
   add(g, cyl(0.45, 0.52, 0.28, 0.06), '#7a4a2b', [0, -0.8, 0]);
   star(g, 0, 0.42, 0.74, 0.3, '#ef4f5f');
 };
-const scene = (name) => (g) => {
+export const scene = (name) => (g) => {
   S[name].build(group(g, [0, 0, 0], [S[name].tilt ?? 0.24, S[name].spin ?? 0, 0]));
 };
 
 /** Medal: lentasi, oltin gardishi va o'rtasida haftaning belgisi */
-const medal = (color, ribbon, emblem) => ({
+export const medal = (color, ribbon, emblem) => ({
   bg: sun,
   tilt: 0.05,
   fit: 2.3,

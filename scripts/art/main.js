@@ -1,10 +1,17 @@
 import { S } from './scenes.js';
 import { shot } from './kit.js';
+import { WEEK_5 } from './week-5.js';
+import { WEEK_6 } from './week-6.js';
+import { WEEK_7 } from './week-7.js';
+import { WEEK_8 } from './week-8.js';
 
 /** Saytda eng kattasi 140px ko'rinadi, telefon ekrani uchun zaxirasi bilan */
 const SIZE = 320;
 
-const names = Object.keys(S);
+const WEEKS = { 5: WEEK_5, 6: WEEK_6, 7: WEEK_7, 8: WEEK_8 };
+const week = new URLSearchParams(location.search).get('week');
+const scenes = week ? WEEKS[week] : Object.assign({}, S, ...Object.values(WEEKS));
+const names = Object.keys(scenes);
 document.body.style.cssText = 'margin:12px;display:flex;flex-wrap:wrap;gap:12px';
 
 for (const name of names) {
@@ -13,7 +20,7 @@ for (const name of names) {
   canvas.height = SIZE;
   const context = canvas.getContext('2d');
   context.imageSmoothingQuality = 'high';
-  context.drawImage(shot(S[name]), 0, 0, SIZE, SIZE);
+  context.drawImage(shot(scenes[name]), 0, 0, SIZE, SIZE);
   canvas.style.cssText = 'width:198px;border-radius:36px';
   document.body.append(canvas);
   const file = await new Promise((resolve) => canvas.toBlob(resolve, 'image/webp', 0.84));
