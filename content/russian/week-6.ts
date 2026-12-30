@@ -1,11 +1,13 @@
 import type { CourseContent } from '../../src/server/content/format';
 
-import { line, pick, word, typed } from './helpers';
+import { drill } from './drill';
+import { build } from './build';
+import { picture } from './pictures';
+import { line, pick, word, typed, phrase } from './helpers';
 
 // ----------------------------------------------------------------------
 
-const SELF_TEST =
-  "O'zbekchasini o'qing → **ovoz chiqarib** ruschasini ayting → keyin javobni ochib, tinglang.";
+const BUILD = "So'zlarni to'g'ri tartibda bosing. Diqqat: ortiqcha so'z ham bor.";
 
 export const week6: CourseContent['modules'][number] = {
   slug: 'h06-uy-va-xona',
@@ -174,7 +176,7 @@ Sifat gap oxirida ham turadi: «Ко́мната **но́вая**» — Xona yan
         {
           type: 'quiz',
           title: "Oxirini to'g'ri qo'ying",
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               pick('… кварти́ра', ['большо́й', 'больша́я', 'большо́е'], 1, 'кварти́ра — она́ → -ая.'),
@@ -187,35 +189,48 @@ Sifat gap oxirida ham turadi: «Ко́мната **но́вая**» — Xona yan
           },
         },
         {
-          type: 'words',
-          title: 'Talaffuz: qarama-qarshi juftlar',
-          minutes: 4,
-          body: 'Har juftni bir nafasda ayting. Sifat oxiri kuchsiz: «но́вая» — "novaya", «но́вое» — "novaye".',
-          data: {
-            words: [
-              word('но́вый и ста́рый', 'yangi va eski'),
-              word('большо́й и ма́ленький', 'katta va kichkina'),
-              word('хоро́ший и плохо́й', 'yaxshi va yomon'),
-              word('чи́стый и гря́зный', 'toza va iflos'),
-            ],
-          },
+          type: 'drill',
+          title: 'Quloq mashqi: sifatning oxiri',
+          minutes: 2,
+          body: 'Sifat oxiri kuchsiz aytiladi: «но́вый» — "noviy", «но́вая» — "novaya", «но́вое» — "novaye". Yonidagi so\'z ham yordam beradi.',
+          data: drill('но́вый но́вая но́вое но́вые большо́й больша́я большо́е больши́е', [
+            ['но́вый дом', 'но́вый но́вая но́вое', 'но́вый'],
+            ['но́вая ко́мната', 'но́вый но́вая но́вое', 'но́вая'],
+            ['ста́рые ве́щи', 'ста́рый ста́рая ста́рые', 'ста́рые'],
+            ['больша́я', 'большо́й больша́я большо́е', 'больша́я'],
+            ['большо́й', 'большо́й больша́я большо́е', 'большо́й'],
+            ['плохо́й телефо́н', 'хоро́ший плохо́й', 'плохо́й'],
+            ['чи́стое окно́', 'чи́стый чи́стая чи́стое', 'чи́стое'],
+          ]),
         },
         {
-          type: 'words',
-          title: "Avval o'zingiz ayting",
-          minutes: 5,
-          body: SELF_TEST,
-          data: {
-            hide: 'ru',
-            words: [
-              word('Кака́я у вас ко́мната?', 'Xonangiz qanday?'),
-              word('Ма́ленькая, но чи́стая.', 'Kichkina, lekin toza.'),
-              word('У меня́ но́вая рабо́та.', 'Yangi ishim bor.'),
-              word('Э́то плохо́й телефо́н.', 'Bu yomon telefon.'),
-              word('Ташке́нт — большо́й и краси́вый го́род.', 'Toshkent — katta va chiroyli shahar.'),
-              word('Стол гря́зный. Извини́те!', 'Stol iflos. Kechirasiz!'),
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: `${BUILD} Sifatning oxiriga qarang.`,
+          data: build([
+            ['Xona kichkina, lekin toza.', 'Ко́мната ма́ленькая, но чи́стая.', { extra: 'чи́стый' }],
+            [
+              'Yangi ishim bor.',
+              'У меня́ но́вая рабо́та.',
+              { extra: 'но́вый', also: ['Но́вая рабо́та у меня́.'] },
             ],
-          },
+            [
+              'Bizda katta deraza bor.',
+              'У нас большо́е окно́.',
+              { extra: 'больша́я', also: ['Большо́е окно́ у нас.'] },
+            ],
+            [
+              'Bu — eski, lekin chiroyli uy.',
+              'Э́то ста́рый, но краси́вый дом.',
+              { extra: 'краси́вое' },
+            ],
+            [
+              'Bu qanday shahar?',
+              'Како́й э́то го́род?',
+              { extra: 'кака́я', also: ['Э́то како́й го́род?'] },
+            ],
+          ]),
         },
         {
           type: 'quiz',
@@ -242,6 +257,29 @@ Sifat gap oxirida ham turadi: «Ко́мната **но́вая**» — Xona yan
               pick('… у вас маши́на?', ['Кака́я', 'Како́й', 'Како́е'], 0, 'маши́на — она́.'),
               typed('(хоро́ший) … по́вар', 'хоро́ший', "по́вар — он, shakl o'zgarmaydi."),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 5,
+          data: {
+            copy: [
+              phrase('но́вый дом', 'yangi uy'),
+              phrase('но́вая ко́мната', 'yangi xona'),
+              phrase('но́вое окно́', 'yangi deraza'),
+              phrase('но́вые ве́щи', 'yangi narsalar'),
+              phrase('ма́ленький', 'kichkina'),
+            ],
+            dictation: [
+              phrase('Кака́я э́то ко́мната?', 'Bu qanday xona?'),
+              phrase('Она́ больша́я и чи́стая.', 'U katta va toza.'),
+              phrase('Мой телефо́н ста́рый, но хоро́ший.', 'Telefonim eski, lekin yaxshi.'),
+            ],
+            own: {
+              task: "Uchta narsangizni tasvirlang: telefon, xona, ko'cha. Kamida bittasida «но» bo'lsin.",
+              sample: 'Мой телефо́н но́вый. Моя́ ко́мната ма́ленькая, но чи́стая. На́ша у́лица краси́вая.',
+            },
           },
         },
         {
@@ -425,7 +463,7 @@ Sifat gap oxirida ham turadi: «Ко́мната **но́вая**» — Xona yan
         {
           type: 'quiz',
           title: 'Tinglang: qaysi xona?',
-          minutes: 6,
+          minutes: 5,
           body: `Uchta xona bor. Avval tasvirlarni o'qing, keyin tinglang va qaysi xona ekanini toping.
 
 - **A xona:** katta karavot, yangi shkaf, kichkina deraza
@@ -472,38 +510,67 @@ Sifat gap oxirida ham turadi: «Ко́мната **но́вая**» — Xona yan
           },
         },
         {
-          type: 'words',
-          title: 'Talaffuz: «istol» emas, «стол»',
-          minutes: 4,
+          type: 'drill',
+          title: 'Quloq mashqi: «istol» emas, «стол»',
+          minutes: 2,
           body: `O'zbekchada so'z boshida ikki undosh kam uchraydi, shuning uchun og'iz o'zi unli qo'shib yuboradi: "istol", "ishkaf", "divir". Ruslar buni darhol sezadi.
 
-**Mashq:** «ссс…» deb cho'zing va to'xtamay «тол» deng: ссс-тол.`,
-          data: {
-            words: [
-              word('стол', 'stol ("istol" emas)'),
-              word('стул', 'stul'),
-              word('шкаф', 'shkaf ("ishkaf" emas)'),
-              word('дверь', 'eshik ("diver" emas)'),
-              word('свет', 'chiroq ("sivet" emas)'),
-              word('плита́', 'plita'),
-              word('крова́ть', 'karavot'),
-            ],
-          },
+**Mashq:** «ссс…» deb cho'zing va to'xtamay «тол» deng: ссс-тол. Avval so'zlarni ayting, keyin eshitib toping.`,
+          data: drill('стол стул шкаф дверь свет плита́ крова́ть', [
+            ['стол', 'стол стул', 'стол'],
+            ['стул', 'стол стул', 'стул'],
+            ['свет', 'свет цвет', 'свет'],
+            ['Где дверь?', 'две дверь', 'дверь'],
+            ['Крова́ть больша́я.', 'крова́ть кварти́ра', 'крова́ть'],
+            ['Здесь есть душ?', 'душ муж', 'душ'],
+          ]),
         },
         {
-          type: 'exercise',
-          title: 'Gapiring: mening xonam',
-          minutes: 5,
-          body: `O'rningizdan turmasdan atrofga qarang va **6 ta gap** ayting:
-
-1. Xonada nima bor (3 ta narsa): «В ко́мнате есть…»
-2. Bittasi qanday: «Стол но́вый.»
-3. Bittasi qayerda: «Окно́ сле́ва.»
-4. Muzlatkich qayerda?
-5. Xona katta-kichikmi?
-6. Xona tozami? (Rostini ayting!)
-
-**Namuna:** «В ко́мнате есть стол, стул и дива́н. Дива́н ста́рый. Окно́ спра́ва. Холоди́льник на ку́хне. Ко́мната ма́ленькая, но чи́стая.»`,
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: `${BUILD} Kerak bo'lsa, avval xonani ko'z oldingizga keltiring.`,
+          data: build([
+            [
+              'Xonada karavot va shkaf bor.',
+              'В ко́мнате есть крова́ть и шкаф.',
+              {
+                extra: 'ко́мната',
+                also: [
+                  'В ко́мнате есть шкаф и крова́ть.',
+                  'Есть в ко́мнате крова́ть и шкаф.',
+                  'Есть в ко́мнате шкаф и крова́ть.',
+                ],
+              },
+            ],
+            [
+              'Muzlatkich oshxonada.',
+              'Холоди́льник на ку́хне.',
+              { extra: 'ку́хня', also: ['На ку́хне холоди́льник.'] },
+            ],
+            ['Divan eski, lekin yaxshi.', 'Дива́н ста́рый, но хоро́ший.', { extra: 'хоро́шая' }],
+            [
+              'Narsalarim shkafda.',
+              'Мои́ ве́щи в шкафу́.',
+              { extra: 'шкаф', also: ['В шкафу́ мои́ ве́щи.'] },
+            ],
+            [
+              "Eshik o'ngda, deraza esa chapda.",
+              'Дверь спра́ва, а окно́ сле́ва.',
+              {
+                extra: 'на',
+                also: [
+                  'Окно́ сле́ва, а дверь спра́ва.',
+                  'Спра́ва дверь, а сле́ва окно́.',
+                  'Сле́ва окно́, а спра́ва дверь.',
+                  'Дверь спра́ва, а сле́ва окно́.',
+                  'Спра́ва дверь, а окно́ сле́ва.',
+                  'Окно́ сле́ва, а спра́ва дверь.',
+                  'Сле́ва окно́, а дверь спра́ва.',
+                ],
+              },
+            ],
+          ]),
         },
         {
           type: 'quiz',
@@ -542,6 +609,31 @@ Sifat gap oxirida ham turadi: «Ко́мната **но́вая**» — Xona yan
           },
         },
         {
+          type: 'notebook',
+          title: 'Bugungi yozuv: mening xonam',
+          minutes: 5,
+          body: "Yozib bo'lgach, uchinchi topshiriqdagi gaplarni atrofga qarab **ovoz chiqarib** ham ayting.",
+          data: {
+            copy: [
+              phrase('крова́ть', 'karavot'),
+              phrase('холоди́льник', 'muzlatkich'),
+              phrase('дива́н', 'divan'),
+              phrase('в шкафу́', 'shkafda'),
+              phrase('в ва́нной', 'vannaxonada'),
+            ],
+            dictation: [
+              phrase('Что есть в ко́мнате?', 'Xonada nimalar bor?'),
+              phrase('Там стол и стул.', 'U yerda stol va stul bor.'),
+              phrase('Дверь спра́ва.', "Eshik o'ngda."),
+            ],
+            own: {
+              task: "Xonangiz haqida to'rtta gap yozing: nima bor, bittasi qanday, bittasi qayerda, xona tozami. (Rostini yozing!)",
+              sample:
+                'В ко́мнате есть стол, стул и дива́н. Дива́н ста́рый. Окно́ спра́ва. Ко́мната ма́ленькая, но чи́стая.',
+            },
+          },
+        },
+        {
           type: 'exercise',
           title: 'Bugun men…',
           minutes: 1,
@@ -564,7 +656,10 @@ Sifat gap oxirida ham turadi: «Ко́мната **но́вая**» — Xona yan
           minutes: 5,
           data: {
             questions: [
-              pick('"Eshik"', ['дверь', 'душ', 'дива́н'], 0, 'дверь — eshik.'),
+              {
+                ...pick('Bu nima?', ['дверь', 'душ', 'дива́н'], 0, 'дверь — eshik.'),
+                image: picture('dver'),
+              },
               typed('Суп на … . (плита́)', 'плите́', '-а → -е.'),
               typed('(ста́рый) … шкаф', 'ста́рый', 'шкаф — он.'),
               pick(
@@ -582,7 +677,7 @@ Sifat gap oxirida ham turadi: «Ко́мната **но́вая**» — Xona yan
         {
           type: 'quiz',
           title: "O'zingiz toping: «bu» ning shakllari",
-          minutes: 5,
+          minutes: 3,
           body: `O'zbekchada "bu" bitta. Ruschada nechta? Qarang:
 
 - **э́тот** дом, **э́тот** шкаф
@@ -612,7 +707,7 @@ Sifat gap oxirida ham turadi: «Ко́мната **но́вая**» — Xona yan
         {
           type: 'grammar',
           title: 'Э́тот, э́та, э́то, э́ти va «нет све́та»',
-          minutes: 7,
+          minutes: 6,
           core: true,
           body: `| Kim | Bu | Anavi |
 |---|---|---|
@@ -650,7 +745,7 @@ Sifat gap oxirida ham turadi: «Ко́мната **но́вая**» — Xona yan
         {
           type: 'words',
           title: "Yangi so'zlar: xonadagi muammolar",
-          minutes: 6,
+          minutes: 5,
           core: true,
           data: {
             vocab: true,
@@ -745,7 +840,7 @@ Sifat gap oxirida ham turadi: «Ко́мната **но́вая**» — Xona yan
         {
           type: 'quiz',
           title: 'Muammoni ayting',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               pick(
@@ -755,6 +850,15 @@ Sifat gap oxirida ham turadi: «Ко́мната **но́вая**» — Xona yan
                 'холо́дная — sovuq.'
               ),
               typed('Интерне́т не … .', 'рабо́тает', 'он → рабо́тает.'),
+              {
+                ...pick(
+                  'Telefon quvvat olmayapti. Nima ishlamaydi?',
+                  ['Розе́тка не рабо́тает.', 'Душ не рабо́тает.', 'Плита́ не рабо́тает.'],
+                  0,
+                  'розе́тка — rozetka.'
+                ),
+                image: picture('rozetka'),
+              },
               pick(
                 "Birdan qorong'i bo'ldi:",
                 ['Нет воды́.', 'Нет све́та.', 'Нет интерне́та.'],
@@ -777,25 +881,53 @@ Sifat gap oxirida ham turadi: «Ко́мната **но́вая**» — Xona yan
           },
         },
         {
-          type: 'words',
-          title: "Avval o'zingiz ayting",
-          minutes: 4,
-          body: SELF_TEST,
-          data: {
-            hide: 'ru',
-            words: [
-              word('Извини́те, душ не рабо́тает.', 'Kechirasiz, dush ishlamayapti.'),
-              word('Нет горя́чей воды́.', "Issiq suv yo'q. (tayyor ibora)"),
-              word('Э́то полоте́нце гря́зное.', 'Bu sochiq iflos.'),
-              word('Где здесь розе́тка?', 'Bu yerda rozetka qayerda?'),
-              word('Э́тот стул плохо́й, а тот хоро́ший.', 'Bu stul yomon, anavisi esa yaxshi.'),
+          type: 'drill',
+          title: 'Quloq mashqi: э́тот, э́та, э́то, э́ти',
+          minutes: 2,
+          body: 'Oxiri kuchsiz: «э́то» — "eta", «э́та» ham "eta" bo\'lib eshitiladi! Ularni yonidagi so\'z ajratadi. «Э́тот» va «э́ти» ning oxiri esa aniq.',
+          data: drill('э́тот э́та э́то э́ти тот та те', [
+            ['э́тот дом', 'э́тот э́та э́ти', 'э́тот'],
+            ['э́ти ключи́', 'э́тот э́та э́ти', 'э́ти'],
+            ['э́та ко́мната', 'э́тот э́та э́ти', 'э́та'],
+            ['тот шкаф', 'э́тот тот', 'тот'],
+            ['э́тот стул', 'э́тот тот', 'э́тот'],
+            ['Та розе́тка рабо́тает.', 'тот та те', 'та'],
+            ['горя́чий чай', 'горя́чий холо́дный', 'горя́чий'],
+          ]),
+        },
+        {
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: BUILD,
+          data: build([
+            [
+              'Bu rozetka ishlamayapti.',
+              'Э́та розе́тка не рабо́тает.',
+              { extra: 'э́тот', also: ['Не рабо́тает э́та розе́тка.'] },
             ],
-          },
+            ['Anavi shkaf yangi.', 'Тот шкаф но́вый.', { extra: 'та' }],
+            [
+              'Bu kalitlar siznikimi?',
+              'Э́ти ключи́ ва́ши?',
+              { extra: 'ваш', also: ['Ва́ши э́ти ключи́?'] },
+            ],
+            [
+              'Kechirasiz, suv sovuq.',
+              'Извини́те, вода́ холо́дная.',
+              { extra: 'холо́дный', also: ['Вода́ холо́дная, извини́те.'] },
+            ],
+            [
+              "Nega internet yo'q?",
+              'Почему́ нет интерне́та?',
+              { extra: 'интерне́т', also: ['Почему́ интерне́та нет?'] },
+            ],
+          ]),
         },
         {
           type: 'quiz',
           title: 'Yakuniy test',
-          minutes: 5,
+          minutes: 4,
           core: true,
           data: {
             questions: [
@@ -821,6 +953,29 @@ Sifat gap oxirida ham turadi: «Ко́мната **но́вая**» — Xona yan
               ),
               pick('… ве́щи мои́.', ['Э́то', 'Э́ти', 'Э́та'], 1, "ве́щи — ko'plik."),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 5,
+          data: {
+            copy: [
+              phrase('э́тот стул', 'bu stul'),
+              phrase('э́та дверь', 'bu eshik'),
+              phrase('э́то мы́ло', 'bu sovun'),
+              phrase('э́ти ве́щи', 'bu narsalar'),
+              phrase('полоте́нце', 'sochiq'),
+            ],
+            dictation: [
+              phrase('Интерне́т не рабо́тает.', 'Internet ishlamayapti.'),
+              phrase('Извини́те, нет воды́.', "Kechirasiz, suv yo'q."),
+              phrase('Како́й у вас паро́ль?', 'Parolingiz qanday?'),
+            ],
+            own: {
+              task: 'Mehmonxonadasiz va ikkita narsa buzuq. Qabulxonaga qisqa xabar yozing.',
+              sample: 'Здра́вствуйте! Мой но́мер — пять. Извини́те, душ не рабо́тает. И нет све́та!',
+            },
           },
         },
         {
@@ -883,7 +1038,7 @@ Sifat gap oxirida ham turadi: «Ко́мната **но́вая**» — Xona yan
         {
           type: 'words',
           title: "Yangi so'zlar: katta sonlar",
-          minutes: 6,
+          minutes: 5,
           core: true,
           body: `Naqshni toping: **пять** + деся́т, **шесть** + деся́т… Faqat 40 va 90 boshqacha.`,
           data: {
@@ -908,7 +1063,7 @@ Sifat gap oxirida ham turadi: «Ко́мната **но́вая**» — Xona yan
         {
           type: 'grammar',
           title: 'Sonlarni qurish: сто пятьдеся́т шесть',
-          minutes: 6,
+          minutes: 5,
           body: `Xuddi o'zbekchadagidek: kattadan kichikka, hech qanday bog'lovchisiz.
 
 | Son | Ruscha | O'zbekcha |
@@ -940,7 +1095,7 @@ Sifat gap oxirida ham turadi: «Ко́мната **но́вая**» — Xona yan
         {
           type: 'quiz',
           title: 'Quloq mashqi: qaysi son?',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               typed(
@@ -968,9 +1123,27 @@ Sifat gap oxirida ham turadi: «Ко́мната **но́вая**» — Xona yan
           },
         },
         {
+          type: 'drill',
+          title: 'Adashtirmang: 15 yoki 50?',
+          minutes: 2,
+          body: "Narxda eng xavfli juftlar. Urg'uga quloq soling: пят**на́**дцать — 15, пятьдес**я́т** — 50.",
+          data: drill(
+            'пятна́дцать пятьдеся́т шестна́дцать шестьдеся́т семна́дцать се́мьдесят девятна́дцать девяно́сто',
+            [
+              ['пятьдеся́т', '15 50', '50'],
+              ['пятна́дцать', '15 50', '15'],
+              ['шестьдеся́т', '16 60 70', '60'],
+              ['се́мьдесят', '17 60 70', '70'],
+              ['девяно́сто', '9 19 90', '90'],
+              ['во́семьдесят', '18 80', '80'],
+              ['сто двена́дцать', '112 120', '112'],
+            ]
+          ),
+        },
+        {
           type: 'dialog',
           title: '29-epizod: «Тридцать долларов»',
-          minutes: 8,
+          minutes: 7,
           core: true,
           body: `Oshxonada Dima va Jasur telefondan ijara e'lonlarini o'qishyapti.
 
@@ -1045,7 +1218,7 @@ Sifat gap oxirida ham turadi: «Ко́мната **но́вая**» — Xona yan
         {
           type: 'exercise',
           title: "O'qing: uchta e'lon",
-          minutes: 5,
+          minutes: 2,
           body: `Lug'atsiz o'qing va solishtiring.
 
 > **№1. Комната.** Маленькая, чистая. Кровать, шкаф. Рядом метро. Кухня большая. **80 долларов.**
@@ -1054,11 +1227,41 @@ Sifat gap oxirida ham turadi: «Ко́мната **но́вая**» — Xona yan
 >
 > **№3. Комната в центре.** Старый дом. Диван, стол. Горячая вода — иногда. **45 долларов.**
 
-**Savollar:** 1) Eng arzoni qaysi va unda nima muammo? 2) Internet qayerda bor? 3) Metroga eng yaqini qaysi?
-
-**Javoblar:** 1) №3, issiq suv ba'zan bo'ladi. 2) №2 da. 3) №1.
-
-Endi narxlarni **ovoz chiqarib** ayting: 80, 190, 45. Qaysi birini tanlardingiz va nega? «Потому́ что…»`,
+Narxlarni **ovoz chiqarib** ayting: 80, 190, 45. Qaysi birini tanlardingiz va nega? «Потому́ что…»`,
+        },
+        {
+          type: 'quiz',
+          title: "E'lonlarni tushundingizmi?",
+          minutes: 3,
+          body: "E'lonlarga qaytib qarasangiz ham bo'ladi: hayotda ham shunday tanlaymiz.",
+          data: {
+            questions: [
+              pick(
+                'Eng arzon xonada nima muammo?',
+                ["issiq suv ba'zan bo'ladi", "divan yo'q", 'metro uzoq'],
+                0,
+                'Горя́чая вода́ — иногда́.'
+              ),
+              pick(
+                'Internet qaysi joyda bor?',
+                ['80 dollarlik xonada', '190 dollarlik kvartirada', '45 dollarlik xonada'],
+                1,
+                'Холоди́льник, плита́, интерне́т.'
+              ),
+              typed(
+                'Metroga yaqin xona necha dollar? Raqam bilan yozing.',
+                ['80', 'во́семьдесят'],
+                'Ря́дом метро́.'
+              ),
+              pick(
+                'Qaysi narxni eshitdingiz?',
+                ['45', '80', '190'],
+                2,
+                'сто девяно́сто — 190.',
+                'Сто девяно́сто до́лларов.'
+              ),
+            ],
+          },
         },
         {
           type: 'video',
@@ -1067,28 +1270,49 @@ Endi narxlarni **ovoz chiqarib** ayting: 80, 190, 45. Qaysi birini tanlardingiz 
           sourceName: 'Learn Russian with a Story',
           body: `Vanya va buvisi halqa otish o'ynashyapti. Kim birinchi 100 ochko (**очко́в** — ochko) yig'adi? 7 daqiqa, 20 dan 100 gacha hamma o'nliklar bor.
 
-Javob: buvisi! 60 + 40 = 100.`,
+Vazifa: har otishdan keyin ochkoni ruscha ayting. Oxirgi ikki sonni qo'shsangiz, g'olib ma'lum bo'ladi.`,
         },
         {
-          type: 'words',
-          title: "Avval o'zingiz ayting",
-          minutes: 4,
-          body: SELF_TEST,
-          data: {
-            hide: 'ru',
-            words: [
-              word('Ско́лько сто́ит ко́мната?', 'Xona qancha turadi?'),
-              word('Сто де́сять до́лларов.', "Yuz o'n dollar."),
-              word('Со́рок ты́сяч.', 'Qirq ming.'),
-              word('Э́то до́рого.', 'Bu qimmat.'),
-              word('Повтори́те, пожа́луйста: се́мьдесят?', 'Takrorlang, iltimos: yetmishmi?'),
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: BUILD,
+          data: build([
+            [
+              'Bu xona qancha turadi?',
+              'Ско́лько сто́ит э́та ко́мната?',
+              { extra: 'э́тот', also: ['Ско́лько э́та ко́мната сто́ит?', 'Э́та ко́мната ско́лько сто́ит?'] },
             ],
-          },
+            ['Ellik dollar.', 'Пятьдеся́т до́лларов.', { extra: 'пятна́дцать' }],
+            ['Bir yuz yigirma besh ming.', 'Сто два́дцать пять ты́сяч.', { extra: 'двена́дцать' }],
+            [
+              'Xonada internet bormi?',
+              'В ко́мнате есть интерне́т?',
+              {
+                extra: 'ко́мната',
+                also: [
+                  'Интерне́т в ко́мнате есть?',
+                  'Интерне́т есть в ко́мнате?',
+                  'Есть в ко́мнате интерне́т?',
+                  'Есть интерне́т в ко́мнате?',
+                  'В ко́мнате интерне́т есть?',
+                ],
+              },
+            ],
+            [
+              'Takrorlang, iltimos: yetmishmi?',
+              'Повтори́те, пожа́луйста: се́мьдесят?',
+              {
+                extra: 'семна́дцать',
+                also: ['Пожа́луйста, повтори́те: се́мьдесят?', 'Се́мьдесят? Повтори́те, пожа́луйста.'],
+              },
+            ],
+          ]),
         },
         {
           type: 'quiz',
           title: 'Yakuniy test',
-          minutes: 5,
+          minutes: 4,
           core: true,
           data: {
             questions: [
@@ -1115,6 +1339,31 @@ Javob: buvisi! 60 + 40 = 100.`,
               ),
               pick('«ты́сяча» — bu…', ['yuz', 'ming', 'million'], 1, 'ты́сяча — ming.'),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 4,
+          data: {
+            copy: [
+              phrase('три́дцать', '30'),
+              phrase('со́рок', '40'),
+              phrase('пятьдеся́т', '50'),
+              phrase('девяно́сто', '90'),
+              phrase('сто', '100'),
+              phrase('ты́сяча', '1000'),
+            ],
+            dictation: [
+              phrase('Ско́лько сто́ит су́мка?', 'Sumka qancha turadi?'),
+              phrase('Со́рок пять до́лларов.', 'Qirq besh dollar.'),
+              phrase('Сто три́дцать ты́сяч.', "Bir yuz o'ttiz ming."),
+            ],
+            own: {
+              task: "Uchta narsangizning narxini so'z bilan yozing: ming so'mda yoki dollarda. Oxirida do'stingizdan bitta narx so'rang.",
+              sample:
+                'Мой телефо́н — сто во́семьдесят до́лларов. Кни́га — со́рок ты́сяч. Су́мка — девяно́сто ты́сяч. Ско́лько сто́ит твой телефо́н?',
+            },
           },
         },
         {
@@ -1168,7 +1417,7 @@ Javob: buvisi! 60 + 40 = 100.`,
         {
           type: 'words',
           title: "Yangi so'zlar: ijara",
-          minutes: 6,
+          minutes: 5,
           core: true,
           data: {
             vocab: true,
@@ -1265,7 +1514,7 @@ Javob: buvisi! 60 + 40 = 100.`,
         {
           type: 'grammar',
           title: '«Здесь ти́хо» va «ти́хая ко́мната»',
-          minutes: 5,
+          minutes: 4,
           body: `Bitta ma'no, ikki shakl:
 
 | Narsa qanday? | Umuman qanday? |
@@ -1296,7 +1545,7 @@ Siz buni allaqachon bilasiz: хорошо́, пло́хо, бы́стро, ме�
         {
           type: 'quiz',
           title: 'Tanlang: -о yoki sifat',
-          minutes: 4,
+          minutes: 3,
           data: {
             questions: [
               pick('Здесь о́чень … .', ['ти́хий', 'ти́хо', 'ти́хая'], 1, "Ot yo'q → -о."),
@@ -1313,37 +1562,90 @@ Siz buni allaqachon bilasiz: хорошо́, пло́хо, бы́стро, ме�
           },
         },
         {
-          type: 'exercise',
-          title: "Rolli o'yin: 5 ta savol",
-          minutes: 7,
-          body: `Uy egasiga qo'ng'iroq qilyapsiz. Salomdan keyin **5 ta savol** bering:
-
-1. Xona bo'shmi?
-2. Oyiga qancha turadi?
-3. Internet va issiq suv bormi?
-4. Bu yer tinchmi?
-5. Manzil qanday?
-
-**Javoblar:** 1) Ко́мната свобо́дная? 2) Ско́лько сто́ит в ме́сяц? 3) Интерне́т есть? А горя́чая вода́ есть? 4) Там ти́хо? 5) Како́й у вас а́дрес?
-
-Endi **uy egasi bo'ling** va javob bering: narx, qavat, jihozlar. Bitta "yashirin muammo" qo'shing: kichkina, shovqin yoki muzlatkich vannada!
-
-Suhbatni ovozga yozib oling.`,
+          type: 'drill',
+          title: "Quloq mashqi: qo'shnimi yoki uy egasi?",
+          minutes: 2,
+          body: 'Juftlarning oxiriga quloq soling: сосе́д — сосе́дка, ти́хо — ти́хий. «Сосе́д» oxiridagi «д» jarangsiz: "sasyet".',
+          data: drill('хозя́ин хозя́йка сосе́д сосе́дка ти́хо ти́хий шу́мно удо́бно', [
+            ['Э́то мой сосе́д.', 'сосе́д сосе́дка', 'сосе́д'],
+            ['Моя́ сосе́дка — врач.', 'сосе́д сосе́дка', 'сосе́дка'],
+            ['Где хозя́йка?', 'хозя́ин хозя́йка', 'хозя́йка'],
+            ['Кто здесь хозя́ин?', 'хозя́ин хозя́йка', 'хозя́ин'],
+            ['Здесь ти́хо.', 'ти́хо ти́хий', 'ти́хо'],
+            ['Там шу́мно.', 'шу́мно удо́бно', 'шу́мно'],
+            ['Э́то удо́бно.', 'шу́мно удо́бно', 'удо́бно'],
+          ]),
         },
         {
-          type: 'exercise',
-          title: 'Yozing: uy egasiga xabar',
-          minutes: 4,
-          body: `E'longa javoban qisqa xabar yozing: salom, xona kerakligi, 2 ta savol, rahmat.
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: BUILD,
+          data: build([
+            [
+              'Xona ijaraga olmoqchiman.',
+              'Я хочу́ снять ко́мнату.',
+              { extra: 'ко́мната', also: ['Я хочу́ ко́мнату снять.', 'Ко́мнату я хочу́ снять.'] },
+            ],
+            [
+              'Oyiga qancha turadi?',
+              'Ско́лько сто́ит в ме́сяц?',
+              { extra: 'на', also: ['Ско́лько в ме́сяц сто́ит?'] },
+            ],
+            [
+              'Bu yer tinch va qulay.',
+              'Здесь ти́хо и удо́бно.',
+              {
+                extra: 'ти́хий',
+                also: ['Здесь удо́бно и ти́хо.', 'Ти́хо и удо́бно здесь.', 'Удо́бно и ти́хо здесь.'],
+              },
+            ],
+            ["Qo'shnim — talaba.", 'Мой сосе́д — студе́нт.', { extra: 'моя́' }],
+            [
+              'Kechasi bu yer shovqin.',
+              'Но́чью здесь шу́мно.',
+              {
+                extra: 'шу́мный',
+                also: [
+                  'Здесь но́чью шу́мно.',
+                  'Здесь шу́мно но́чью.',
+                  'Шу́мно здесь но́чью.',
+                  'Но́чью шу́мно здесь.',
+                ],
+              },
+            ],
+          ]),
+        },
+        {
+          type: 'words',
+          title: 'Gapirish: uy egasiga savollar',
+          minutes: 5,
+          body: `Uy egasiga qo'ng'iroq qilyapsiz. O'zbekcha rejaga qarab **ruscha ayting** va ovozingizni yozing. Keyin namunani ochib, solishtiring.
 
-**Namuna:** Здравствуйте! Меня зовут Жасур. Я хочу снять комнату. Сколько стоит в месяц? Интернет есть? Спасибо!
-
-**Tekshiring:** «Я хочу снять комнат**у**» (oxiri -у, tayyor ibora) · savol belgisi · salom va rahmat.`,
+Ikkinchi urinishda **uy egasi bo'ling** va javob bering: narx, qavat, jihozlar. Bitta "yashirin muammo" qo'shing: kichkina, shovqin yoki muzlatkich vannada!`,
+          data: {
+            hide: 'ru',
+            record: true,
+            words: [
+              word(
+                'Здра́вствуйте! Я хочу́ снять ко́мнату.',
+                '1. Salom bering va xona kerakligini ayting'
+              ),
+              word('Ко́мната свобо́дная?', "2. Xona bo'shmi, so'rang"),
+              word('Ско́лько сто́ит в ме́сяц?', "3. Oyiga qancha, so'rang"),
+              word(
+                'Интерне́т есть? А горя́чая вода́ есть?',
+                "4. Internet va issiq suv bormi, so'rang"
+              ),
+              word('Там ти́хо?', "5. U yer tinchmi, so'rang"),
+              word('Како́й у вас а́дрес? Спаси́бо!', "6. Manzilni so'rang va rahmat ayting"),
+            ],
+          },
         },
         {
           type: 'quiz',
           title: 'Yakuniy test',
-          minutes: 5,
+          minutes: 4,
           core: true,
           data: {
             questions: [
@@ -1365,6 +1667,31 @@ Suhbatni ovozga yozib oling.`,
               typed('Я хочу́ снять … . (ко́мната)', 'ко́мнату', 'Tayyor ibora: снять ко́мнату.'),
               pick('«ти́хо» ning teskarisi:', ['удо́бно', 'шу́мно', 'бли́зко'], 1, 'tinch — shovqin.'),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv: uy egasiga xabar',
+          minutes: 5,
+          body: "Uchinchi topshiriqdagi xabarni telefoningizda ham yozib ko'ring. Tekshiring: «снять ко́мнат**у**» — oxiri -у. Savol belgisi, salom va rahmat bormi?",
+          data: {
+            copy: [
+              phrase('хозя́ин', 'uy egasi (erkak)'),
+              phrase('хозя́йка', 'uy egasi (ayol)'),
+              phrase('сосе́д', "qo'shni (erkak)"),
+              phrase('в ме́сяц', 'oyiga'),
+              phrase('свобо́дная ко́мната', "bo'sh xona"),
+            ],
+            dictation: [
+              phrase('Я хочу́ снять ко́мнату.', 'Xona ijaraga olmoqchiman.'),
+              phrase('Здесь о́чень ти́хо.', 'Bu yer juda tinch.'),
+              phrase('Когда́ опла́та?', "To'lov qachon?"),
+            ],
+            own: {
+              task: "E'longa javob yozing: salom, ismingiz, xona kerakligi, 2 ta savol, rahmat.",
+              sample:
+                'Здра́вствуйте! Меня́ зову́т Жасу́р. Я хочу́ снять ко́мнату. Ско́лько сто́ит в ме́сяц? Интерне́т есть? Спаси́бо!',
+            },
           },
         },
         {
@@ -1414,7 +1741,7 @@ Suhbatni ovozga yozib oling.`,
         {
           type: 'words',
           title: "Yangi so'zlar: ranglar",
-          minutes: 4,
+          minutes: 3,
           core: true,
           body: "Rang ham sifat: **кра́сная** су́мка, **кра́сное** окно́. Ko'k uchun oxiri sal boshqacha: си́н**ий**, си́н**яя**, си́н**ее**.",
           data: {
@@ -1431,16 +1758,14 @@ Suhbatni ovozga yozib oling.`,
         {
           type: 'video',
           title: 'Uch qavatli uyda kim yashaydi?',
-          minutes: 12,
+          minutes: 10,
           url: 'https://www.youtube.com/watch?v=VTCTURMJaD8',
           sourceName: 'Comprehensible Russian',
           body: `Rasm bilan, juda sekin. O'tgan haftadagi «на пе́рвом этаже́» va bu haftadagi **ку́хня, ва́нная, дверь, окно́** shu yerda.
 
 Yangi so'zlar rasmdan tushunarli: **спа́льня** — yotoqxona; **гости́ная** — mehmonxona (uy ichida); **балко́н** — balkon; **лю́ди** — odamlar.
 
-**Vazifa.** Kim qaysi qavatda?
-
-Javob: birinchida — bir ayol; ikkinchida — buvi va bobo; uchinchida — qizcha va dadasi.
+**Vazifa.** Kim qaysi qavatda yashaydi? Birinchi qavatni eslab qoling: pastda savol bor.
 
 Uzoq tuyulsa, birinchi 6 daqiqasi yetarli.`,
         },
@@ -1456,9 +1781,9 @@ Qo'shiqda yana ranglar bor, yodlash shart emas: **ора́нжевый** — to'
         {
           type: 'words',
           title: 'Hafta hikoyasi: yangi uy',
-          minutes: 5,
+          minutes: 3,
           core: true,
-          body: "O'qing, tinglang, keyin tarjimani oching. Jasur kimdan shikoyat qilyapti?",
+          body: "O'qing, tinglang, tarjimani faqat tekshirish uchun oching. Keyin pastdagi savollarga matnga qaramasdan javob bering.",
           data: {
             hide: 'uz',
             words: [
@@ -1487,12 +1812,65 @@ Qo'shiqda yana ranglar bor, yodlash shart emas: **ора́нжевый** — to'
           },
         },
         {
+          type: 'quiz',
+          title: 'Tushundingizmi?',
+          minutes: 2,
+          body: 'Birinchi savol — videodan, qolgani hikoyadan.',
+          data: {
+            questions: [
+              pick(
+                'Birinchi qavatda kim yashaydi?',
+                ['buvi va bobo', 'bir ayol', 'qizcha va dadasi'],
+                1,
+                'На пе́рвом этаже́ — bir ayol.'
+              ),
+              pick('Jasurning xonasidagi shkaf qanaqa?', ['oq', 'qora', "ko'k"], 0, 'бе́лый шкаф.'),
+              pick(
+                "Qo'shni kim ekan?",
+                ['Dima', 'Barsik', 'Viktor'],
+                1,
+                'Но́чью гуля́ет на шкафу́ — bu Barsik!'
+              ),
+              pick(
+                'U kunduzi nima qiladi?',
+                ['uxlaydi', 'ishlaydi', "o'ynaydi"],
+                0,
+                'Днём он спит.'
+              ),
+              {
+                ...pick('Bu qaysi rang?', ['кра́сный', 'си́ний', 'зелёный'], 1, "си́ний — ko'k."),
+                image: picture('siniy'),
+              },
+            ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 3,
+          data: {
+            dictation: [
+              phrase('Его́ ко́мната чи́стая.', 'Uning xonasi toza.'),
+              phrase('Э́то бе́лый шкаф.', 'Bu oq shkaf.'),
+              phrase('Чёрный кот спит на дива́не.', 'Qora mushuk divanda uxlayapti.'),
+            ],
+            own: {
+              task: 'Uyingizdagi uchta narsaning rangini yozing.',
+              sample: 'Мой стол бе́лый. На́ша дверь зелёная. Э́то кра́сная су́мка.',
+            },
+          },
+        },
+        {
+          type: 'exercise',
+          title: 'Rolda gapirish: xona qidiramiz',
+          minutes: 2,
+          body: "2-kunni ochib, 27-epizodda «Rolda gapirish» ni bosing va **Jasur** ni tanlang.\n\n1. Birinchi marta matnga qarab ayting.\n2. Ikkinchi marta faqat o'zbekchasiga qarab, hayrat bilan: «В ва́нной?! Почему́?»\n3. Vaqtingiz bo'lsa, uy egasi bo'ling: «Э́то норма́льно!»",
+        },
+        {
           type: 'exercise',
           title: 'Rang ovi',
-          minutes: 4,
-          body: `Uyingizda har rangdan **bittadan narsa** toping va ayting: «Э́то кра́сная су́мка», «Э́тот стул чёрный».
-
-Qizil, ko'k, yashil, oq, qora — beshta gap. Kimdir yoningizda bo'lsa, o'ynang: siz rangni ruscha aytasiz, u 10 soniyada topadi.
+          minutes: 2,
+          body: `Kimdir yoningizda bo'lsa, o'ynang: siz rangni ruscha aytasiz, u 10 soniyada shu rangdagi narsani topadi. Keyin siz aytasiz: «Э́то кра́сная су́мка», «Э́тот стул чёрный».
 
 Bonus: narsani ruscha tasvirlang, u topsin: «Он на ку́хне. Он бе́лый и большо́й.» — «Холоди́льник!»`,
         },
@@ -1510,7 +1888,7 @@ Bonus: narsani ruscha tasvirlang, u topsin: «Он на ку́хне. Он бе�
           title: '6-nazorat: 15 savol',
           minutes: 12,
           core: true,
-          body: `15 tadan 11 ta va undan ko'p to'g'ri javob — hafta o'zlashtirildi. Izoh oxirida qaysi kunni takrorlash kerakligi yozilgan.
+          body: `15 tadan 11 ta va undan ko'p to'g'ri javob — hafta o'zlashtirildi. Xato qilsangiz, natija tagida qaysi kunni takrorlash kerakligi chiqadi.
 
 Bu rasmiy sertifikat emas.`,
           data: {
@@ -1677,21 +2055,44 @@ Bu rasmiy sertifikat emas.`,
           },
         },
         {
+          type: 'words',
+          title: "Gapirish: uy egasiga qo'ng'iroq",
+          minutes: 5,
+          goal: 'life',
+          body: `O'zbekcha rejaga qarab **ruscha ayting** va ovozingizni yozing. Keyin namunani ochib, solishtiring.
+
+**O'zingizni baholang**, har biriga 1 ball: salom va rahmat bor · 3 ta savol berdim · sifat otga mos · so'z boshida unli qo'shmadim («стол», «istol» emas) · 5 soniyadan uzoq to'xtamadim.`,
+          data: {
+            hide: 'ru',
+            record: true,
+            words: [
+              word('Здра́вствуйте! Я хочу́ снять кварти́ру.', '1. Salom va kvartira kerakligi', {
+                voice: 'madina',
+              }),
+              word('Кака́я она́? Больша́я?', '2. U qanaqa, kattami?', { voice: 'madina' }),
+              word('А ме́бель есть?', '3. Mebel bormi?', { voice: 'madina' }),
+              word('Ско́лько сто́ит в ме́сяц?', '4. Oyiga qancha?', { voice: 'madina' }),
+              word('А стира́льная маши́на рабо́тает?', '5. Kir yuvish mashinasi ishlaydimi?', {
+                voice: 'madina',
+              }),
+              word('Поня́тно. Спаси́бо! До свида́ния!', '6. Tushunarli, rahmat, xayr', {
+                voice: 'madina',
+              }),
+            ],
+          },
+        },
+        {
           type: 'exercise',
           title: "Missiya: e'lon va 3 ta savol",
-          minutes: 10,
+          minutes: 5,
           goal: 'life',
           body: `**1-qadam. Haqiqiy e'lon toping.** Ijara e'lonlari saytida yoki Telegram kanalida bitta **ruscha** e'lonni oching. Tanish so'zlarni belgilang: qavat, narx, mebel. Hammasini tushunish shart emas.
 
 E'lon topolmasangiz, yuqoridagi testdagisini oling.
 
-**2-qadam. Uy egasiga 3 ta savol** tayyorlang. Kamida bittasi narx haqida, bittasi buzuq yoki yo'q narsa haqida bo'lsin.
+**2-qadam. Shu e'lon bo'yicha 3 ta savol** o'ylang va ovoz chiqarib ayting. Bittasi narx haqida, bittasi buzuq yoki yo'q narsa haqida bo'lsin.
 
-**3-qadam. Suhbatni ovozga yozib oling:** salom, «Я хочу́ снять ко́мнату», 3 ta savol, rahmat.
-
-> Haqiqiy uy egasiga yozish shart emas. Hech qachon uyni ko'rmasdan pul o'tkazmang.
-
-**O'zingizni baholang**, har biriga 1 ball: salom va rahmat bor · 3 ta savol · sonlar aniq · sifat otga mos · 5 soniyadan uzoq to'xtamadim.`,
+> Haqiqiy uy egasiga yozish shart emas. Hech qachon uyni ko'rmasdan pul o'tkazmang.`,
         },
         // ---------------------------------------------- Ish
         {
@@ -1789,36 +2190,72 @@ E'lon topolmasangiz, yuqoridagi testdagisini oling.
           },
         },
         {
+          type: 'words',
+          title: 'Gapirish: mijoz va usta bilan',
+          minutes: 5,
+          goal: 'work',
+          body: `O'zbekcha rejaga qarab **ruscha ayting** va ovozingizni yozing. Keyin namunani ochib, solishtiring.
+
+**O'zingizni baholang**, har biriga 1 ball: xonani ikkita sifat bilan aytdim · sifat otga mos · joy aniq (в / на + -е) · nosozlik tushunarli · 5 soniyadan uzoq to'xtamadim.`,
+          data: {
+            hide: 'ru',
+            record: true,
+            words: [
+              word('Здра́вствуйте! Вот ва́ша ко́мната.', "1. Salom bering, xonani ko'rsating", {
+                voice: 'madina',
+              }),
+              word('Она́ больша́я и чи́стая.', '2. U qanday: ikkita sifat', { voice: 'madina' }),
+              word('Здесь есть крова́ть, шкаф и кондиционе́р.', '3. Ichida nima bor: uchta narsa', {
+                voice: 'madina',
+              }),
+              word('Со́рок пять до́лларов. Здесь ти́хо.', '4. Narxi va tinchligi', {
+                voice: 'madina',
+              }),
+              word(
+                'Извини́те, в ва́нной не рабо́тает кран.',
+                "5. Endi ustaga: vannaxonada jo'mrak ishlamayapti",
+                { voice: 'madina' }
+              ),
+              word('Нет горя́чей воды́.', "6. Ustaga: issiq suv yo'q", { voice: 'madina' }),
+            ],
+          },
+        },
+        {
           type: 'exercise',
           title: "Missiya: xonani ko'rsating va nosozlikni ayting",
-          minutes: 10,
+          minutes: 5,
           goal: 'work',
-          body: `**1-qadam. Mijozga tasvirlang.** Mehmonxona xonasi, ofis, do'kon zali yoki o'zingiz ishlaydigan joy. **5 ta gap:**
+          body: `**1-qadam. O'z ish joyingizni tasvirlang.** Ofis, do'kon zali, oshxona yoki mehmonxona xonasi. O'sha joyda turib, 4 ta gap ayting: u qanday, ichida nima bor, qaysi qavatda, tinchmi.
 
-- u qanday (2 ta sifat);
-- ichida nima bor (3 ta narsa);
-- qaysi qavatda;
-- tinchmi, qulaymi;
-- qancha turadi.
-
-**2-qadam. Nosozlikni xabar qiling.** Boshliqqa yoki ustaga: qayerda, nima ishlamayapti, nima yo'q. «В за́ле не рабо́тает…», «Нет све́та».
-
-**3-qadam.** Ikkalasini ovozga yozib oling. Keyin ikkinchisini **yozma xabar** qilib ham yozing.
-
-**O'zingizni baholang**, har biriga 1 ball: 5 ta gap bor · sifat otga mos · joy aniq (в / на + -е) · nosozlik tushunarli · 5 soniyadan uzoq to'xtamadim.`,
+**2-qadam. Bitta haqiqiy nosozlikni toping** va ruscha ayting: qayerda, nima ishlamayapti yoki nima yo'q. «В за́ле не рабо́тает ла́мпа», «Нет све́та». Hammasi joyida bo'lsa, o'ylab toping.`,
+        },
+        {
+          type: 'notebook',
+          title: 'Yozish: mening xonam',
+          minutes: 4,
+          data: {
+            dictation: [
+              phrase('Кака́я у вас ко́мната?', 'Xonangiz qanday?'),
+              phrase('Э́та розе́тка не рабо́тает.', 'Bu rozetka ishlamayapti.'),
+              phrase('Ско́лько сто́ит в ме́сяц?', 'Oyiga qancha turadi?'),
+            ],
+            own: {
+              task: "Xonangiz yoki ish joyingiz haqida to'rtta gap yozing. Kamida ikkita sifat va bitta rang bo'lsin.",
+              sample:
+                'Моя́ ко́мната ма́ленькая, но удо́бная. Там есть бе́лый стол и но́вый стул. Окно́ большо́е. Здесь ти́хо.',
+            },
+          },
         },
         {
           type: 'exercise',
           title: 'Hafta yakuni',
-          minutes: 5,
+          minutes: 3,
           body: `**Bu hafta siz:**
 
 - istalgan narsani tasvirlaysiz: yangi, katta, qizil;
 - nima ishlamayotganini va nima yo'qligini aytasiz;
 - narx so'raysiz va 100 dan katta sonlarni tushunasiz;
 - ruscha ijara e'lonini o'qiysiz va uy egasiga savol berasiz.
-
-**Yozing (2 daqiqa):** xonangiz haqida 3 ta gap. Kamida ikkita sifat ishlating.
 
 **Keyingi hafta:** Anna Sergeyevnaning ro'yxati: non, sut, go'sht, piyoz. Jasur bozorda, narxlar ruscha, cho'ntakda esa pul… yetmay qoladi. «Да́йте, пожа́луйста!»`,
         },

@@ -1,11 +1,13 @@
-import { line, pick, word, typed } from './helpers';
-
 import type { CourseContent } from '../../src/server/content/format';
+
+import { drill } from './drill';
+import { build } from './build';
+import { picture } from './pictures';
+import { line, pick, word, typed, phrase } from './helpers';
 
 // ----------------------------------------------------------------------
 
-const SELF_TEST =
-  "O'zbekchasini o'qing → **ovoz chiqarib** ruschasini ayting → keyin javobni ochib, tinglang.";
+const BUILD = "So'zlarni to'g'ri tartibda bosing. Diqqat: ortiqcha so'z ham bor.";
 
 export const week5: CourseContent['modules'][number] = {
   slug: 'h05-qayerda-shahar',
@@ -139,7 +141,7 @@ export const week5: CourseContent['modules'][number] = {
               "Do'stga — «Где ты?», mehmonga — «Где вы?»."
             ),
             after:
-              'Topildi! Jasur kurtkasini oldi-da, bozorga yugurdi. Lena orqasidan qaradi: «Aytmoqchi, bozor xosteldan qancha uzoqda?» Javobni ertaga bilasiz, kulasiz.',
+              'Topildi! Jasur kurtkasini oldi-da, bozorga yugurdi. Lena orqasidan qaradi: «Aytmoqchi, bozor xosteldan qancha uzoqda?» Javobni ertaga bilasiz va kulasiz.',
           },
         },
         {
@@ -230,7 +232,15 @@ export const week5: CourseContent['modules'][number] = {
                 0,
                 'на рабо́те — ishda.'
               ),
-              pick('«ры́нок» — bu…', ['kasalxona', 'ombor', 'bozor'], 2, 'ры́нок — bozor.'),
+              {
+                ...pick(
+                  'Он рабо́тает …',
+                  ['на стро́йке', 'на скла́де', 'на ры́нке'],
+                  1,
+                  'на скла́де — omborda.'
+                ),
+                image: picture('sklad'),
+              },
               pick(
                 'Nimani eshitdingiz?',
                 ['Он на стро́йке.', 'Он на скла́де.', 'Он на заво́де.'],
@@ -242,39 +252,53 @@ export const week5: CourseContent['modules'][number] = {
           },
         },
         {
-          type: 'words',
-          title: "Talaffuz: predlog yopishib o'qiladi",
-          minutes: 4,
-          body: `«В» va «на» keyingi so'z bilan **bitta so'zdek** aytiladi, orada to'xtash yo'q.
+          type: 'drill',
+          title: 'Quloq mashqi: в yoki на?',
+          minutes: 2,
+          body: `«В» va «на» keyingi so'z bilan **bitta so'zdek** aytiladi, orada to'xtash yo'q: "vbanke", "narabote".
 
-Jarangsiz undosh oldida (к, п, с, т, х, ш) «в» **"f"** ga aylanadi: в шко́ле → "fshkole".`,
-          data: {
-            words: [
-              word('в ба́нке', '"vbanke" — bankda'),
-              word('в го́роде', '"vgoradye" — shaharda'),
-              word('в Ташке́нте', '"ftashkente" — Toshkentda'),
-              word('в хо́стеле', '"fxostele" — xostelda'),
-              word('на рабо́те', '"narabote" — ishda'),
-              word('на у́лице', '"naulitse" — ko\'chada'),
-            ],
-          },
+Jarangsiz undosh oldida (к, п, с, т, х, ш) «в» **"f"** ga aylanadi: в шко́ле → "fshkole". Kuchsiz eshitiladi, shuning uchun diqqat bilan tinglang.`,
+          data: drill('рабо́те у́лице ры́нке заво́де стро́йке больни́це', [
+            ['Я на рабо́те.', 'в на', 'на'],
+            ['Я в хо́стеле.', 'в на', 'в'],
+            ['Он в о́фисе.', 'в на', 'в'],
+            ['Ма́ма на ры́нке.', 'в на', 'на'],
+            ['Мы в Ташке́нте.', 'в на', 'в'],
+            ['Они́ на у́лице.', 'в на', 'на'],
+            ['Врач в больни́це.', 'в на', 'в'],
+          ]),
         },
         {
-          type: 'words',
-          title: "Avval o'zingiz ayting",
-          minutes: 5,
-          body: SELF_TEST,
-          data: {
-            hide: 'ru',
-            words: [
-              word('Где вы сейча́с?', 'Hozir qayerdasiz?'),
-              word('Я на у́лице.', "Ko'chadaman."),
-              word('Мой брат рабо́тает на заво́де.', 'Akam zavodda ishlaydi.'),
-              word('Она́ врач. Она́ рабо́тает в больни́це.', 'U shifokor. Kasalxonada ishlaydi.'),
-              word('Ма́ма сейча́с на ры́нке.', 'Oyim hozir bozorda.'),
-              word('Я живу́ здесь.', 'Men shu yerda yashayman.'),
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: BUILD,
+          data: build([
+            [
+              'Men Toshkentda yashayman.',
+              'Я живу́ в Ташке́нте.',
+              { extra: 'живёт', also: ['В Ташке́нте я живу́.'] },
             ],
-          },
+            ['Qayerda yashaysiz?', 'Где вы живёте?', { extra: 'живу́т', also: ['Вы где живёте?'] }],
+            [
+              'Akam zavodda ishlaydi.',
+              'Мой брат рабо́тает на заво́де.',
+              {
+                extra: 'моя́',
+                also: ['На заво́де рабо́тает мой брат.', 'Мой брат на заво́де рабо́тает.'],
+              },
+            ],
+            [
+              'Hozir ishdamisan?',
+              'Ты сейча́с на рабо́те?',
+              { extra: 'рабо́та', also: ['Сейча́с ты на рабо́те?', 'Ты на рабо́те сейча́с?'] },
+            ],
+            [
+              'Biz shaharda yashaymiz.',
+              'Мы живём в го́роде.',
+              { extra: 'живу́', also: ['В го́роде мы живём.'] },
+            ],
+          ]),
         },
         {
           type: 'quiz',
@@ -315,6 +339,29 @@ Jarangsiz undosh oldida (к, п, с, т, х, ш) «в» **"f"** ga aylanadi: в 
                 'ш oldida в → "f".'
               ),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 4,
+          data: {
+            copy: [
+              phrase('я живу́', 'men yashayman'),
+              phrase('вы живёте', 'siz yashaysiz'),
+              phrase('на рабо́те', 'ishda'),
+              phrase('на у́лице', "ko'chada"),
+              phrase('больни́ца', 'kasalxona'),
+            ],
+            dictation: [
+              phrase('Где вы живёте?', 'Qayerda yashaysiz?'),
+              phrase('Я сейча́с на рабо́те.', 'Men hozir ishdaman.'),
+              phrase('Ма́ма на ры́нке.', 'Oyim bozorda.'),
+            ],
+            own: {
+              task: 'Qayerda yashaysiz? Hozir qayerdasiz? Oilangizdan bir kishi hozir qayerda? Uchta gap yozing.',
+              sample: 'Я живу́ в Ташке́нте. Сейча́с я на рабо́те. Мой па́па на заво́де.',
+            },
           },
         },
         {
@@ -367,7 +414,7 @@ Jarangsiz undosh oldida (к, п, с, т, х, ш) «в» **"f"** ga aylanadi: в 
         {
           type: 'quiz',
           title: "O'zingiz toping: oxiri nima bo'ldi?",
-          minutes: 5,
+          minutes: 4,
           body: `Diqqat bilan qarang. Chapda — lug'atdagi so'z, o'ngda — "qayerda?"
 
 - банк → в ба́нк**е**
@@ -439,7 +486,7 @@ Qoidani hali o'qimang. Avval javob bering.`,
         {
           type: 'words',
           title: "Yangi so'zlar: shahar",
-          minutes: 6,
+          minutes: 5,
           core: true,
           body: "Har so'z misolda «qayerda?» shaklida ham bor. Ikkalasini birga ayting.",
           data: {
@@ -525,10 +572,13 @@ Qoidani hali o'qimang. Avval javob bering.`,
         {
           type: 'quiz',
           title: 'Kim qayerda?',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
-              typed('Сын в … . (шко́ла)', 'шко́ле', 'шко́ла: -а → -е.'),
+              {
+                ...typed('Сын сейча́с в … .', 'шко́ле', 'шко́ла: -а → -е.'),
+                image: picture('shkola'),
+              },
               typed('Гость в … . (аэропо́рт)', 'аэропорту́', 'Alohida yodlanadi: в аэропорту́.'),
               pick('Мы … вокза́ле.', ['в', 'на', '—'], 1, 'на вокза́ле.'),
               pick('Она́ живёт в … .', ['Росси́я', 'Росси́е', 'Росси́и'], 2, '-ия → -ии: в Росси́и.'),
@@ -543,21 +593,25 @@ Qoidani hali o'qimang. Avval javob bering.`,
           },
         },
         {
-          type: 'words',
-          title: "Avval o'zingiz ayting",
-          minutes: 4,
-          body: SELF_TEST,
-          data: {
-            hide: 'ru',
-            words: [
-              word('Я на остано́вке.', 'Bekatdaman.'),
-              word('Моя́ сестра́ в университе́те.', 'Opam universitetda.'),
-              word('Поликли́ника далеко́?', 'Poliklinika uzoqmi?'),
-              word('Нет, ря́дом.', "Yo'q, yaqin."),
-              word('Мы живём в гости́нице.', 'Biz mehmonxonada turibmiz.'),
-              word('Мой телефо́н до́ма.', 'Telefonim uyda.'),
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: `${BUILD} «Qayerda?» bo'lsa, so'z oxirida -е bo'ladi.`,
+          data: build([
+            ['Bolalar maktabda.', 'Де́ти в шко́ле.', { extra: 'шко́ла', also: ['В шко́ле де́ти.'] }],
+            [
+              'Biz hozir vokzaldamiz.',
+              'Мы сейча́с на вокза́ле.',
+              { extra: 'вокза́л', also: ['Сейча́с мы на вокза́ле.', 'Мы на вокза́ле сейча́с.'] },
             ],
-          },
+            ['Aeroport uzoqmi?', 'Аэропо́рт далеко́?', { extra: 'на', also: ['Далеко́ аэропо́рт?'] }],
+            [
+              "Yo'q, dorixona yonida.",
+              'Нет, апте́ка ря́дом.',
+              { extra: 'апте́ке', also: ['Нет, ря́дом апте́ка.'] },
+            ],
+            ['Singlim uyda.', 'Моя́ сестра́ до́ма.', { extra: 'в', also: ['До́ма моя́ сестра́.'] }],
+          ]),
         },
         {
           type: 'quiz',
@@ -589,6 +643,29 @@ Qoidani hali o'qimang. Avval javob bering.`,
                 'гость — mehmon, гости́ница — mehmonxona.'
               ),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 4,
+          data: {
+            copy: [
+              phrase('в шко́ле', 'maktabda'),
+              phrase('в магази́не', "do'konda"),
+              phrase('на вокза́ле', 'vokzalda'),
+              phrase('на остано́вке', 'bekatda'),
+              phrase('до́ма', 'uyda'),
+            ],
+            dictation: [
+              phrase('Мы на остано́вке.', 'Biz bekatdamiz.'),
+              phrase('Гость в гости́нице.', 'Mehmon mehmonxonada.'),
+              phrase('Аэропо́рт далеко́.', 'Aeroport uzoq.'),
+            ],
+            own: {
+              task: 'Uyingiz yonida nima bor? Nima uzoqda? Oilangizdan ikki kishi hozir qayerda? Yozing.',
+              sample: 'Шко́ла ря́дом. Вокза́л далеко́. Моя́ сестра́ в университе́те. Мой брат до́ма.',
+            },
           },
         },
         {
@@ -706,7 +783,7 @@ Qoidani hali o'qimang. Avval javob bering.`,
         {
           type: 'words',
           title: "Yangi so'zlar",
-          minutes: 6,
+          minutes: 5,
           core: true,
           data: {
             vocab: true,
@@ -733,7 +810,7 @@ Qoidani hali o'qimang. Avval javob bering.`,
         {
           type: 'grammar',
           title: "«Где нахо́дится…?» va 2-tur fe'llar",
-          minutes: 7,
+          minutes: 6,
           body: `**Joy so'rash** — bitta qolip hamma joyga yetadi:
 
 > **Где нахо́дится** + joy? — «Где нахо́дится **банк**?», «Где нахо́дится **апте́ка**?»
@@ -770,7 +847,7 @@ Qisqasi ham to'g'ri: «Где банк?» «Нахо́дится» — "joylashg
         {
           type: 'quiz',
           title: 'Tinglang va xaritada toping',
-          minutes: 6,
+          minutes: 5,
           body: `Siz **bekatdasiz**. Atrofingizda uchta joy bor: **chapda**, **o'ngda** va **ro'parada**.
 
 Avval faqat tinglang. Kerak bo'lsa, qo'lingiz bilan ko'rsating: chap, o'ng, oldinda.`,
@@ -815,39 +892,48 @@ Avval faqat tinglang. Kerak bo'lsa, qo'lingiz bilan ko'rsating: chap, o'ng, oldi
           },
         },
         {
-          type: 'words',
-          title: "Talaffuz: so'z oxiri jarangsiz",
-          minutes: 3,
-          body: `So'z oxirida **б, в, г, д, ж, з** kuchini yo'qotadi: **п, ф, к, т, ш, с** bo'lib eshitiladi. Yozuv o'zgarmaydi.
+          type: 'drill',
+          title: "Quloq mashqi: so'z oxiri jarangsiz",
+          minutes: 2,
+          body: `So'z oxirida **б, в, г, д, ж, з** kuchini yo'qotadi: **п, ф, к, т, ш, с** bo'lib eshitiladi. Yozuv o'zgarmaydi. O'zbekchada ham shunga o'xshash: "kitob" deb yozamiz, "kitop" deb aytamiz.
 
-O'zbekchada ham shunga o'xshash: "kitob" deb yozamiz, "kitop" deb aytamiz.`,
-          data: {
-            words: [
-              word('друг', '"druk" — do\'st'),
-              word('го́род', '"gorat" — shahar'),
-              word('заво́д', '"zavot" — zavod'),
-              word('склад', '"sklat" — ombor'),
-              word('муж', '"mush" — er'),
-              word('напро́тив', '"naprotif" — ro\'parada'),
-            ],
-          },
+Oxirgi **tovushni** eshitib tanlang.`,
+          data: drill('друг го́род заво́д склад муж напро́тив эта́ж', [
+            ['го́род', 'т д', 'т'],
+            ['друг', 'к г', 'к'],
+            ['муж', 'ш ж', 'ш'],
+            ['напро́тив', 'ф в', 'ф'],
+            ['заво́д', 'т д', 'т'],
+            ['хлеб', 'п б', 'п'],
+          ]),
         },
         {
-          type: 'words',
-          title: "Avval o'zingiz ayting",
-          minutes: 4,
-          body: SELF_TEST,
-          data: {
-            hide: 'ru',
-            words: [
-              word('Где нахо́дится вокза́л?', 'Vokzal qayerda joylashgan?'),
-              word('Ка́сса спра́ва.', "Kassa o'ngda."),
-              word('Апте́ка напро́тив.', "Dorixona ro'parada."),
-              word('Я не по́мню.', "Esimda yo'q."),
-              word('Ма́ма гото́вит плов.', 'Oyim osh qilyapti.'),
-              word('Я люблю́ мой го́род.', "Shahrimni yaxshi ko'raman."),
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: BUILD,
+          data: build([
+            [
+              'Kechirasiz, vokzal qayerda joylashgan?',
+              'Извини́те, где нахо́дится вокза́л?',
+              {
+                extra: 'вокза́ле',
+                also: ['Извини́те, где вокза́л нахо́дится?', 'Извини́те, вокза́л где нахо́дится?'],
+              },
             ],
-          },
+            ["Kassa o'ngda.", 'Ка́сса спра́ва.', { extra: 'ка́ссе', also: ['Спра́ва ка́сса.'] }],
+            [
+              "Men choyni yaxshi ko'raman.",
+              'Я люблю́ чай.',
+              { extra: 'лю́бит', also: ['Чай я люблю́.'] },
+            ],
+            [
+              "U har kuni qo'ng'iroq qiladi. (erkak)",
+              'Он звони́т ка́ждый день.',
+              { extra: 'звоню́', also: ['Он ка́ждый день звони́т.', 'Ка́ждый день он звони́т.'] },
+            ],
+            ['Bolalar uxlayapti.', 'Де́ти спят.', { extra: 'спит', also: ['Спят де́ти.'] }],
+          ]),
         },
         {
           type: 'quiz',
@@ -856,12 +942,15 @@ O'zbekchada ham shunga o'xshash: "kitob" deb yozamiz, "kitop" deb aytamiz.`,
           core: true,
           data: {
             questions: [
-              pick(
-                '«сле́ва» — bu…',
-                ["o'ngda", 'chapda', "ro'parada"],
-                1,
-                "сле́ва — chapda, спра́ва — o'ngda."
-              ),
+              {
+                ...pick(
+                  "Belgi qayerni ko'rsatyapti?",
+                  ['спра́ва', 'сле́ва', 'напро́тив'],
+                  1,
+                  "сле́ва — chapda, спра́ва — o'ngda."
+                ),
+                image: picture('sleva'),
+              },
               typed(
                 '"Dorixona qayerda joylashgan?" deb yozing.',
                 ['Где нахо́дится апте́ка?', 'Где апте́ка нахо́дится?'],
@@ -883,6 +972,29 @@ O'zbekchada ham shunga o'xshash: "kitob" deb yozamiz, "kitop" deb aytamiz.`,
                 'So\'z oxirida д → "t".'
               ),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 5,
+          data: {
+            copy: [
+              phrase('сле́ва', 'chapda'),
+              phrase('спра́ва', "o'ngda"),
+              phrase('напро́тив', "ro'parada"),
+              phrase('я люблю́', "men yaxshi ko'raman"),
+              phrase('я сплю', 'men uxlayman'),
+            ],
+            dictation: [
+              phrase('Где нахо́дится банк?', 'Bank qayerda joylashgan?'),
+              phrase('Апте́ка сле́ва.', 'Dorixona chapda.'),
+              phrase('Я не по́мню.', "Esimda yo'q."),
+            ],
+            own: {
+              task: "Uyingizdan chiqdingiz. Chapda, o'ngda va ro'parada nima bor? Oxirida nimani yaxshi ko'rishingizni yozing.",
+              sample: 'Сле́ва магази́н. Спра́ва шко́ла. Напро́тив парк. Я люблю́ мой го́род.',
+            },
           },
         },
         {
@@ -931,7 +1043,7 @@ O'zbekchada ham shunga o'xshash: "kitob" deb yozamiz, "kitop" deb aytamiz.`,
         {
           type: 'words',
           title: "Yangi so'zlar: manzil",
-          minutes: 6,
+          minutes: 5,
           core: true,
           data: {
             vocab: true,
@@ -1038,7 +1150,7 @@ O'zbekchada ham shunga o'xshash: "kitob" deb yozamiz, "kitop" deb aytamiz.`,
         {
           type: 'grammar',
           title: 'Manzil tartibi va «birinchi qavatda»',
-          minutes: 5,
+          minutes: 4,
           body: `**Tartib o'zbekchadagidek: kattadan kichikka.**
 
 > го́род **Ташке́нт** → райо́н **Чиланза́р** → у́лица **Навои́** → дом **12** → кварти́ра **5**
@@ -1072,7 +1184,7 @@ Farqi bitta: ruschada **so'z oldin, raqam keyin**. "12-uy" emas, «дом две
         {
           type: 'quiz',
           title: 'Manzilni eshiting',
-          minutes: 4,
+          minutes: 3,
           data: {
             questions: [
               typed(
@@ -1109,31 +1221,34 @@ Farqi bitta: ruschada **so'z oldin, raqam keyin**. "12-uy" emas, «дом две
           },
         },
         {
-          type: 'exercise',
-          title: 'Gapiring: mening manzilim',
-          minutes: 7,
-          body: `Qog'ozga manzilingizni **ruscha harflar bilan** yozing (xohlasangiz, o'ylab topilganini):
+          type: 'words',
+          title: 'Gapirish: taksi chaqiraman',
+          minutes: 5,
+          body: `Haydovchi telefonda, siz esa manzil aytyapsiz. O'zbekcha rejaga qarab **ruscha ayting** va ovozingizni yozing. Keyin namunani ochib, solishtiring.
 
-Го́род … → райо́н … → у́лица … → дом … → кварти́ра … → эта́ж …
-
-**1. Ayting.** Uch marta: sekin, odatdagidek, keyin qog'ozga qaramasdan.
-
-**2. Taksi chaqiring.** Haydovchi ham, mijoz ham siz:
-
-- Алло́, такси́! Како́й у вас а́дрес?
-- (manzilingiz)
-- А где вход?
-- (chapda / o'ngda / ro'parada nima bor)
-- Хорошо́. Я ря́дом!
-
-**3. Yozib oling** va tinglang: notanish haydovchi raqamlarni tushunadimi?
+Ikkinchi urinishda manzilni almashtiring: boshqa ko'cha, boshqa raqam. Notanish haydovchi raqamlaringizni tushunadimi?
 
 > Xavfsizlik uchun haqiqiy manzilingizni notanishlarga yubormang. Mashqda boshqa raqam ishlating.`,
+          data: {
+            hide: 'ru',
+            record: true,
+            words: [
+              word('Алло́, здра́вствуйте! Э́то такси́?', "1. Salom bering, taksimi, so'rang"),
+              word('У́лица Навои́, дом пятна́дцать.', "2. Ko'cha va uy raqami"),
+              word('Второ́й подъе́зд, тре́тий эта́ж.', "3. Pod'ezd va qavat"),
+              word('Вход спра́ва. Напро́тив — шко́ла.', "4. Kirish qayerda, ro'parada nima bor"),
+              word('Нет, не пять. Пятна́дцать!', "5. Haydovchi uyni 5 deb eshitdi: to'g'rilang"),
+              word(
+                'Да, пра́вильно. Спаси́бо!',
+                "6. Endi to'g'ri dedi: tasdiqlang (пра́вильно — to'g'ri)"
+              ),
+            ],
+          },
         },
         {
           type: 'exercise',
           title: "O'qing: uchta posilka",
-          minutes: 4,
+          minutes: 2,
           body: `Kuryer yozuvlari. Lug'atsiz o'qing.
 
 > **1.** г. Ташкент, ул. Навои, д. 12. Хостел «Чинор». Вход справа.
@@ -1142,16 +1257,60 @@ Farqi bitta: ruschada **so'z oldin, raqam keyin**. "12-uy" emas, «дом две
 >
 > **3.** г. Бухара, школа 15. Рядом — поликлиника.
 
-**Qisqartmalar:** г. = город, ул. = улица, д. = дом, кв. = квартира.
-
-**Savollar:** 1) Qaysi posilka xonadonga boradi? 2) U nechanchi qavatda? 3) Maktab yonida nima bor?
-
-**Javoblar:** 1) Ikkinchisi. 2) Uchinchi. 3) Poliklinika.`,
+**Qisqartmalar:** г. = город, ул. = улица, д. = дом, кв. = квартира.`,
+        },
+        {
+          type: 'quiz',
+          title: 'Posilkalarni tushundingizmi?',
+          minutes: 2,
+          body: "Yozuvlarga qaytib qarasangiz ham bo'ladi: kuryer ham shunday qiladi.",
+          data: {
+            questions: [
+              pick(
+                'Qaysi shaharga xonadonga posilka boradi?',
+                ['Toshkentga', 'Samarqandga', 'Buxoroga'],
+                1,
+                'Самарка́нд: кв. 8 — кварти́ра 8.'
+              ),
+              pick(
+                "O'sha xonadon qaysi qavatda?",
+                ['birinchi', 'ikkinchi', 'uchinchi'],
+                2,
+                'тре́тий эта́ж. Второ́й — bu подъе́зд.'
+              ),
+              pick(
+                'Buxorodagi maktab yonida nima bor?',
+                ['poliklinika', 'mehmonxona', 'bozor'],
+                0,
+                'Ря́дом — поликли́ника.'
+              ),
+            ],
+          },
+        },
+        {
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 2,
+          body: BUILD,
+          data: build([
+            [
+              'Manzilingiz qanday?',
+              'Како́й у вас а́дрес?',
+              { extra: 'вы', also: ['У вас како́й а́дрес?'] },
+            ],
+            [
+              'Men ikkinchi qavatda yashayman.',
+              'Я живу́ на второ́м этаже́.',
+              { extra: 'эта́ж', also: ['На второ́м этаже́ живу́ я.', 'Я на второ́м этаже́ живу́.'] },
+            ],
+            ["Kirish o'ngda.", 'Вход спра́ва.', { extra: 'на', also: ['Спра́ва вход.'] }],
+            ['Bu mening xonadonim.', 'Э́то моя́ кварти́ра.', { extra: 'мой' }],
+          ]),
         },
         {
           type: 'quiz',
           title: 'Yakuniy test',
-          minutes: 5,
+          minutes: 4,
           core: true,
           data: {
             questions: [
@@ -1177,6 +1336,30 @@ Farqi bitta: ruschada **so'z oldin, raqam keyin**. "12-uy" emas, «дом две
               ),
               typed('"Mamlakat" deb yozing.', 'страна́', 'страна́ — mamlakat.'),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 4,
+          data: {
+            copy: [
+              phrase('а́дрес', 'manzil'),
+              phrase('у́лица', "ko'cha"),
+              phrase('кварти́ра', 'xonadon'),
+              phrase('пе́рвый эта́ж', 'birinchi qavat'),
+              phrase('тре́тий подъе́зд', "uchinchi pod'ezd"),
+            ],
+            dictation: [
+              phrase('Како́й у вас а́дрес?', 'Manzilingiz qanday?'),
+              phrase('Дом пять, кварти́ра семь.', '5-uy, 7-xonadon.'),
+              phrase('Я живу́ на пе́рвом этаже́.', 'Birinchi qavatda yashayman.'),
+            ],
+            own: {
+              task: "Posilka uchun manzil yozing (o'ylab topilgani ham bo'ladi): shahar, ko'cha, uy, xonadon, pod'ezd, qavat.",
+              sample:
+                'Го́род Ташке́нт, у́лица Навои́, дом 12, кварти́ра 5. Второ́й подъе́зд, тре́тий эта́ж.',
+            },
           },
         },
         {
@@ -1220,7 +1403,7 @@ Farqi bitta: ruschada **so'z oldin, raqam keyin**. "12-uy" emas, «дом две
         {
           type: 'words',
           title: "Yangi so'zlar: ish va o'qish",
-          minutes: 6,
+          minutes: 5,
           core: true,
           data: {
             vocab: true,
@@ -1317,7 +1500,7 @@ Farqi bitta: ruschada **so'z oldin, raqam keyin**. "12-uy" emas, «дом две
         {
           type: 'grammar',
           title: '«Учи́ться» va ish joyini aytish',
-          minutes: 6,
+          minutes: 5,
           body: `**Учи́ться** oxirida **-ся / -сь** bor. U fe'l oxiriga yopishadi:
 
 | Kim | Ruscha | O'zbekcha |
@@ -1351,7 +1534,7 @@ Unlidan keyin **-сь**, undoshdan keyin **-ся**. «-тся» va «-ться»
         {
           type: 'quiz',
           title: 'Kim qayerda ishlaydi?',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               pick(
@@ -1381,38 +1564,91 @@ Unlidan keyin **-сь**, undoshdan keyin **-ся**. «-тся» va «-ться»
         {
           type: 'exercise',
           title: "O'qing: xostel sxemasi",
-          minutes: 5,
+          minutes: 2,
           body: `Lena yangi mehmonlar uchun sxema osdi.
 
 > **ХОСТЕЛ «ЧИНОР»**
 >
-> **1 этаж.** Ресепшен — вход, справа. Кухня — слева. Туалет — рядом. Комнаты 1–5.
+> **1 этаж.** Ресепшен — вход, справа. Кухня — слева. Туалет — рядом. Комнаты 1–10.
 >
-> **2 этаж.** Комнаты 6–15. Туалет — справа. Кабинет: начальник.
+> **2 этаж.** Комнаты 11–20. Туалет — справа. Кабинет: начальник.
 >
 > **На кухне можно готовить. В комнате нельзя!**
 >
-> Барсик живёт на первом этаже. Он не гость, он коллега.
-
-**Savollar:** 1) Oshxona qayerda? 2) Boshliqning xonasi nechanchi qavatda? 3) Xonada ovqat qilsa bo'ladimi? 4) Barsik kim?
-
-**Javoblar:** 1) Birinchi qavatda, chapda. 2) Ikkinchida. 3) Yo'q. 4) Hamkasb!
-
-Endi o'zingiz ishlaydigan yoki o'qiydigan joyning kichik sxemasini chizing va xonalarni ruscha belgilang.`,
+> Барсик живёт на первом этаже. Он не гость, он коллега.`,
         },
         {
-          type: 'exercise',
-          title: 'Yozing: ish joyim',
-          minutes: 4,
-          body: `**4 ta gap** yozing: qayerda ishlaysiz yoki o'qiysiz, u qayerda joylashgan, yonida nima bor, u yaqinmi.
-
-**Namuna:** Я работаю в магазине. Магазин находится на улице Навои. Рядом — банк и аптека. Работа близко, а дом далеко.
-
-**Tekshiring:**
-
-- «в» yoki «на» dan keyin so'z **-е** bilan tugadimi?
-- «дома» oldiga hech narsa qo'ymadingizmi?
-- Fe'l «я» bilan -ю yoki -у ga tugadimi?`,
+          type: 'quiz',
+          title: 'Sxemani tushundingizmi?',
+          minutes: 2,
+          body: "Siz qabulxonadasiz va mehmonlar so'rayapti. Sxemaga qarab javob bering.",
+          data: {
+            questions: [
+              pick(
+                'Где ку́хня?',
+                ['На пе́рвом этаже́, сле́ва.', 'На пе́рвом этаже́, спра́ва.', 'На второ́м этаже́.'],
+                0,
+                'Ку́хня — сле́ва.'
+              ),
+              pick(
+                'Boshliqning xonasi qaysi qavatda?',
+                ['birinchi', 'ikkinchi', 'uchinchi'],
+                1,
+                '2 эта́ж: кабине́т.'
+              ),
+              pick(
+                "Xonada ovqat pishirsa bo'ladimi?",
+                ["Yo'q, faqat oshxonada", 'Ha, hamma joyda', 'Ha, faqat xonada'],
+                0,
+                'На ку́хне мо́жно. В ко́мнате нельзя́!'
+              ),
+              {
+                ...pick(
+                  'Bu yozuv nimani bildiradi?',
+                  ['ку́хня', 'лифт', 'туале́т'],
+                  2,
+                  'туале́т — hojatxona.'
+                ),
+                image: picture('tualet'),
+              },
+            ],
+          },
+        },
+        {
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: BUILD,
+          data: build([
+            [
+              "Men kollejda o'qiyman.",
+              'Я учу́сь в ко́лледже.',
+              { extra: 'у́чится', also: ['В ко́лледже я учу́сь.'] },
+            ],
+            [
+              "Qayerda o'qiysiz?",
+              'Где вы у́читесь?',
+              { extra: 'у́чатся', also: ['Вы где у́читесь?'] },
+            ],
+            [
+              'Boshliq kabinetda.',
+              'Нача́льник в кабине́те.',
+              { extra: 'кабине́т', also: ['В кабине́те нача́льник.'] },
+            ],
+            [
+              'Lena qabulxonada ishlaydi.',
+              'Ле́на рабо́тает на ресе́пшене.',
+              {
+                extra: 'рабо́таю',
+                also: ['На ресе́пшене рабо́тает Ле́на.', 'Ле́на на ресе́пшене рабо́тает.'],
+              },
+            ],
+            [
+              'Hojatxona birinchi qavatda.',
+              'Туале́т на пе́рвом этаже́.',
+              { extra: 'пе́рвый', also: ['На пе́рвом этаже́ туале́т.'] },
+            ],
+          ]),
         },
         {
           type: 'quiz',
@@ -1443,6 +1679,31 @@ Endi o'zingiz ishlaydigan yoki o'qiydigan joyning kichik sxemasini chizing va xo
                 '-тся = "tsa".'
               ),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv: ish joyim',
+          minutes: 5,
+          body: "Tekshiring: «в» yoki «на» dan keyin so'z **-е** bilan tugadimi? «До́ма» oldiga hech narsa qo'ymadingizmi?",
+          data: {
+            copy: [
+              phrase('я учу́сь', "men o'qiyman"),
+              phrase('она́ у́чится', "u o'qiydi"),
+              phrase('на ку́хне', 'oshxonada'),
+              phrase('в кабине́те', 'kabinetda'),
+              phrase('туале́т', 'hojatxona'),
+            ],
+            dictation: [
+              phrase('Где вы рабо́таете?', 'Qayerda ishlaysiz?'),
+              phrase('Мой сын у́чится в шко́ле.', "O'g'lim maktabda o'qiydi."),
+              phrase('Туале́т спра́ва.', "Hojatxona o'ngda."),
+            ],
+            own: {
+              task: "4 ta gap yozing: qayerda ishlaysiz yoki o'qiysiz, u qaysi ko'chada, yonida nima bor, u yaqinmi.",
+              sample:
+                'Я рабо́таю в магази́не. Магази́н нахо́дится на у́лице Навои́. Ря́дом банк и апте́ка. Рабо́та бли́зко, а дом далеко́.',
+            },
           },
         },
         {
@@ -1503,9 +1764,7 @@ Endi o'zingiz ishlaydigan yoki o'qiydigan joyning kichik sxemasini chizing va xo
           sourceName: 'Comprehensible Russian',
           body: `Bir yarim daqiqa, juda sekin. **То́же** — "ham".
 
-**Vazifa.** Kimlar Moskvada yashashini sanang.
-
-Javob: hammasi! U o'zi, ota-onasi, eri, qizi va akasi.`,
+**Vazifa.** Kimlar Moskvada yashashini sanang.`,
         },
         {
           type: 'video',
@@ -1526,16 +1785,14 @@ Javob: hammasi! U o'zi, ota-onasi, eri, qizi va akasi.`,
 
 Hammasini tushunish shart emas. **Nega ular baribir trolleybusga chiqmaydi?** Shuni toping.
 
-Yordamchi so'zlar: **тролле́йбус** — trolleybus; **маршру́т** — yo'nalish; **нам ну́жен** — bizga kerak.
-
-Javob: kafe bekatning shundoq orqasida ekan. Xuddi Svetlana va xostel kabi!`,
+Yordamchi so'zlar: **тролле́йбус** — trolleybus; **маршру́т** — yo'nalish; **нам ну́жен** — bizga kerak.`,
         },
         {
           type: 'words',
           title: 'Hafta hikoyasi: Svetlanadan xabar',
-          minutes: 5,
+          minutes: 3,
           core: true,
-          body: "Svetlana Moskvaga yetib bordi va xabar yozdi. O'qing, tinglang, keyin tarjimani oching.",
+          body: "Svetlana Moskvaga yetib bordi va xabar yozdi. O'qing, tinglang, tarjimani faqat tekshirish uchun oching.",
           data: {
             hide: 'uz',
             words: [
@@ -1569,14 +1826,74 @@ Javob: kafe bekatning shundoq orqasida ekan. Xuddi Svetlana va xostel kabi!`,
           },
         },
         {
+          type: 'quiz',
+          title: 'Tushundingizmi?',
+          minutes: 2,
+          body: 'Birinchi ikki savol — videolardan, qolgani Svetlananing xabaridan.',
+          data: {
+            questions: [
+              pick(
+                'Birinchi videoda Moskvada kim yashaydi?',
+                ["faqat o'zi", 'butun oilasi', 'faqat akasi'],
+                1,
+                "O'zi, ota-onasi, eri, qizi va akasi: hammasi Moskvada."
+              ),
+              pick(
+                'Nega Anya va Vanya trolleybusga chiqmadi?',
+                ['kafe bekatning yonida ekan', 'trolleybus buzilgan', 'kafe yopiq ekan'],
+                0,
+                'Xuddi Svetlana va xostel kabi: izlagan joyi yonida ekan!'
+              ),
+              pick(
+                'Svetlana nechanchi qavatda yashaydi?',
+                ['birinchi', 'ikkinchi', 'uchinchi'],
+                2,
+                'Я живу́ на тре́тьем этаже́.'
+              ),
+              pick(
+                "U nimani juda yaxshi ko'radi?",
+                ['choyni', 'somsani', 'bozorni'],
+                1,
+                'Я о́чень люблю́ самсу́!'
+              ),
+              pick(
+                'Uning ishi qayerda?',
+                ['uzoqda', 'yaqinda', 'uyida'],
+                1,
+                'бли́зко — yaqin.',
+                'Моя́ рабо́та бли́зко. Я рабо́таю в больни́це.'
+              ),
+            ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv: Svetlanaga javob',
+          minutes: 3,
+          data: {
+            dictation: [
+              phrase('Я живу́ на тре́тьем этаже́.', 'Uchinchi qavatda yashayman.'),
+              phrase('Моя́ рабо́та бли́зко.', 'Ishim yaqin.'),
+              phrase('Напро́тив — парк.', "Ro'parada — park."),
+            ],
+            own: {
+              task: 'Svetlanaga javob yozing: Barsik qayerda va nima qilyapti, siz qayerdasiz.',
+              sample: 'Здра́вствуйте, Светла́на! Ба́рсик на рабо́те, он спит на столе́. Я сейча́с до́ма.',
+            },
+          },
+        },
+        {
           type: 'exercise',
           title: 'Shahar sayri: 10 ta joy',
-          minutes: 6,
-          body: `Bugun ko'chaga chiqsangiz, atrofdagi **10 ta joyni** ruscha nomlang: магази́н, банк, шко́ла, остано́вка…
+          minutes: 3,
+          body: `Bugun ko'chaga chiqsangiz, atrofdagi **10 ta joyni** ruscha nomlang. Har biriga bitta gap ayting: «**Апте́ка сле́ва.**» «**Банк напро́тив.**» «**Ры́нок далеко́.**»
 
-Har biriga bitta gap ayting: «**Апте́ка сле́ва.**» «**Банк напро́тив.**» «**Ры́нок далеко́.**»
-
-Chiqmasangiz, telefonda xaritani oching va uyingiz atrofida shuni qiling. Yo'l-yo'lakay ruscha yozuv uchrasa, o'qing.`,
+Chiqmasangiz, telefonda xaritani oching va uyingiz atrofida shuni qiling.`,
+        },
+        {
+          type: 'exercise',
+          title: 'Rolda gapirish: haydovchi va Jasur (ixtiyoriy)',
+          body: "4-kunni ochib, 24-epizodda «Rolda gapirish» ni bosing va **Jasur** ni tanlang. Birinchi marta matnga qarab, ikkinchi marta faqat o'zbekchasiga qarab ayting.",
         },
       ],
     },
@@ -1592,7 +1909,7 @@ Chiqmasangiz, telefonda xaritani oching va uyingiz atrofida shuni qiling. Yo'l-y
           title: '5-nazorat: 15 savol',
           minutes: 12,
           core: true,
-          body: `15 tadan 11 ta va undan ko'p to'g'ri javob — hafta o'zlashtirildi. Izoh oxirida qaysi kunni takrorlash kerakligi yozilgan.
+          body: `15 tadan 11 ta va undan ko'p to'g'ri javob — hafta o'zlashtirildi. Xato qilsangiz, natija tagida qaysi kunni takrorlash kerakligi chiqadi.
 
 Bu rasmiy sertifikat emas.`,
           data: {
@@ -1756,26 +2073,45 @@ Bu rasmiy sertifikat emas.`,
           },
         },
         {
-          type: 'exercise',
-          title: 'Missiya: manzilni telefonda ayting',
-          minutes: 10,
+          type: 'words',
+          title: "Gapirish: kuryerga yo'l ko'rsataman",
+          minutes: 6,
           goal: 'life',
-          body: `**Vaziyat.** Taksi yoki kuryer uyingizni topa olmayapti. Uni ruscha yo'naltiring.
-
-**1-qadam.** Quyidagilarni ayting:
-
-- ko'cha, uy, xonadon;
-- pod'ezd va qavat;
-- mo'ljal: yonida yoki ro'parada nima bor;
-- kirish chapdami, o'ngdami.
-
-**2-qadam.** Bitta joyni so'rang: «Извини́те, где нахо́дится…?»
-
-**3-qadam.** Ovozga yozib oling, qog'ozga qaramang.
-
-**Haqiqiy hayotda sinang (ixtiyoriy).** Keyingi safar taksi yoki yetkazib berish qo'ng'iroq qilsa, hech bo'lmasa bitta gapni ruscha ayting: «Вход спра́ва».
+          body: `Kuryer uyingizni topa olmayapti. O'zbekcha rejaga qarab, **o'z uyingiz haqida** ruscha ayting va ovozingizni yozing. Keyin namunani ochib, solishtiring.
 
 **O'zingizni baholang**, har biriga 1 ball: raqamlar tushunarli · tartib to'g'ri · «в / на» dan keyin -е · mo'ljal aytildi · 5 soniyadan uzoq to'xtamadim.`,
+          data: {
+            hide: 'ru',
+            record: true,
+            words: [
+              word('Здра́вствуйте! Где вы сейча́с?', "1. Salom bering, qayerdaligini so'rang", {
+                voice: 'madina',
+              }),
+              word('Мой а́дрес: у́лица Навои́, дом де́сять, кварти́ра три.', "2. Ko'cha, uy, xonadon", {
+                voice: 'madina',
+              }),
+              word('Пе́рвый подъе́зд, второ́й эта́ж.', "3. Pod'ezd va qavat", { voice: 'madina' }),
+              word(
+                'Ря́дом апте́ка, а напро́тив — шко́ла.',
+                "4. Mo'ljal: yonida va ro'parada nima bor",
+                { voice: 'madina' }
+              ),
+              word('Вход сле́ва. Спаси́бо, я до́ма!', '5. Kirish qayerda; uydaligingizni ayting', {
+                voice: 'madina',
+              }),
+            ],
+          },
+        },
+        {
+          type: 'exercise',
+          title: 'Missiya: haqiqiy hayotda',
+          minutes: 4,
+          goal: 'life',
+          body: `Bu topshiriq ekrandan tashqarida bajariladi. Bittasini tanlang:
+
+1. Keyingi safar taksi yoki kuryer qo'ng'iroq qilsa, bitta gapni ruscha ayting: «Вход спра́ва» yoki «Я живу́ на второ́м этаже́».
+2. Ko'chada yoki do'konda so'rang: «Извини́те, где нахо́дится…?»
+3. Do'stingizga ruscha ovozli xabar yuboring: uyingizga qanday topib kelishini tushuntiring.`,
         },
         // ---------------------------------------------- Ish
         {
@@ -1886,37 +2222,77 @@ Bu rasmiy sertifikat emas.`,
           },
         },
         {
-          type: 'exercise',
-          title: 'Missiya: ish joyingizni tanishtiring',
-          minutes: 10,
+          type: 'words',
+          title: 'Gapirish: ish joyimni tanishtiraman',
+          minutes: 6,
           goal: 'work',
-          body: `**Vaziyat.** Ishga yangi odam keldi yoki mijoz adashib qoldi. Unga ruscha yo'l ko'rsating.
+          body: `Ishga yangi odam keldi. O'zbekcha rejaga qarab, **o'z ish joyingiz haqida** ruscha ayting va ovozingizni yozing. Hozir ishlamasangiz, ishlamoqchi bo'lgan joyingizni tasvirlang. Keyin namunani ochib, solishtiring.
 
-**1-qadam.** Quyidagilarni ayting:
+**O'zingizni baholang**, har biriga 1 ball: ish joyi aytildi · 3 ta xona ko'rsatildi · «в / на» dan keyin -е · qoida aytildi · 5 soniyadan uzoq to'xtamadim.`,
+          data: {
+            hide: 'ru',
+            record: true,
+            words: [
+              word(
+                'Здра́вствуйте! Я рабо́таю здесь, в магази́не.',
+                '1. Salom bering, qayerda ishlashingizni ayting',
+                { voice: 'madina' }
+              ),
+              word('Ка́сса сле́ва, а склад спра́ва.', "2. Ikkita joy: chapda va o'ngda", {
+                voice: 'madina',
+              }),
+              word('Туале́т на второ́м этаже́.', '3. Bitta joy: qaysi qavatda', { voice: 'madina' }),
+              word(
+                'Здесь мо́жно обе́дать, а в за́ле нельзя́.',
+                '4. Bitta qoida: nima mumkin, nima mumkin emas',
+                { voice: 'madina' }
+              ),
+              word(
+                'Нача́льник в кабине́те. Есть вопро́сы?',
+                "5. Boshliq qayerda; savoli bormi, so'rang",
+                { voice: 'madina' }
+              ),
+            ],
+          },
+        },
+        {
+          type: 'exercise',
+          title: 'Missiya: haqiqiy ishda',
+          minutes: 4,
+          goal: 'work',
+          body: `Bu topshiriq ekrandan tashqarida bajariladi. Bittasini tanlang:
 
-- qayerda ishlaysiz (в / на) va u qaysi ko'chada;
-- yonida yoki ro'parada nima bor;
-- ichida **3 ta joy**: kassa, ombor, oshxona, hojatxona… Har biri qaysi qavatda, chapdami, o'ngdami;
-- bitta qoida: «Здесь нельзя́…» yoki «Здесь мо́жно…».
-
-**2-qadam.** Bitta savol bering: «Извини́те, где нахо́дится…?»
-
-**3-qadam.** Ovozga yozib oling, qog'ozga qaramang. Hozir ishlamasangiz, ishlamoqchi bo'lgan joyingizni tasvirlang.
-
-**O'zingizni baholang**, har biriga 1 ball: ish joyi va ko'cha aytildi · 3 ta joy ko'rsatildi · «в / на» dan keyin -е · qoida aytildi · 5 soniyadan uzoq to'xtamadim.`,
+1. Ishda yoki o'qishda uchta joyga ruscha yozuv yopishtiring: «Ка́сса», «Склад», «Ку́хня»…
+2. Mijoz yoki hamkasb biror joyni so'rasa, bitta gapni ruscha ayting: «На пе́рвом этаже́, спра́ва».
+3. Do'stingizga ruscha ovozli xabar yuboring: qayerda ishlaysiz va u qayerda joylashgan.`,
+        },
+        {
+          type: 'notebook',
+          title: 'Yozish: men qayerdaman',
+          minutes: 5,
+          data: {
+            dictation: [
+              phrase('Где нахо́дится апте́ка?', 'Dorixona qayerda joylashgan?'),
+              phrase('Мы живём в Росси́и.', 'Biz Rossiyada yashaymiz.'),
+              phrase('Моя́ дочь у́чится в шко́ле.', "Qizim maktabda o'qiydi."),
+            ],
+            own: {
+              task: "Yangi tanishingizga yozing: qayerda yashaysiz, qayerda ishlaysiz yoki o'qiysiz, uyingiz yonida nima bor. Oxirida undan ham so'rang.",
+              sample:
+                'Я живу́ в Ташке́нте, на у́лице Навои́. Я рабо́таю в о́фисе. Ря́дом парк и метро́. А где вы живёте?',
+            },
+          },
         },
         {
           type: 'exercise',
           title: 'Hafta yakuni',
-          minutes: 5,
+          minutes: 2,
           body: `**Bu hafta siz:**
 
 - birinchi rus kelishigini o'rgandingiz va uni qoidasiz, o'zingiz topdingiz;
 - qayerda yashashingiz, ishlashingiz va o'qishingizni aytasiz;
 - istalgan joyni so'rab, javobni tushunasiz;
 - manzilingizni telefonda ayta olasiz.
-
-**Yozing (2 daqiqa):** «Я живу́ в…, я рабо́таю (учу́сь) в…, ря́дом…» — uchta gap.
 
 **Keyingi hafta:** Jasurning xonasi endi mehmonniki. U ijaraga uy qidiradi, e'londa esa shunday yozilgan: «Комната. Маленькая, но хорошая». Qanchalik kichkina ekan?`,
         },

@@ -1,11 +1,13 @@
 import type { CourseContent } from '../../src/server/content/format';
 
-import { line, pick, word, typed } from './helpers';
+import { drill } from './drill';
+import { build } from './build';
+import { picture } from './pictures';
+import { line, pick, word, typed, phrase } from './helpers';
 
 // ----------------------------------------------------------------------
 
-const SELF_TEST =
-  "O'zbekchasini o'qing → **ovoz chiqarib** ruschasini ayting → keyin javobni ochib, tinglang.";
+const BUILD = "So'zlarni to'g'ri tartibda bosing. Diqqat: ortiqcha so'z ham bor.";
 
 export const week7: CourseContent['modules'][number] = {
   slug: 'h07-dokon-va-bozor',
@@ -72,8 +74,8 @@ export const week7: CourseContent['modules'][number] = {
                   line('jasur', 'Здра́вствуйте! У вас есть хлеб?', 'Assalomu alaykum! Non bormi?'),
                   line(
                     'olga',
-                    'Нет. Здесь фру́кты и о́вощи. А хлеб вон там.',
-                    "Yo'q. Bu yerda meva va sabzavot. Non ana u yerda.",
+                    'Нет. Здесь фру́кты, о́вощи и я́йца. А хлеб вон там.',
+                    "Yo'q. Bu yerda meva, sabzavot va tuxum. Non ana u yerda.",
                     'Sotuvchi ayol'
                   ),
                   line('jasur', 'Поня́тно. А молоко́?', 'Tushunarli. Sut-chi?'),
@@ -167,7 +169,7 @@ Bu sizga tanish: он говор**и́т**, они́ говор**я́т**.
 2. «**Ско́лько сто́ит**?» — Qancha?
 3. «**Хорошо́, спаси́бо**» yoki «**До́рого**».
 
-**Mahsulotning jinsi** sifat uchun kerak: хлеб — он (све́жий), соль — она́ (бе́л**ая**), молоко́, мя́со, ма́сло — оно́ (холо́дн**ое**).
+**Mahsulotning jinsi** sifat uchun kerak: хлеб — он (чёрн**ый**), соль — она́ (бе́л**ая**), молоко́, мя́со, ма́сло — оно́ (холо́дн**ое**).
 
 > O'zbekcha "tuxum qancha?" — birlik. Ruschada odatda ko'plik: «я́йца».`,
           data: {
@@ -184,7 +186,7 @@ Bu sizga tanish: он говор**и́т**, они́ говор**я́т**.
         {
           type: 'quiz',
           title: 'Сто́ит yoki сто́ят?',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               pick('Ско́лько … са́хар?', ['сто́ит', 'сто́ят'], 0, 'са́хар — bitta.'),
@@ -203,40 +205,66 @@ Bu sizga tanish: он говор**и́т**, они́ говор**я́т**.
           },
         },
         {
-          type: 'words',
-          title: 'Talaffuz: «соль» yumshoq, «хлеб» jarangsiz',
-          minutes: 4,
-          body: `**Соль** — oxirida yumshoq «ль»: til uchi tishga, o'rtasi yuqoriga.
+          type: 'drill',
+          title: 'Quloq mashqi: мя́со, ма́сло yoki мы́ло?',
+          minutes: 2,
+          body: `Bozorda eng ko'p adashtiriladigan uchlik: go'sht, yog' va sovun. Yana uch so'zga diqqat:
 
-**Хлеб** — so'z oxirida б → "p": "xlep". Boshida "xilep" emas, «хл» birga.
-
-**Я́йца** — "yaytsa", **о́вощи** — "ovashi" (щ yumshoq va uzun).`,
-          data: {
-            words: [
-              word('соль', 'tuz'),
-              word('хлеб', '"xlep" — non'),
-              word('молоко́', '"malako" — sut'),
-              word('я́йца', '"yaytsa" — tuxumlar'),
-              word('о́вощи', '"ovashi" — sabzavotlar'),
-            ],
-          },
+- **хлеб** — oxirida б → "p": "xlep".
+- **соль** — oxirida yumshoq «ль»: til uchi tishga tegadi.
+- **о́вощи** — "ovashi": щ yumshoq va uzun.`,
+          data: drill('хлеб соль молоко́ мя́со ма́сло я́йца о́вощи', [
+            ['мя́со', 'мя́со ма́сло мы́ло'],
+            ['ма́сло', 'мя́со ма́сло мы́ло'],
+            ['мы́ло', 'мя́со ма́сло мы́ло'],
+            ['соль', 'соль сок стол'],
+            ['Где ма́сло?', 'мя́со ма́сло'],
+            ['Ско́лько сто́ят о́вощи?', 'сто́ит сто́ят'],
+            ['Ско́лько сто́ит мя́со?', 'сто́ит сто́ят'],
+          ]),
         },
         {
-          type: 'words',
-          title: "Avval o'zingiz ayting",
-          minutes: 5,
-          body: SELF_TEST,
-          data: {
-            hide: 'ru',
-            words: [
-              word('У вас есть я́йца?', 'Tuxum bormi?'),
-              word('Ско́лько сто́ит рис?', 'Guruch qancha turadi?'),
-              word('Я люблю́ фру́кты и о́вощи.', "Meva va sabzavotni yaxshi ko'raman."),
-              word('Мя́со в холоди́льнике.', "Go'sht muzlatkichda."),
-              word('Э́то са́хар и́ли соль?', 'Bu shakarmi yoki tuz?'),
-              word('Хлеб на столе́.', 'Non stol ustida.'),
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: BUILD,
+          data: build([
+            [
+              'Sut bormi?',
+              'У вас есть молоко́?',
+              {
+                extra: 'вы',
+                also: ['Молоко́ у вас есть?', 'Есть у вас молоко́?', 'У вас молоко́ есть?'],
+              },
             ],
-          },
+            [
+              'Tuxum qancha turadi?',
+              'Ско́лько сто́ят я́йца?',
+              { extra: 'сто́ит', also: ['Я́йца ско́лько сто́ят?'] },
+            ],
+            [
+              'Bu shakarmi yoki tuz?',
+              'Э́то са́хар и́ли соль?',
+              { extra: 'э́та', also: ['Э́то соль и́ли са́хар?'] },
+            ],
+            [
+              "Go'sht muzlatkichda.",
+              'Мя́со в холоди́льнике.',
+              { extra: 'холоди́льник', also: ['В холоди́льнике мя́со.'] },
+            ],
+            [
+              "Meva va sabzavotni yaxshi ko'raman.",
+              'Я люблю́ фру́кты и о́вощи.',
+              {
+                extra: 'лю́бит',
+                also: [
+                  'Я люблю́ о́вощи и фру́кты.',
+                  'Фру́кты и о́вощи я люблю́.',
+                  'О́вощи и фру́кты я люблю́.',
+                ],
+              },
+            ],
+          ]),
         },
         {
           type: 'quiz',
@@ -252,12 +280,15 @@ Bu sizga tanish: он говор**и́т**, они́ говор**я́т**.
                 'У вас есть…?'
               ),
               pick('Ско́лько … я́йца?', ['сто́ит', 'сто́ят'], 1, "я́йца — ko'plik."),
-              pick(
-                '"Go\'sht"',
-                ['мя́со', 'ма́сло', 'мы́ло'],
-                0,
-                "мя́со — go'sht; ма́сло — yog'; мы́ло — sovun!"
-              ),
+              {
+                ...pick(
+                  'Rasmda nima?',
+                  ['мя́со', 'ма́сло', 'мы́ло'],
+                  0,
+                  "мя́со — go'sht; ма́сло — yog'; мы́ло — sovun!"
+                ),
+                image: picture('myaso'),
+              },
               pick(
                 'Nimani eshitdingiz?',
                 ['Молоко́ спра́ва.', 'Мя́со спра́ва.', 'Молоко́ сле́ва.'],
@@ -267,6 +298,32 @@ Bu sizga tanish: он говор**и́т**, они́ говор**я́т**.
               ),
               typed('"Tuz" deb yozing.', 'соль', 'соль — oxirida «ь».'),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 5,
+
+          data: {
+            copy: [
+              phrase('хлеб', 'non'),
+              phrase('молоко́', 'sut'),
+              phrase('мя́со', "go'sht"),
+              phrase('са́хар', 'shakar'),
+              phrase('соль', 'tuz'),
+              phrase('о́вощи', 'sabzavotlar'),
+            ],
+            dictation: [
+              phrase('У вас есть рис?', 'Guruch bormi?'),
+              phrase('Ско́лько сто́ит ма́сло?', "Yog' qancha turadi?"),
+              phrase('Молоко́ в холоди́льнике.', 'Sut muzlatkichda.'),
+            ],
+            own: {
+              task: "Muzlatkichingizda nima bor? Uchta gap yozing, keyin bitta mahsulotning narxini so'rang.",
+              sample:
+                'У меня́ есть молоко́ и я́йца. Мя́со в холоди́льнике. Я люблю́ фру́кты. Ско́лько сто́ит рис?',
+            },
           },
         },
         {
@@ -289,7 +346,7 @@ Bu sizga tanish: он говор**и́т**, они́ говор**я́т**.
         {
           type: 'quiz',
           title: 'Eslash',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               pick('"Shakar"', ['соль', 'са́хар', 'рис'], 1, 'са́хар — shakar.'),
@@ -310,7 +367,7 @@ Bu sizga tanish: он говор**и́т**, они́ говор**я́т**.
         {
           type: 'quiz',
           title: 'O\'zingiz toping: "-ni" qayerda?',
-          minutes: 5,
+          minutes: 4,
           body: `Chapda — so'zning o'zi. O'ngda — "men **shuni** xohlayman":
 
 - ры́ба → Я хочу́ ры́б**у**
@@ -335,7 +392,7 @@ Bu sizga tanish: он говор**и́т**, они́ говор**я́т**.
         {
           type: 'grammar',
           title: 'Хоте́ть va "-ni": ры́бу, во́ду',
-          minutes: 7,
+          minutes: 6,
           core: true,
           body: `**Хоте́ть** — "xohlamoq". Aralash fe'l: birlikda **ч**, ko'plikda **т**.
 
@@ -375,7 +432,7 @@ Bu sizga tanish: он говор**и́т**, они́ говор**я́т**.
         {
           type: 'words',
           title: "Yangi so'zlar: bozor",
-          minutes: 6,
+          minutes: 5,
           core: true,
           data: {
             vocab: true,
@@ -430,7 +487,7 @@ Bu sizga tanish: он говор**и́т**, они́ говор**я́т**.
                     'Нет! Са́хар! И ещё карто́шку, лук и морко́вь.',
                     "Yo'q! Shakar! Yana kartoshka, piyoz va sabzi."
                   ),
-                  line('viktor', 'Ещё что вы хоти́те?', 'Yana nima xohlaysiz?', 'Sotuvchi erkak'),
+                  line('viktor', 'Хорошо́. А что ещё?', 'Yaxshi. Yana nima?', 'Sotuvchi erkak'),
                   line('jasur', 'Ры́бу, пожа́луйста.', 'Baliq, iltimos.'),
                   line('viktor', 'Вы лю́бите ры́бу?', "Baliqni yaxshi ko'rasizmi?", 'Sotuvchi erkak'),
                   line(
@@ -454,34 +511,76 @@ Bu sizga tanish: он говор**и́т**, они́ говор**я́т**.
         {
           type: 'quiz',
           title: 'Да́йте, пожа́луйста…',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               typed('Да́йте, пожа́луйста, … . (карто́шка)', 'карто́шку', '-а → -у.'),
               typed('Да́йте, пожа́луйста, … . (хлеб)', 'хлеб', "o'zgarmaydi."),
               pick('Я … чай.', ['хочу́', 'хо́чет', 'хоти́м'], 0, 'я хочу́.'),
               typed('Что вы … ? (хоте́ть)', 'хоти́те', 'вы хоти́те.'),
-              pick('Он лю́бит … .', ['ры́ба', 'ры́бу', 'ры́бе'], 1, 'лю́бит + nimani → ры́бу.'),
+              {
+                ...pick('Он лю́бит … .', ['ры́ба', 'ры́бу', 'ры́бе'], 1, 'лю́бит + nimani → ры́бу.'),
+                image: picture('ryba'),
+              },
+              {
+                ...typed('Rasmga qarang: Да́йте, пожа́луйста, … .', 'ку́рицу', 'ку́рица → ку́рицу.'),
+                image: picture('kuritsa'),
+              },
               pick('Де́ти … я́блоко.', ['хо́чет', 'хотя́т', 'хочу́'], 1, 'де́ти = они́ → хотя́т.'),
             ],
           },
         },
         {
-          type: 'words',
-          title: "Avval o'zingiz ayting",
-          minutes: 4,
-          body: SELF_TEST,
-          data: {
-            hide: 'ru',
-            words: [
-              word('Да́йте, пожа́луйста, во́ду.', 'Suv bering, iltimos.'),
-              word('Я хочу́ ку́рицу и рис.', 'Tovuq va guruch xohlayman.'),
-              word('Вы хоти́те ко́фе?', 'Qahva ichasizmi?'),
-              word('Да́йте морко́вь и лук.', 'Sabzi va piyoz bering.'),
-              word('Я чита́ю кни́гу.', "Kitob o'qiyapman. (кни́га → кни́гу)"),
-              word('Ребёнок хо́чет я́блоко.', 'Bola olma xohlayapti.'),
+          type: 'drill',
+          title: 'Quloq mashqi: oxiri «а» yoki «у»?',
+          minutes: 2,
+          body: '«-а» — narsaning nomi, «-у» — "…ni". Oxirgi tovushga quloq soling. **Вода́** da urg\'u ham ko\'chadi: **во́ду**.',
+          data: drill('ры́ба ры́бу вода́ во́ду хочу́ хо́чешь хо́чет хоти́м хоти́те хотя́т', [
+            ['ры́бу', 'ры́ба ры́бу'],
+            ['вода́', 'вода́ во́ду'],
+            ['во́ду', 'вода́ во́ду'],
+            ['карто́шка', 'карто́шка карто́шку'],
+            ['ку́рицу', 'ку́рица ку́рицу'],
+            ['хоти́те', 'хоти́м хоти́те хотя́т'],
+            ['хотя́т', 'хоти́м хоти́те хотя́т'],
+          ]),
+        },
+        {
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: `${BUILD} «-ni» ni unutmang.`,
+          data: build([
+            [
+              'Suv bering, iltimos.',
+              'Да́йте, пожа́луйста, во́ду.',
+              {
+                extra: 'вода́',
+                also: [
+                  'Да́йте во́ду, пожа́луйста.',
+                  'Пожа́луйста, да́йте во́ду.',
+                  'Во́ду, пожа́луйста, да́йте.',
+                  'Во́ду да́йте, пожа́луйста.',
+                ],
+              },
             ],
-          },
+            ['Nima xohlaysiz?', 'Что вы хоти́те?', { extra: 'хо́чешь', also: ['Вы что хоти́те?'] }],
+            [
+              'U baliq xohlaydi. (erkak)',
+              'Он хо́чет ры́бу.',
+              { extra: 'ры́ба', also: ['Он ры́бу хо́чет.', 'Ры́бу он хо́чет.'] },
+            ],
+            [
+              'Tovuq va guruch xohlayman.',
+              'Я хочу́ ку́рицу и рис.',
+              { extra: 'ку́рица', also: ['Я хочу́ рис и ку́рицу.'] },
+            ],
+            [
+              "Go'sht xohlamayman.",
+              'Я не хочу́ мя́со.',
+              { extra: 'нет', also: ['Я мя́со не хочу́.', 'Мя́со я не хочу́.'] },
+            ],
+          ]),
         },
         {
           type: 'quiz',
@@ -506,6 +605,31 @@ Bu sizga tanish: он говор**и́т**, они́ говор**я́т**.
           },
         },
         {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 4,
+
+          data: {
+            copy: [
+              phrase('я хочу́', 'men xohlayman'),
+              phrase('вы хоти́те', 'siz xohlaysiz'),
+              phrase('ры́ба — ры́бу', 'baliq — baliqni'),
+              phrase('вода́ — во́ду', 'suv — suvni'),
+              phrase('карто́шка', 'kartoshka'),
+            ],
+            dictation: [
+              phrase('Да́йте, пожа́луйста, ры́бу.', 'Baliq bering, iltimos.'),
+              phrase('Что вы хоти́те?', 'Nima xohlaysiz?'),
+              phrase('Мы хоти́м чай.', 'Biz choy xohlaymiz.'),
+            ],
+            own: {
+              task: "Bozordasiz. Sotuvchidan uchta narsa so'rang. Kamida ikkitasi «-а» bilan tugaydigan so'z bo'lsin.",
+              sample:
+                'Здра́вствуйте! Да́йте, пожа́луйста, карто́шку и лук. Я хочу́ ры́бу. Да́йте во́ду, пожа́луйста.',
+            },
+          },
+        },
+        {
           type: 'exercise',
           title: 'Bugun men…',
           minutes: 1,
@@ -525,7 +649,7 @@ Bu sizga tanish: он говор**и́т**, они́ говор**я́т**.
         {
           type: 'quiz',
           title: 'Eslash',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               typed('Да́йте, пожа́луйста, … . (ры́ба)', 'ры́бу', '-а → -у.'),
@@ -623,7 +747,7 @@ Bu sizga tanish: он говор**и́т**, они́ говор**я́т**.
         {
           type: 'words',
           title: "Yangi so'zlar: pul",
-          minutes: 6,
+          minutes: 5,
           core: true,
           data: {
             vocab: true,
@@ -647,7 +771,7 @@ Bu sizga tanish: он говор**и́т**, они́ говор**я́т**.
         {
           type: 'grammar',
           title: 'Yuzliklar va minglar',
-          minutes: 6,
+          minutes: 5,
           body: `| 100–400 | 500–900 |
 |---|---|
 | сто — 100 | пять**со́т** — 500 |
@@ -681,7 +805,7 @@ O'zbekistonda narx deyarli doim minglarda, shuning uchun sotuvchi ko'pincha «т
         {
           type: 'quiz',
           title: 'Narx diktanti',
-          minutes: 6,
+          minutes: 5,
           body: "Sotuvchi bir marta aytadi. Raqam bilan yozing. Minglarni to'liq yozing: 5000.",
           data: {
             questions: [
@@ -718,7 +842,7 @@ O'zbekistonda narx deyarli doim minglarda, shuning uchun sotuvchi ko'pincha «т
         {
           type: 'exercise',
           title: "Savdolashamiz: rolli o'yin",
-          minutes: 4,
+          minutes: 3,
           body: `Siz ham xaridor, ham sotuvchisiz. Ovoz chiqarib o'ynang:
 
 - Здра́вствуйте! Ско́лько сто́ит ры́ба?
@@ -731,20 +855,40 @@ O'zbekistonda narx deyarli doim minglarda, shuning uchun sotuvchi ko'pincha «т
 Endi mahsulot va narxni o'zgartirib, yana ikki marta: **ку́рица**, **я́йца** (сто́ят!).`,
         },
         {
-          type: 'words',
-          title: "Avval o'zingiz ayting",
-          minutes: 4,
-          body: SELF_TEST,
-          data: {
-            hide: 'ru',
-            words: [
-              word('Здесь дёшево.', 'Bu yer arzon.'),
-              word('Вот ва́ша сда́ча.', 'Mana qaytimingiz.'),
-              word('Де́сять ты́сяч.', "O'n ming."),
-              word('У меня́ то́лько нали́чные.', 'Menda faqat naqd pul bor.'),
-              word('Ско́лько сто́ит ку́рица?', 'Tovuq qancha turadi?'),
+          type: 'drill',
+          title: 'Quloq mashqi: 50 yoki 500?',
+          minutes: 2,
+          body: "**-со́т** — yuzlik, **-деся́т** — o'nlik, **-на́дцать** — o'n nechta. Narxda bu farq juda qimmatga tushadi!",
+          data: drill('сто две́сти три́ста четы́реста пятьсо́т шестьсо́т семьсо́т восемьсо́т девятьсо́т', [
+            ['пятьсо́т', '15 50 500', '500'],
+            ['пятьдеся́т', '15 50 500', '50'],
+            ['три́ста', '13 30 300', '300'],
+            ['шестьсо́т', '16 60 600', '600'],
+            ['шестьдеся́т', '16 60 600', '60'],
+            ['две́сти', '200 300 900', '200'],
+            ['восемьсо́т', '700 800 900', '800'],
+          ]),
+        },
+        {
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: BUILD,
+          data: build([
+            ['Bu juda qimmat.', 'Э́то о́чень до́рого.', { extra: 'э́та' }],
+            [
+              'Baliq qancha turadi?',
+              'Ско́лько сто́ит ры́ба?',
+              { extra: 'ры́бу', also: ['Ры́ба ско́лько сто́ит?'] },
             ],
-          },
+            ['Bozorda arzon.', 'На ры́нке дёшево.', { extra: 'ры́нок', also: ['Дёшево на ры́нке.'] }],
+            ['Mana qaytimingiz.', 'Вот ва́ша сда́ча.', { extra: 'ваш' }],
+            [
+              'Menda faqat naqd pul bor.',
+              'У меня́ то́лько нали́чные.',
+              { extra: 'я', also: ['То́лько нали́чные у меня́.'] },
+            ],
+          ]),
         },
         {
           type: 'quiz',
@@ -779,6 +923,32 @@ Endi mahsulot va narxni o'zgartirib, yana ikki marta: **ку́рица**, **я́
           },
         },
         {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 4,
+
+          data: {
+            copy: [
+              phrase('сто', '100'),
+              phrase('две́сти', '200'),
+              phrase('пятьсо́т', '500'),
+              phrase('до́рого', 'qimmat'),
+              phrase('дёшево', 'arzon'),
+              phrase('ски́дка', 'chegirma'),
+            ],
+            dictation: [
+              phrase('Э́то до́рого.', 'Bu qimmat.'),
+              phrase('Ски́дка есть?', 'Chegirma bormi?'),
+              phrase('Де́сять ты́сяч.', "O'n ming."),
+            ],
+            own: {
+              task: "Uchta mahsulot va narxini so'z bilan yozing. Har biriga baho bering: до́рого yoki дёшево.",
+              sample:
+                'Хлеб — четы́ре ты́сячи. Э́то дёшево. Ры́ба — со́рок ты́сяч. Э́то до́рого. Рис — два́дцать ты́сяч.',
+            },
+          },
+        },
+        {
           type: 'exercise',
           title: 'Bugun men…',
           minutes: 1,
@@ -798,7 +968,7 @@ Endi mahsulot va narxni o'zgartirib, yana ikki marta: **ку́рица**, **я́
         {
           type: 'quiz',
           title: 'Eslash',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               typed('Narxni yozing.', ['200', 'две́сти'], 'две́сти — 200.', 'две́сти'),
@@ -819,7 +989,7 @@ Endi mahsulot va narxni o'zgartirib, yana ikki marta: **ку́рица**, **я́
         {
           type: 'words',
           title: "Yangi so'zlar: kafe",
-          minutes: 6,
+          minutes: 5,
           core: true,
           body: '**Плов** va **шашлы́к** ham menyuda: ularni tarjima qilish shart emas!',
           data: {
@@ -848,7 +1018,7 @@ Endi mahsulot va narxni o'zgartirib, yana ikki marta: **ку́рица**, **я́
           core: true,
           body: `Jasur, Dima va Lena kafeda. Hamma juda och.
 
-**Yordamchi so'zlar** (yodlash shart emas): **шашлы́к** — shashlik; **ка́рта** — karta; **то́лько** — faqat; **вме́сте** — birga.`,
+**Yordamchi so'zlar** (yodlash shart emas): **шашлы́к** — shashlik; **ка́рта** — karta; **то́лько** — faqat; **за́втра** — ertaga.`,
           data: {
             scenes: [
               {
@@ -923,7 +1093,7 @@ Endi mahsulot va narxni o'zgartirib, yana ikki marta: **ку́рица**, **я́
         {
           type: 'grammar',
           title: 'Есть va пить: я ем, я пью',
-          minutes: 6,
+          minutes: 4,
           body: `Ikkita qisqa va qaysar fe'l. Eng ko'p kerak bo'ladiganlari — birinchi va oxirgi qatorlar.
 
 | Kim | есть (yemoq) | пить (ichmoq) |
@@ -958,10 +1128,14 @@ Xuddi shunday: «Я хочу́ **пить**» — chanqadim.`,
         {
           type: 'quiz',
           title: 'Kim nima yeydi va ichadi?',
-          minutes: 4,
+          minutes: 3,
           data: {
             questions: [
               typed('Я … чай. (пить)', 'пью', 'я пью.'),
+              {
+                ...typed('Что де́лает Ди́ма? Он … во́ду.', 'пьёт', 'пить: он пьёт.'),
+                image: picture('pit'),
+              },
               typed('Я … суп. (есть)', 'ем', 'я ем.'),
               pick('Вы … ры́бу?', ['еди́м', 'еди́те', 'едя́т'], 1, 'вы еди́те.'),
               pick(
@@ -975,27 +1149,34 @@ Xuddi shunday: «Я хочу́ **пить**» — chanqadim.`,
           },
         },
         {
-          type: 'exercise',
-          title: "Rolli o'yin: ofitsiant va mijoz",
-          minutes: 7,
-          body: `**Menyu:** суп — 25 000 · плов — 40 000 · шашлык — 20 000 · салат — 18 000 · лепёшка — 5 000 · чай — 5 000 · кофе — 15 000
+          type: 'words',
+          title: 'Gapirish: kafeda buyurtma',
+          minutes: 4,
+          body: `**Menyu:** суп — 25 000 · плов — 40 000 · салат — 18 000 · лепёшка — 5 000 · чай — 5 000 · кофе — 15 000
 
-**Mijoz bo'ling.** 60 000 so'mga ovqatlaning:
+60 000 so'mga ovqatlaning. O'zbekcha rejaga qarab **ruscha ayting** va ovozingizni yozing. Keyin namunani ochib, solishtiring.
 
-1. Salomlashing.
-2. Kamida 3 ta narsa buyurtma qiling: «Да́йте, пожа́луйста…»
-3. Bittasini so'rang: «… вку́сный?»
-4. Maqtang: «О́чень вку́сно!»
-5. Hisobni so'rang va karta haqida so'rang.
-
-**Keyin ofitsiant bo'ling:** «Что вы хоти́те?», «А что вы пьёте?», «Вот счёт. … ты́сяч».
-
-Hisobni ruscha ayting. Masalan: плов + салат = **пятьдеся́т во́семь ты́сяч**. Ovozga yozib oling.`,
+Ikkinchi urinishda taomlarni o'zgartiring. Uchinchisida ofitsiant bo'ling: «Что вы хоти́те?», «А что вы пьёте?», «Вот счёт».`,
+          data: {
+            hide: 'ru',
+            record: true,
+            words: [
+              word(
+                'Здра́вствуйте! Да́йте, пожа́луйста, суп и сала́т.',
+                '1. Salom bering va ikkita taom buyuring'
+              ),
+              word('И лепёшку, пожа́луйста.', "2. Non ham so'rang"),
+              word('Я пью чай.', '3. Nima ichishingizni ayting'),
+              word('О́чень вку́сно!', '4. Ovqatni maqtang'),
+              word('Счёт, пожа́луйста!', "5. Hisobni so'rang"),
+              word('Мо́жно ка́ртой?', "6. Karta bilan bo'ladimi, so'rang"),
+            ],
+          },
         },
         {
           type: 'exercise',
           title: "O'qing: kafe menyusi",
-          minutes: 3,
+          minutes: 2,
           body: `> **КАФЕ «САМСА И ЧАЙ»**
 >
 > **Завтрак** (утром): яйца, хлеб, масло, чай — **30 000**
@@ -1006,9 +1187,90 @@ Hisobni ruscha ayting. Masalan: плов + салат = **пятьдеся́т �
 >
 > Здесь нельзя: кот, собака. Барсик, извини!
 
-**Savollar:** 1) Chegirma qaysi ovqatda? 2) Baliq qachon bor? 3) Nonushtada nima ichiladi?
-
-**Javoblar:** 1) Tushlikda. 2) Kechqurun. 3) Choy. (**соба́ка** — it)`,
+(**соба́ка** — it)`,
+        },
+        {
+          type: 'quiz',
+          title: 'Menyuni tushundingizmi?',
+          minutes: 2,
+          body: "Menyuga qaytib qarasangiz ham bo'ladi: kafeda ham shunday qilamiz.",
+          data: {
+            questions: [
+              pick(
+                'Chegirma qaysi ovqatda bor?',
+                ['nonushtada', 'tushlikda', 'kechki ovqatda'],
+                1,
+                'Обе́д: ски́дка ка́ждый день!'
+              ),
+              pick(
+                'Baliq qachon bor?',
+                ['ertalab', 'kunduzi', 'kechqurun'],
+                2,
+                'У́жин (ве́чером): ры́ба и́ли ку́рица.'
+              ),
+              typed(
+                'Nonushta necha pul? Raqam bilan yozing.',
+                ['30000', '30 000', 'три́дцать ты́сяч', '30'],
+                'За́втрак — 30 000.'
+              ),
+              pick(
+                "Kafega kim bilan kirib bo'lmaydi?",
+                ['mushuk bilan', 'bola bilan', "do'st bilan"],
+                0,
+                'Здесь нельзя́: кот, соба́ка.'
+              ),
+            ],
+          },
+        },
+        {
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: BUILD,
+          data: build([
+            [
+              'Ochman. (ovqat yegim kelyapti)',
+              'Я хочу́ есть.',
+              { extra: 'ем', also: ['Я есть хочу́.', 'Есть я хочу́.'] },
+            ],
+            [
+              "Men go'sht yemayman.",
+              'Я не ем мя́со.',
+              { extra: 'ест', also: ['Я мя́со не ем.', 'Мя́со я не ем.'] },
+            ],
+            [
+              'Bolalar sut ichyapti.',
+              'Де́ти пьют молоко́.',
+              {
+                extra: 'пьёт',
+                also: ['Де́ти молоко́ пьют.', 'Молоко́ пьют де́ти.', 'Молоко́ де́ти пьют.'],
+              },
+            ],
+            [
+              "Sho'rva va salat bering, iltimos.",
+              'Да́йте, пожа́луйста, суп и сала́т.',
+              {
+                extra: 'вы',
+                also: [
+                  'Да́йте, пожа́луйста, сала́т и суп.',
+                  'Да́йте суп и сала́т, пожа́луйста.',
+                  'Да́йте сала́т и суп, пожа́луйста.',
+                  'Пожа́луйста, да́йте суп и сала́т.',
+                  'Пожа́луйста, да́йте сала́т и суп.',
+                  'Суп и сала́т, пожа́луйста, да́йте.',
+                  'Суп и сала́т да́йте, пожа́луйста.',
+                ],
+              },
+            ],
+            [
+              'Qahva ichasizmi?',
+              'Вы пьёте ко́фе?',
+              {
+                extra: 'пьёт',
+                also: ['Вы ко́фе пьёте?', 'Ко́фе вы пьёте?', 'Пьёте вы ко́фе?', 'Ко́фе пьёте вы?'],
+              },
+            ],
+          ]),
         },
         {
           type: 'quiz',
@@ -1034,6 +1296,31 @@ Hisobni ruscha ayting. Masalan: плов + салат = **пятьдеся́т �
               ),
               pick('Kunduzgi ovqat:', ['за́втрак', 'обе́д', 'у́жин'], 1, 'обе́д — tushlik.'),
             ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
+          minutes: 4,
+
+          data: {
+            copy: [
+              phrase('я ем', 'men yeyman'),
+              phrase('я пью', 'men ichaman'),
+              phrase('за́втрак', 'nonushta'),
+              phrase('обе́д', 'tushlik'),
+              phrase('у́жин', 'kechki ovqat'),
+              phrase('счёт', 'hisob'),
+            ],
+            dictation: [
+              phrase('Счёт, пожа́луйста!', 'Hisobni bering, iltimos!'),
+              phrase('Я хочу́ есть.', 'Ochman.'),
+              phrase('Мы пьём чай.', 'Biz choy ichyapmiz.'),
+            ],
+            own: {
+              task: 'Bugun nima yeysiz va ichasiz? Nonushta, tushlik va kechki ovqat haqida bittadan gap yozing.',
+              sample: 'У́тром я ем я́йца и пью чай. Днём я ем суп и лепёшку. Ве́чером мы еди́м плов.',
+            },
           },
         },
         {
@@ -1087,7 +1374,7 @@ Hisobni ruscha ayting. Masalan: плов + салат = **пятьдеся́т �
         {
           type: 'words',
           title: "Yangi so'zlar: miqdor va xarid",
-          minutes: 6,
+          minutes: 5,
           core: true,
           data: {
             vocab: true,
@@ -1193,7 +1480,7 @@ Hisobni ruscha ayting. Masalan: плов + салат = **пятьдеся́т �
         {
           type: 'grammar',
           title: 'Miqdor va «купи́ть / покупа́ть»',
-          minutes: 6,
+          minutes: 5,
           body: `**Miqdordan keyin mahsulotning oxiri o'zgaradi.** Qoidasi 11-haftada. Hozir eng kerakli **oltita tayyor ibora**:
 
 | Ruscha | O'zbekcha |
@@ -1228,7 +1515,7 @@ Hisobni ruscha ayting. Masalan: плов + салат = **пятьдеся́т �
         {
           type: 'quiz',
           title: 'Miqdorni tanlang',
-          minutes: 5,
+          minutes: 4,
           data: {
             questions: [
               pick('литр …', ['молоко́', 'молока́', 'молоку́'], 1, 'литр молока́ — tayyor ibora.'),
@@ -1249,8 +1536,8 @@ Hisobni ruscha ayting. Masalan: плов + салат = **пятьдеся́т �
         {
           type: 'exercise',
           title: "O'qing: chek",
-          minutes: 5,
-          body: `Jasurning kechagi cheki.
+          minutes: 2,
+          body: `Xostel uchun xarid cheki. Jasur Rustam akaga hisob beradi.
 
 > **МАГАЗИН «СВЕЖИЙ»**
 >
@@ -1266,21 +1553,83 @@ Hisobni ruscha ayting. Masalan: плов + салат = **пятьдеся́т �
 >
 > **ИТОГО: 75 000.** Наличные: 80 000. **Сдача: 5 000**
 
-**Qisqartmalar:** шт. = шту́ка, л = литр, кг = килогра́мм, **ито́го** — jami.
-
-**Savollar:** 1) Nechta non? 2) Baliq qancha? 3) Qaytim qancha? 4) Eng qimmati nima?
-
-**Javoblar:** 1) Ikkita. 2) Yarim kilo. 3) 5 000. 4) Baliq (yana Barsik!).`,
+**Qisqartmalar:** шт. = шту́ка, л = литр, кг = килогра́мм, **ито́го** — jami.`,
         },
         {
-          type: 'exercise',
-          title: "Yozing: mening ro'yxatim",
-          minutes: 4,
-          body: `Shu hafta sotib oladigan **8 ta narsani** ruscha yozing, miqdori bilan. Haqiqiy ro'yxat bo'lsin va bozorga o'sha bilan boring!
-
-**Namuna:** Хлеб — 2 шт. Молоко — 1 л. Мясо — 1 кг. Лук — 2 кг. Яйца — 10 шт. Чай. Сахар (не соль!).
-
-Tagiga bitta gap: «Я хочу купить…, потому что…»`,
+          type: 'quiz',
+          title: 'Chekni tushundingizmi?',
+          minutes: 2,
+          body: "Chekka qaytib qarasangiz ham bo'ladi.",
+          data: {
+            questions: [
+              typed('Nechta non olingan? Raqam bilan yozing.', ['2', 'два', 'две'], 'Хлеб — 2 шт.'),
+              pick('Baliq qancha?', ['полкило́', 'кило́', 'пять кило́'], 0, '0,5 кг — полкило́.'),
+              typed(
+                'Qaytim qancha? Raqam bilan yozing.',
+                ['5000', '5 000', 'пять ты́сяч'],
+                'Сда́ча: 5 000.'
+              ),
+              pick(
+                'Eng qimmati nima?',
+                ['молоко́', 'я́йца', 'ры́ба'],
+                2,
+                'Ры́ба — 40 000. Yana Barsik uchun!'
+              ),
+              pick('«Итого» — bu…', ['chegirma', 'jami', 'dona'], 1, 'ито́го — jami.'),
+            ],
+          },
+        },
+        {
+          type: 'build',
+          title: 'Gap tuzing',
+          minutes: 3,
+          body: BUILD,
+          data: build([
+            [
+              "Bir kilo go'sht bering, iltimos.",
+              'Да́йте, пожа́луйста, кило́ мя́са.',
+              {
+                extra: 'мя́со',
+                also: [
+                  'Да́йте кило́ мя́са, пожа́луйста.',
+                  'Пожа́луйста, да́йте кило́ мя́са.',
+                  'Кило́ мя́са, пожа́луйста, да́йте.',
+                  'Кило́ мя́са да́йте, пожа́луйста.',
+                ],
+              },
+            ],
+            [
+              'Non sotib olmoqchiman.',
+              'Я хочу́ купи́ть хлеб.',
+              {
+                extra: 'покупа́ю',
+                also: ['Я хочу́ хлеб купи́ть.', 'Я хлеб хочу́ купи́ть.', 'Хлеб я хочу́ купи́ть.'],
+              },
+            ],
+            [
+              'Biz sabzavotni bozordan olamiz.',
+              'Мы покупа́ем о́вощи на ры́нке.',
+              {
+                extra: 'ры́нок',
+                also: [
+                  'Мы на ры́нке покупа́ем о́вощи.',
+                  'На ры́нке мы покупа́ем о́вощи.',
+                  'О́вощи мы покупа́ем на ры́нке.',
+                  'Мы о́вощи покупа́ем на ры́нке.',
+                ],
+              },
+            ],
+            [
+              'Bu baliq yangimi?',
+              'Э́та ры́ба све́жая?',
+              { extra: 'э́то', also: ['Ры́ба э́та све́жая?', 'Све́жая э́та ры́ба?'] },
+            ],
+            [
+              'Shu xolos, rahmat.',
+              'Э́то всё, спаси́бо.',
+              { extra: 'э́тот', also: ['Спаси́бо, э́то всё.'] },
+            ],
+          ]),
         },
         {
           type: 'quiz',
@@ -1310,6 +1659,31 @@ Tagiga bitta gap: «Я хочу купить…, потому что…»`,
           },
         },
         {
+          type: 'notebook',
+          title: "Bugungi yozuv: mening ro'yxatim",
+          minutes: 5,
+
+          data: {
+            copy: [
+              phrase('кило́ мя́са', "bir kilo go'sht"),
+              phrase('литр молока́', 'bir litr sut'),
+              phrase('буты́лка воды́', 'bir shisha suv'),
+              phrase('купи́ть', 'sotib olmoq'),
+              phrase('све́жий', 'yangi, barra'),
+            ],
+            dictation: [
+              phrase('Я хочу́ купи́ть рис.', 'Guruch sotib olmoqchiman.'),
+              phrase('Полкило́, пожа́луйста.', 'Yarim kilo, iltimos.'),
+              phrase('Э́то всё, спаси́бо.', 'Shu xolos, rahmat.'),
+            ],
+            own: {
+              task: "Shu hafta sotib oladigan 8 ta narsani miqdori bilan yozing. Tagiga bitta gap: «Я хочу́ купи́ть…, потому́ что…» Bozorga shu ro'yxat bilan boring!",
+              sample:
+                'Хлеб — 2 шт. Молоко́ — 1 л. Мя́со — 1 кг. Лук — 2 кг. Я́йца — 10 шт. Рис — 1 кг. Чай. Са́хар. Я хочу́ купи́ть мя́со, потому́ что ве́чером у нас плов.',
+            },
+          },
+        },
+        {
           type: 'exercise',
           title: 'Bugun men…',
           minutes: 1,
@@ -1328,7 +1702,7 @@ Tagiga bitta gap: «Я хочу купить…, потому что…»`,
         {
           type: 'quiz',
           title: 'Aralash «Eslash»: 1–7-haftalar',
-          minutes: 6,
+          minutes: 5,
           core: true,
           data: {
             questions: [
@@ -1365,14 +1739,12 @@ Tagiga bitta gap: «Я хочу купить…, потому что…»`,
 
 Yordamchi so'zlar: **рубль** — rubl; **цена́, це́нник** — narx, narx yorlig'i; **ча́шка** — piyola; **стака́н** — stakan.
 
-**Vazifa.** Nimalar sotib olishdi va hammasi qancha?
-
-Javob: kanop ip 20, stakan 30, piyola 40, olma 10 — roppa-rosa 100. Vanyaning o'z 1 rubliga — bitta mix!`,
+**Vazifa.** Nimalar sotib olishdi va hammasi qancha? Narxlarni yozib boring: pastda savollar bor.`,
         },
         {
           type: 'video',
           title: 'Ruslar nonushtaga nima yeydi?',
-          minutes: 8,
+          minutes: 7,
           url: 'https://www.youtube.com/watch?v=s_8MhL8_x-M',
           sourceName: 'Comprehensible Russian',
           body: `Rasm bilan, sekin. Tanish so'zlar: **хлеб, фру́кты, молоко́, я́йца, чай, ко́фе, сок**.
@@ -1384,9 +1756,9 @@ Yangi so'zlar rasmdan tushunarli: **ка́ша** — bo'tqa; **сыр** — pish
         {
           type: 'words',
           title: 'Hafta hikoyasi: hovlidagi osh',
-          minutes: 5,
+          minutes: 3,
           core: true,
-          body: "O'qing, tinglang, keyin tarjimani oching. Barsik nega xursand?",
+          body: "O'qing, tinglang, tarjimani faqat tekshirish uchun oching. Keyin pastdagi savollarga matnga qaramasdan javob bering.",
           data: {
             hide: 'uz',
             words: [
@@ -1415,12 +1787,67 @@ Yangi so'zlar rasmdan tushunarli: **ка́ша** — bo'tqa; **сыр** — pish
           },
         },
         {
-          type: 'exercise',
-          title: 'Muzlatkich imtihoni',
+          type: 'quiz',
+          title: 'Tushundingizmi?',
+          minutes: 2,
+          body: 'Birinchi ikki savol — 100 rubl haqidagi videodan, qolgani hikoyadan.',
+          data: {
+            questions: [
+              pick(
+                'Eng qimmat narsa qaysi edi?',
+                ['stakan', 'piyola', 'olma'],
+                1,
+                'Piyola — 40 rubl.'
+              ),
+              typed(
+                'Hammasi necha rubl? Raqam bilan yozing.',
+                ['100', 'сто'],
+                '20 + 30 + 40 + 10 = 100.'
+              ),
+              pick(
+                "Oshda nima yo'q?",
+                ['лук', 'карто́шка', 'морко́вь'],
+                1,
+                'Плов: рис, мя́со, лук и морко́вь.'
+              ),
+              pick(
+                "Anna Sergeyevna nimadan qo'rqadi?",
+                ['shakardan', 'baliqdan', 'mushukdan'],
+                0,
+                'Чай без са́хара: tuzli choy esidan chiqmagan!'
+              ),
+              pick(
+                'Kim haqida gapiryapti?',
+                ['Jasur', 'Rustam aka', 'Barsik'],
+                2,
+                "Barsik hamma go'shtni yeyapti.",
+                'Он ест мя́со. Всё мя́со!'
+              ),
+            ],
+          },
+        },
+        {
+          type: 'notebook',
+          title: 'Bugungi yozuv',
           minutes: 3,
-          body: `Muzlatkichni oching. Har bir narsani ruscha ayting: «Э́то молоко́. Э́то я́йца». Nomini bilmasangiz: «Я не зна́ю, как э́то по-ру́сски».
 
-Oxirida ikki gap: «У нас есть…» va «Я хочу́ купи́ть…»`,
+          data: {
+            dictation: [
+              phrase('Го́сти едя́т плов.', 'Mehmonlar osh yeyishyapti.'),
+              phrase('Она́ хо́чет чай.', 'U choy xohlaydi.'),
+              phrase('Да́йте, пожа́луйста, во́ду.', 'Suv bering, iltimos.'),
+            ],
+            own: {
+              task: 'Muzlatkichni oching va uchta gap yozing: «У нас есть…», «Я люблю́…», «Я хочу́ купи́ть…»',
+              sample: 'У нас есть молоко́, я́йца и мя́со. Я люблю́ о́вощи. Я хочу́ купи́ть ры́бу.',
+            },
+          },
+        },
+        {
+          type: 'exercise',
+          title: "Rolda gapirish: kafeda uch do'st",
+          minutes: 2,
+          body: "4-kunni ochib, 34-epizodda «Rolda gapirish» ni bosing.\n\n1. Avval **Dima** bo'ling: och va xursand.\n2. Keyin **Jasur** bo'ling: cho'ntagi bo'sh. Bu safar faqat o'zbekchasiga qarang.\n3. Oxirgi gapni o'zingiznikiga almashtiring: ertaga nima pishirasiz?",
         },
       ],
     },
@@ -1435,7 +1862,7 @@ Oxirida ikki gap: «У нас есть…» va «Я хочу́ купи́ть…
           title: '7-nazorat: 15 savol',
           minutes: 12,
           core: true,
-          body: `15 tadan 11 ta va undan ko'p to'g'ri javob — hafta o'zlashtirildi. Izoh oxirida qaysi kunni takrorlash kerakligi yozilgan.
+          body: `15 tadan 11 ta va undan ko'p to'g'ri javob — hafta o'zlashtirildi. Xato qilsangiz, natija tagida qaysi kunni takrorlash kerakligi chiqadi.
 
 Bu rasmiy sertifikat emas.`,
           data: {
@@ -1609,26 +2036,57 @@ Bu rasmiy sertifikat emas.`,
           },
         },
         {
+          type: 'words',
+          title: 'Gapirish: bozorda',
+          minutes: 6,
+          goal: 'life',
+          body: `Bozorga keldingiz. O'zbekcha rejaga qarab **ruscha ayting** va ovozingizni yozing. Mahsulotlar o'zingizniki bo'lsin. Keyin namunani ochib, solishtiring.
+
+**O'zingizni baholang**, har biriga 1 ball:
+
+- Narxni to'g'ri aytdim.
+- "-ni" to'g'ri: ры́бу, ды́ню.
+- Chegirma so'radim.
+- To'lovni aytdim.
+- 5 soniyadan uzoq to'xtamadim.`,
+          data: {
+            hide: 'ru',
+            record: true,
+            words: [
+              word('Здра́вствуйте! У вас есть ды́ня?', "1. Salom bering, mahsulot bormi, so'rang", {
+                voice: 'madina',
+              }),
+              word(
+                'Ско́лько сто́ит? Мо́жно попро́бовать?',
+                "2. Narxini so'rang, tatib ko'rishga ruxsat oling",
+                { voice: 'madina' }
+              ),
+              word('До́рого. А ски́дка есть?', "3. Qimmat deng, chegirma so'rang", {
+                voice: 'madina',
+              }),
+              word(
+                'Хорошо́. Да́йте, пожа́луйста, ды́ню и полкило́ ри́са.',
+                '4. Ikki narsa oling, birining miqdorini ayting',
+                { voice: 'madina' }
+              ),
+              word('Мо́жно ка́ртой и́ли то́лько нали́чные?', "5. To'lovni so'rang", { voice: 'madina' }),
+              word('Э́то всё, спаси́бо! До свида́ния!', '6. Tugating va xayrlashing', {
+                voice: 'madina',
+              }),
+            ],
+          },
+        },
+        {
           type: 'exercise',
           title: 'Missiya: ruscha xarid',
-          minutes: 10,
+          minutes: 4,
           goal: 'life',
-          body: `**1-qadam. Ro'yxat.** 5 ta mahsulot va miqdorini ruscha yozing.
+          body: `Bu topshiriq ekrandan tashqarida bajariladi.
 
-**2-qadam. Suhbat.** Sotuvchi ham, xaridor ham siz. Albatta bo'lsin:
-
-- salom va «У вас есть…?»
-- «Ско́лько сто́ит / сто́ят…?»
-- «До́рого. Ски́дка есть?»
-- «Да́йте, пожа́луйста…» + miqdor
-- to'lov: naqd yoki karta
-- «Э́то всё, спаси́бо!»
-
-**3-qadam. Ovozga yozib oling.**
-
-**Haqiqiy hayotda sinang (ixtiyoriy).** Keyingi xaridda bitta savolni ruscha bering: «Ско́лько сто́ит?» Javobni eshitib, narxni telefonga yozing.
-
-**O'zingizni baholang**, har biriga 1 ball: narx to'g'ri aytildi · "-ni" to'g'ri (ры́бу) · chegirma so'raldi · to'lov aytildi · 5 soniyadan uzoq to'xtamadim.`,
+1. 5-kundagi ro'yxatingizni oling va bozorga yoki do'konga boring.
+2. Bitta savolni **ruscha** bering: «Ско́лько сто́ит?» Javobni eshitib, narxni telefonga raqam bilan yozing.
+3. Sotuvchi ruscha bilmasa, uyda o'ynang: oila a'zosi — sotuvchi, siz — xaridor.
+4. Uydagi mahsulotlarga ruscha narx qo'ying va bittasini sotib ko'ring!`,
         },
         // ---------------------------------------------- Ish
         {
@@ -1740,33 +2198,80 @@ Bu rasmiy sertifikat emas.`,
           },
         },
         {
+          type: 'words',
+          title: 'Gapirish: mijoz bilan',
+          minutes: 6,
+          goal: 'work',
+          body: `Siz ofitsiant, sotuvchi yoki kassirsiz. O'zbekcha rejaga qarab **ruscha ayting** va ovozingizni yozing. Taomlar o'z ishingizdan bo'lsin. Keyin namunani ochib, solishtiring.
+
+**O'zingizni baholang**, har biriga 1 ball:
+
+- Salom va xayr bor.
+- Summa aniq.
+- «Вы» bilan gapirdim.
+- Yo'q narsa o'rniga boshqasini taklif qildim.
+- 5 soniyadan uzoq to'xtamadim.`,
+          data: {
+            hide: 'ru',
+            record: true,
+            words: [
+              word(
+                'До́брый день! Вот меню́, пожа́луйста. Что вы хоти́те?',
+                "1. Salom bering, menyuni bering, buyurtmani so'rang",
+                { voice: 'madina' }
+              ),
+              word(
+                'Ры́ба? Извини́те, сейча́с нет. Есть ку́рица.',
+                "2. Yo'q taom o'rniga boshqasini taklif qiling",
+                { voice: 'madina' }
+              ),
+              word('Что́-нибудь ещё?', "3. Yana biror narsa kerakmi, so'rang", { voice: 'madina' }),
+              word(
+                'Со́рок пять ты́сяч. Нали́чные и́ли ка́рта?',
+                "4. Summani ayting, to'lov turini so'rang",
+                { voice: 'madina' }
+              ),
+              word('Вот ваш чек. Прия́тного аппети́та!', '5. Chekni bering va yaxshi tilak ayting', {
+                voice: 'madina',
+              }),
+              word('Спаси́бо! До свида́ния!', '6. Xayrlashing', { voice: 'madina' }),
+            ],
+          },
+        },
+        {
           type: 'exercise',
           title: 'Missiya: mijozga xizmat',
-          minutes: 10,
+          minutes: 4,
           goal: 'work',
-          body: `Siz ofitsiant, sotuvchi yoki kassirsiz. Qaysi biri ishingizga yaqin bo'lsa, shuni tanlang.
+          body: `Bu topshiriq ekrandan tashqarida bajariladi.
 
-**1-qadam. Menyu yoki narx ro'yxati.** 6 ta mahsulot yoki taom va narxini ruscha yozing.
+1. Ishingizdagi 6 ta mahsulot yoki taomni narxi bilan ruscha yozing. Bu — sizning menyungiz.
+2. Hamkasbingiz yoki oila a'zongiz mijoz bo'lsin. Menyuni bering va buyurtma oling.
+3. Mijoz menyuda yo'q narsani so'rasin. Boshqasini taklif qiling: «Извини́те, сейча́с нет. Есть…»
+4. Bugun ishda bitta iborani haqiqatan ishlating: «Что́-нибудь ещё?» yoki «Прия́тного аппети́та!»`,
+        },
+        {
+          type: 'notebook',
+          title: 'Yozish: kechki ovqatga taklif',
+          minutes: 5,
 
-**2-qadam. Suhbat.** Mijoz ham, xodim ham siz. Albatta bo'lsin:
-
-- salom va «Что вы хоти́те?»
-- bitta savolga javob: issiqmi, yangimi, mazalimi
-- «Что́-нибудь ещё?»
-- jami summa
-- «Нали́чные и́ли ка́рта?»
-- chek va xayrlashuv
-
-**3-qadam. Qiyin holat.** Mijoz yo'q narsani so'radi. «Извини́те, сейча́с нет. Есть…» deb, o'rniga boshqasini taklif qiling.
-
-**4-qadam. Ovozga yozib oling.**
-
-**O'zingizni baholang**, har biriga 1 ball: salom va xayr bor · summa aniq · «вы» bilan gapirdim · muqobil taklif qildim · 5 soniyadan uzoq to'xtamadim.`,
+          data: {
+            dictation: [
+              phrase('Ско́лько сто́ят я́йца?', 'Tuxum qancha turadi?'),
+              phrase('Я не ем мя́со.', "Men go'sht yemayman."),
+              phrase('Да́йте буты́лку воды́.', 'Bir shisha suv bering.'),
+            ],
+            own: {
+              task: "Do'stingizga xabar yozing: salom, kechqurun sizlarda kechki ovqat bor. Nima pishirasiz, nima sotib olmoqchisiz? Undan nimani yaxshi ko'rishini so'rang.",
+              sample:
+                'Приве́т! Ве́чером у нас у́жин. Я гото́влю ры́бу и рис. Я хочу́ купи́ть о́вощи и фру́кты. А что ты лю́бишь?',
+            },
+          },
         },
         {
           type: 'exercise',
           title: 'Hafta yakuni',
-          minutes: 5,
+          minutes: 2,
           body: `**Bu hafta siz:**
 
 - bozor, do'kon va kafeda ruscha gaplasha olasiz;
@@ -1775,8 +2280,6 @@ Bu rasmiy sertifikat emas.`,
 - ruscha chek va menyuni o'qiysiz.
 
 **Ikki kelishikni solishtiring:** Я **в** кварти́р**е** (qayerda?) — Я хочу́ кварти́р**у** (nimani?).
-
-**Yozing (2 daqiqa):** «Я хочу́ купи́ть…», «Я люблю́…», «Я не ем…» — uchta gap.
 
 **Keyingi hafta:** kursning yarmi! Soat, hafta kunlari va ish jadvali. Rustam aka Jasurga birinchi **sinovni** e'lon qiladi, jadval esa chalkashib ketadi: Jasur va Dima bitta smenaga kelishadi. Yoki hech kim kelmaydimi?`,
         },
